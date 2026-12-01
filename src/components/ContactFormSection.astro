@@ -9,7 +9,7 @@ const { lang = 'default' } = Astro.props;
       <p class="inquiry-lead">姓名、邮箱，以及你需要的原料。</p>
     </div>
 
-    <form id="inquiry-form" class="inquiry-card" data-lang={lang} novalidate>
+    <form id="inquiry-form" class="inquiry-card" data-lang={lang} method="post">
       <div class="form-grid-2">
         <div class="form-field">
           <label for="name">姓名 <span class="req">*</span></label>
@@ -223,79 +223,3 @@ const { lang = 'default' } = Astro.props;
   }
 </style>
 
-<script>
-  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
-  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
-  const statusEl = document.getElementById('form-status') as HTMLParagraphElement | null;
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form || !submitBtn || !statusEl) return;
-
-    statusEl.textContent = '';
-    statusEl.className = 'form-status';
-
-    const fd = new FormData(form);
-    const payload = {
-      name: String(fd.get('name') ?? '').trim(),
-      email: String(fd.get('email') ?? '').trim(),
-      phone: String(fd.get('phone') ?? '').trim(),
-      product: String(fd.get('product') ?? '').trim(),
-      company: String(fd.get('company') ?? '').trim(),
-      intent: String(fd.get('intent') ?? '').trim(),
-      quantity: String(fd.get('quantity') ?? '').trim(),
-      message: String(fd.get('message') ?? '').trim(),
-      consent: fd.get('consent') === 'on',
-      sourcePage: window.location.pathname,
-    };
-
-    if (!payload.name || !payload.email || !payload.product) {
-      statusEl.textContent = '请填写必填项：姓名、邮箱、产品。';
-      statusEl.classList.add('error');
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(payload.email)) {
-      statusEl.textContent = '请输入有效的邮箱地址。';
-      statusEl.classList.add('error');
-      return;
-    }
-
-    if (!payload.consent) {
-      statusEl.textContent = '请先勾选同意联系条款。';
-      statusEl.classList.add('error');
-      return;
-    }
-
-    submitBtn.disabled = true;
-    const originalHtml = submitBtn.innerHTML;
-    submitBtn.textContent = '提交中...';
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-
-      if (res.ok && data.ok) {
-        statusEl.textContent = '提交成功！我们已收到您的询盘，将尽快与您联系。';
-        statusEl.classList.add('success');
-        form.reset();
-        const consentEl = document.getElementById('consent') as HTMLInputElement | null;
-        if (consentEl) consentEl.checked = true;
-      } else {
-        statusEl.textContent = data.error || '提交失败，请稍后重试。';
-        statusEl.classList.add('error');
-      }
-    } catch {
-      statusEl.textContent = '网络请求异常，请检查网络连接后重试。';
-      statusEl.classList.add('error');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalHtml;
-    }
-  });
-</script>
