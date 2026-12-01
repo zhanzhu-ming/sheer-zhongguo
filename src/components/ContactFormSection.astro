@@ -1,0 +1,301 @@
+---
+const { lang = 'default' } = Astro.props;
+---
+<section class="inquiry-page">
+  <div class="container inquiry-wrap">
+    <div class="inquiry-header">
+      <span class="section-kicker">CONTACT &amp; INQUIRY</span>
+      <h1>联系我们</h1>
+      <p class="inquiry-lead">姓名、邮箱，以及你需要的原料。</p>
+    </div>
+
+    <form id="inquiry-form" class="inquiry-card" data-lang={lang} novalidate>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="name">姓名 <span class="req">*</span></label>
+          <input id="name" name="name" type="text" placeholder="您的姓名" required />
+        </div>
+
+        <div class="form-field">
+          <label for="email">邮箱 <span class="req">*</span></label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required />
+        </div>
+
+        <div class="form-field">
+          <label for="phone">电话 / WhatsApp（选填）</label>
+          <input id="phone" name="phone" type="text" placeholder="" />
+        </div>
+
+        <div class="form-field">
+          <label for="product">产品 <span class="req">*</span></label>
+          <input id="product" name="product" type="text" placeholder="原料和规格" required />
+        </div>
+
+        <div class="form-field">
+          <label for="company">公司（选填）</label>
+          <input id="company" name="company" type="text" placeholder="" />
+        </div>
+
+        <div class="form-field">
+          <label for="intent">我要</label>
+          <select id="intent" name="intent">
+            <option value="">请选择...</option>
+            <option value="索取报价">索取报价</option>
+            <option value="申请样品">申请样品</option>
+            <option value="定制规格 / OEM">定制规格 / OEM</option>
+            <option value="技术资料 / COA">技术资料 / COA</option>
+            <option value="商务合作">商务合作</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field form-full">
+        <label for="quantity">订购数量</label>
+        <select id="quantity" name="quantity">
+          <option value="">请选择...</option>
+          <option value="样品（100g - 1kg）">样品（100g - 1kg）</option>
+          <option value="1 kg - 25 kg">1 kg - 25 kg</option>
+          <option value="25 kg - 100 kg">25 kg - 100 kg</option>
+          <option value="100 kg - 500 kg">100 kg - 500 kg</option>
+          <option value="500 kg 以上">500 kg 以上</option>
+          <option value="待评估">待评估</option>
+        </select>
+      </div>
+
+      <div class="form-field form-full">
+        <label for="message">留言</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="产品、规格、包装、收货国家..."
+        ></textarea>
+      </div>
+
+      <label class="consent-row">
+        <input id="consent" name="consent" type="checkbox" checked required />
+        <span>我同意 西安新维禾 / SheerHerb 就本次原料询盘与我联系。</span>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+          提交询盘 <span>↗</span>
+        </button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .inquiry-page {
+    padding: 56px 0 96px;
+    background: #f8f5ef;
+    min-height: calc(100vh - 82px);
+  }
+  .inquiry-wrap {
+    max-width: 920px;
+  }
+  .inquiry-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .inquiry-header h1 {
+    margin: 8px 0 12px;
+    font-size: clamp(28px, 3vw, 36px);
+    color: var(--ink);
+  }
+  .inquiry-lead {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #555956;
+  }
+  .inquiry-card {
+    background: #ffffff;
+    border: 1px solid #ece9e2;
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: 0 10px 30px rgba(32, 56, 45, 0.04);
+  }
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+  .form-full {
+    margin-top: 20px;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3530;
+  }
+  .req {
+    color: #e03e2f;
+    margin-left: 2px;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    border: 1px solid #e1e3e1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23222' d='M2.5 4.5L6 8l3.5-3.5' stroke='%23222' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--green-2);
+    box-shadow: 0 0 0 3px rgba(79, 139, 88, 0.14);
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: #a6aba8;
+  }
+  .consent-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #4f5652;
+    cursor: pointer;
+  }
+  .consent-row input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    accent-color: #8c928e;
+    border-radius: 4px;
+  }
+  .form-actions {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .form-actions .btn {
+    border: none;
+    cursor: pointer;
+    padding: 13px 28px;
+  }
+  .form-actions .btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .form-status {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .form-status.success {
+    color: var(--green);
+  }
+  .form-status.error {
+    color: #c92a2a;
+  }
+  @media (max-width: 720px) {
+    .inquiry-card {
+      padding: 24px 18px;
+    }
+    .form-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('form-status') as HTMLParagraphElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !submitBtn || !statusEl) return;
+
+    statusEl.textContent = '';
+    statusEl.className = 'form-status';
+
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get('name') ?? '').trim(),
+      email: String(fd.get('email') ?? '').trim(),
+      phone: String(fd.get('phone') ?? '').trim(),
+      product: String(fd.get('product') ?? '').trim(),
+      company: String(fd.get('company') ?? '').trim(),
+      intent: String(fd.get('intent') ?? '').trim(),
+      quantity: String(fd.get('quantity') ?? '').trim(),
+      message: String(fd.get('message') ?? '').trim(),
+      consent: fd.get('consent') === 'on',
+      sourcePage: window.location.pathname,
+    };
+
+    if (!payload.name || !payload.email || !payload.product) {
+      statusEl.textContent = '请填写必填项：姓名、邮箱、产品。';
+      statusEl.classList.add('error');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(payload.email)) {
+      statusEl.textContent = '请输入有效的邮箱地址。';
+      statusEl.classList.add('error');
+      return;
+    }
+
+    if (!payload.consent) {
+      statusEl.textContent = '请先勾选同意联系条款。';
+      statusEl.classList.add('error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const originalHtml = submitBtn.innerHTML;
+    submitBtn.textContent = '提交中...';
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.ok) {
+        statusEl.textContent = '提交成功！我们已收到您的询盘，将尽快与您联系。';
+        statusEl.classList.add('success');
+        form.reset();
+        const consentEl = document.getElementById('consent') as HTMLInputElement | null;
+        if (consentEl) consentEl.checked = true;
+      } else {
+        statusEl.textContent = data.error || '提交失败，请稍后重试。';
+        statusEl.classList.add('error');
+      }
+    } catch {
+      statusEl.textContent = '网络请求异常，请检查网络连接后重试。';
+      statusEl.classList.add('error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHtml;
+    }
+  });
+</script>
