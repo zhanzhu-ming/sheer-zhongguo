@@ -5,16 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy"
+    "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/vercel": "^10.0.8",
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.0.0",
     "astro": "^6.0.0"
-  },
-  "devDependencies": {
-    "@astrojs/cloudflare": "^13.7.0",
-    "wrangler": "^4.169.1"
   }
 }

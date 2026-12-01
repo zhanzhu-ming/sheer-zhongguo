@@ -3,7 +3,7 @@
 ## 技术栈
 
 - Astro 6
-- Cloudflare Workers（`@astrojs/cloudflare`）
+- Vercel（`@astrojs/vercel`）
 - Supabase Database（通过服务端 Supabase JS SDK 写入）
 - 询盘接口：`POST /api/contact`
 
@@ -12,37 +12,39 @@
 在 Supabase Dashboard → SQL Editor 中执行 `supabase/schema.sql`，创建 `public.inquiries` 表并启用 RLS。
 
 网站服务端使用 Supabase Secret API key（`sb_secret_...`）或旧版 `service_role` JWT 写入。服务端高权限密钥会绕过 RLS，因此：
-- 只配置在 Cloudflare Worker 的 Secret 中；
+- 只配置在 Vercel 的 Environment Variables 中；
 - 绝不能使用 `PUBLIC_` 前缀；
 - 绝不能写入前端脚本、HTML、仓库或 `.env.example`；
 - 不要将密钥粘贴到聊天窗口或公开工单；
 - 不要给 `anon` / publishable key 开放读取询盘表的策略。
 
-## 2. Cloudflare Workers 配置
+## 2. Vercel 环境变量
 
-在 Cloudflare Dashboard 打开部署此站点的 Worker：
+在 Vercel Dashboard 打开本项目：
 
-`Workers & Pages → 选择 Worker → Settings → Variables and Secrets`
+`Project → Settings → Environment Variables`
 
 添加：
 
-| 名称 | 类型 | 值 |
-|---|---|---|
-| `SUPABASE_URL` | Variable | `https://你的项目ID.supabase.co` |
-| `SUPABASE_SECRET_KEY` | Secret | Supabase 新版 `sb_secret_...` |
+| 名称 | 值 |
+|---|---|
+| `SUPABASE_URL` | `https://你的项目ID.supabase.co` |
+| `SUPABASE_SECRET_KEY` | Supabase 新版 `sb_secret_...` |
 
-如果项目仍使用旧版密钥，可改为添加 `SUPABASE_SERVICE_ROLE_KEY`（Secret），值必须是旧版 `service_role` JWT。两种服务端密钥只需配置一种。`sb_publishable_...` / anon key 不是服务端高权限密钥，不能用于本接口。
+如果项目仍使用旧版密钥，可改为添加 `SUPABASE_SERVICE_ROLE_KEY`，值必须是旧版 `service_role` JWT。两种服务端密钥只需配置一种。`sb_publishable_...` / anon key 不是服务端高权限密钥，不能用于本接口。
 
-保存后重新部署 Worker，使新绑定在运行环境生效。
+生产、Preview 环境都需要配置。保存后重新部署，使新变量在运行环境生效。
+
+Framework Preset 保持 `Astro`。不要手动把 Output Directory 设为 `dist`，Vercel adapter 会输出 `.vercel/output`。
 
 ## 3. 本地开发
 
 ```bash
 npm install
-cp .env.example .dev.vars
+cp .env.example .env
 ```
 
-编辑 `.dev.vars`，填入真实 `SUPABASE_URL` 和 `SUPABASE_SECRET_KEY`。`.dev.vars` 已加入 `.gitignore`，不要提交。
+编辑 `.env`，填入真实 `SUPABASE_URL` 和 `SUPABASE_SECRET_KEY`。`.env` 已加入 `.gitignore`，不要提交。
 
 ```bash
 npm run dev
@@ -50,19 +52,21 @@ npm run dev
 
 ## 4. 构建与部署
 
+将仓库连接到 Vercel 后会自动执行：
+
 ```bash
 npm install
 npm run build
-npx wrangler deploy
 ```
 
-也可以执行：
+本地验证构建：
 
 ```bash
-npm run deploy
+npm install
+npm run build
 ```
 
-请在 Cloudflare Worker 的构建/部署设置中使用与项目一致的 Node.js 版本和依赖安装方式。Astro Cloudflare adapter 生成 Worker 构建产物；不要将本项目当作纯静态 Pages 网站发布，否则 `/api/contact` 服务端接口不会运行。
+Astro Vercel adapter 生成 Vercel Serverless 构建产物。不要把本项目当作纯静态站点发布，否则 `/api/contact` 服务端接口不会运行。
 
 ## 5. 询盘接口字段
 
@@ -73,7 +77,7 @@ npm run deploy
 - `consent`（必须同意）
 - `sourcePage`（来源页面）
 
-接口会校验必填项、邮箱格式及同意状态，再写入 `public.inquiries`。数据库错误细节只写入 Worker 日志，不返回给访客。
+接口会校验必填项、邮箱格式及同意状态，再写入 `public.inquiries`。数据库错误细节只写入服务端日志，不返回给访客。
 
 ## 6. 验证
 
@@ -81,7 +85,7 @@ npm run deploy
 
 `Table Editor → public.inquiries`
 
-确认新记录出现。若失败，先查看 Cloudflare Worker → Logs 中的服务端日志，再核对变量名称、密钥类型、SQL 表结构及 Worker 是否重新部署。
+确认新记录出现。若失败，先查看 Vercel → Deployments → 对应部署 → Logs / Functions 日志，再核对变量名称、密钥类型、SQL 表结构及是否重新部署。
 
 ## 安全说明
 

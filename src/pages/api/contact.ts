@@ -1,14 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createClient } from '@supabase/supabase-js';
-import { env } from 'cloudflare:workers';
 
 export const prerender = false;
-
-type RuntimeEnv = {
-  SUPABASE_URL?: string;
-  SUPABASE_SECRET_KEY?: string;
-  SUPABASE_SERVICE_ROLE_KEY?: string;
-};
 
 const json = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -66,14 +59,12 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ ok: false, error: '请勾选同意联系条款。' }, 400);
   }
 
-  // Astro 6 / @astrojs/cloudflare v13+ exposes bindings via cloudflare:workers.
-  const workerEnv = env as unknown as RuntimeEnv;
-  const supabaseUrl = workerEnv.SUPABASE_URL;
+  const supabaseUrl = import.meta.env.SUPABASE_URL;
   // Prefer the current Supabase Secret API key; also accept legacy service_role keys.
-  const supabaseKey = workerEnv.SUPABASE_SECRET_KEY || workerEnv.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseKey = import.meta.env.SUPABASE_SECRET_KEY || import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    console.error('Supabase configuration missing: check Cloudflare Worker bindings.');
+    console.error('Supabase configuration missing: check Vercel environment variables.');
     return json({
       ok: false,
       error: '服务器尚未完成数据库配置，请联系网站管理员。',
@@ -87,7 +78,7 @@ export const POST: APIRoute = async ({ request }) => {
       console.error('Invalid Supabase key type: publishable key cannot be used as a server secret.');
       return json({
         ok: false,
-        error: '数据库服务端密钥类型不正确，请管理员在 Cloudflare 中配置 Supabase Secret Key。',
+        error: '数据库服务端密钥类型不正确，请管理员在 Vercel 中配置 Supabase Secret Key。',
       }, 503);
     }
     try {
