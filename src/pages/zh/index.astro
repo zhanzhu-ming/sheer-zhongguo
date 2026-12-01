@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutOverviewSection from '../../components/AboutOverviewSection.astro';
+
+const categories = [
+  { n: '01', title: '植物提取物', en: 'BOTANICAL EXTRACTS', desc: '甄选天然植物原料，探索植物活性价值', tone: 'leaf' },
+  { n: '02', title: '天然果蔬粉', en: 'FRUIT & VEGETABLE POWDERS', desc: '保留自然风味与营养特性', tone: 'fruit' },
+  { n: '03', title: '植物蛋白', en: 'PLANT PROTEINS', desc: '为多元营养产品提供植物基选择', tone: 'protein' },
+  { n: '04', title: '功能性营养原料', en: 'FUNCTIONAL INGREDIENTS', desc: '脂质体活性成分与多元营养原料方案', tone: 'functional' },
+];
+const products = [
+  { title: '脂质体维生素C', spec: '包封率 / 规格：支持定制', tone: 'powder-gold' },
+  { title: '白藜芦醇', spec: '规格 / 含量：50% – 98%', tone: 'powder-white' },
+  { title: '芹菜素', spec: '规格 / 含量：98% HPLC', tone: 'powder-purple' },
+  { title: '豌豆蛋白', spec: '蛋白含量：≥ 80%', tone: 'powder-beige' },
+];
+const applications = [
+  { title: '食品饮料', desc: '天然配料与风味创新', tone: 'drink' },
+  { title: '膳食补充剂', desc: '多元营养产品开发', tone: 'supplement' },
+  { title: '保健食品', desc: '营养健康产品应用', tone: 'health' },
+  { title: '婴幼儿营养', desc: '细分营养需求探索', tone: 'baby' },
+  { title: '功能性食品', desc: '拓展食品应用场景', tone: 'food' },
+];
+---
+<BaseLayout
+  title="西安新维禾｜脂质体与天然植物营养原料"
+  description="西安新维禾专注脂质体原料、天然植物提取物、果蔬粉、植物蛋白及功能性营养原料。"
+  active="home"
+  lang="zh"
+  altHref="/"
+>
+  <section class="home-hero">
+    <div class="hero-bg image-placeholder placeholder-hero"><span>首页主视觉图片占位 · 植物叶片 / 果实 / 原料粉末</span></div>
+    <div class="container hero-content">
+      <p class="eyebrow">NATURAL INGREDIENTS · BETTER NUTRITION</p>
+      <h1>探索天然植物力量<br /><em>赋能健康营养未来</em></h1>
+      <p class="hero-desc">专注脂质体活性成分、天然植物提取物、果蔬粉及植物蛋白<br class="desktop-only" />为全球客户提供高品质原料与定制化解决方案</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="/zh/products/">探索产品 <span>↗</span></a><a class="btn btn-outline" href="/zh/about/">了解我们</a></div>
+      <div class="hero-note"><span></span> 植物灵感 · 脂质体科技 · 品质交付</div>
+    </div>
+    <div class="hero-index"><b>01</b><span></span> 04</div>
+  </section>
+
+  <AboutOverviewSection lang="zh" />
+
+  <section class="section products-section">
+    <div class="container">
+      <div class="section-heading"><div><span class="section-kicker">OUR PRODUCT PORTFOLIO</span><h2>天然原料产品矩阵</h2><p>源于自然 · 精于品质 · 应用于多元健康领域</p></div><a class="text-link" href="/zh/products/">查看全部产品 <span>↗</span></a></div>
+      <div class="category-grid">
+        {categories.map((item) => <a class="category-card" href="/zh/products/"><div class={`category-image image-placeholder ${item.tone}`}><span>图片占位</span><b>{item.n}</b></div><div class="category-copy"><div><h3>{item.title}</h3><small>{item.en}</small><p>{item.desc}</p></div><span class="round-arrow">↗</span></div></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section featured-section">
+    <div class="container">
+      <div class="section-heading"><div><span class="section-kicker">FEATURED INGREDIENTS</span><h2>精选明星原料</h2><p>聚焦核心产品信息，助力客户高效选品</p></div><a class="text-link" href="/zh/products/">浏览产品目录 <span>↗</span></a></div>
+      <div class="product-grid">
+        {products.map((item, i) => <a class="product-card" href="/zh/products/"><div class={`product-visual image-placeholder ${item.tone}`}><span>产品图片占位</span><small>INGREDIENT 0{i + 1}</small></div><div class="product-info"><div><h3>{item.title}</h3><p>{item.spec}</p></div><span class="round-arrow">↗</span></div></a>)}
+      </div>
+      <p class="content-note">注：产品名称为页面展示示例，正式上线前请按实际产品目录核对、增删。</p>
+    </div>
+  </section>
+
+  <section class="section application-section">
+    <div class="container">
+      <div class="section-heading"><div><span class="section-kicker">APPLICATIONS</span><h2>多元应用领域</h2><p>以天然营养原料，支持不同产业的产品创新</p></div><a class="text-link" href="/zh/services/">了解解决方案 <span>↗</span></a></div>
+      <div class="application-grid">
+        {applications.map((item, i) => <a class="application-card" href="/zh/services/"><div class={`application-image image-placeholder app-${item.tone}`}><span>场景图片占位</span><b>0{i + 1}</b></div><h3>{item.title}</h3><p>{item.desc}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="rd-section">
+    <div class="rd-image image-placeholder"><span>研发实验室 / 检测场景图片占位</span></div>
+    <div class="rd-content"><span class="section-kicker">R&D AND INNOVATION</span><h2>研发与技术优势</h2><p>从天然原料到脂质体递送解决方案，持续为客户提供专业支持。</p><ul><li>原料筛选与应用研究</li><li>脂质体包埋与粒径工艺优化</li><li>检测分析与质量控制</li><li>定制化产品开发支持</li></ul><a class="btn btn-outline" href="/zh/about/">了解研发实力 <span>↗</span></a></div>
+    <div class="rd-decoration"></div>
+  </section>
+
+  <section class="quality-section">
+    <div class="container quality-layout"><div class="quality-copy"><span class="section-kicker">QUALITY ASSURANCE</span><h2>质量与供应保障</h2><p>以规范管理和稳定交付，建立长期可靠的合作关系。</p><a class="text-link" href="/zh/about/">了解质量管理 <span>↗</span></a></div><div class="quality-photo image-placeholder"><span>生产环境 / 检测设备图片占位</span></div><div class="quality-points"><span>原料审核</span><span>过程管控</span><span>检测验证</span><span>供应协同</span></div></div>
+  </section>
+
+  <section class="section news-section">
+    <div class="container">
+      <div class="section-heading"><div><span class="section-kicker">NEWS & INSIGHTS</span><h2>新闻资讯与专业资源</h2><p>关注行业趋势，分享产品知识与企业动态</p></div><a class="text-link" href="/zh/news/">查看全部资讯 <span>↗</span></a></div>
+      <div class="news-grid">
+        <a class="news-card news-feature" href="/zh/news/"><div class="news-image image-placeholder news-leaf"><span>资讯图片占位</span><b>FEATURED</b></div><div class="news-copy"><small>行业洞察　·　2026</small><h3>脂质体递送技术如何提升活性营养成分的生物利用度</h3><p>围绕磷脂双分子层包埋技术与应用场景，助力下游品牌打造差异化配方。</p><span class="text-link">阅读更多 ↗</span></div></a>
+        <a class="news-card" href="/zh/news/"><div class="news-image image-placeholder news-fruit"><span>资讯图片占位</span></div><div class="news-copy"><small>产品知识　·　2026</small><h3>果蔬粉原料：从自然来源到多元应用</h3><span class="text-link">阅读更多 ↗</span></div></a>
+        <a class="news-card" href="/zh/news/"><div class="news-image image-placeholder news-lab"><span>资讯图片占位</span></div><div class="news-copy"><small>企业动态　·　2026</small><h3>持续提升品质管理与客户服务能力</h3><span class="text-link">阅读更多 ↗</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-banner">
+    <div class="contact-backdrop image-placeholder"><span>自然植物 / 客服团队背景图占位</span></div>
+    <div class="container contact-content"><span class="section-kicker">LET'S GROW TOGETHER</span><h2>携手新维禾，共创健康美好未来</h2><p>寻找可靠的天然营养原料与定制化解决方案？欢迎与我们联系。</p><a class="btn btn-white" href="mailto:info@sheerherb.com">联系合作团队 <span>↗</span></a></div>
+    <div class="contact-person image-placeholder"><span>客服 / 团队形象图片占位</span></div>
+  </section>
+</BaseLayout>

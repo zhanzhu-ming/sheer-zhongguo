@@ -1,0 +1,119 @@
+---
+const stats = [
+  {
+    num: '2017',
+    sup: '年',
+    desc: '创立于西安植物提取核心产区，深耕功能性健康原料研发与供应。',
+    icon: 'building',
+  },
+  {
+    num: '90',
+    sup: '%+',
+    desc: '脂质体包埋技术显著提升活性成分稳定性与生物利用度。',
+    icon: 'liposome',
+  },
+  {
+    num: '200',
+    sup: '+',
+    desc: '涵盖脂质体系列及高纯度标准化植物提取物产品矩阵。',
+    icon: 'flask',
+  },
+  {
+    num: '50',
+    sup: '+',
+    desc: '产品与技术方案出口至北美、欧洲、东南亚等全球 50+ 个国家和地区。',
+    icon: 'globe',
+  },
+  {
+    num: '100',
+    sup: '%',
+    desc: '全批次可追溯质控，规范配备 COA、TDS、SDS 等完整合规技术文件。',
+    icon: 'shield',
+  },
+  {
+    num: '1000',
+    sup: '+',
+    desc: '累计服务全球膳食补充剂、功能食品及个护品牌客户。',
+    icon: 'partners',
+  },
+];
+---
+
+<section class="about-overview-section">
+  <div class="container about-overview-grid">
+    <div class="about-overview-left">
+      <div>
+        <h2>关于新维禾</h2>
+        <p>西安新维禾是一家专注于脂质体递送技术与标准化植物提取物的生物科技企业。我们致力于为全球营养保健与功能食品品牌，提供高生物利用度、批次稳定的创新活性原料。</p>
+      </div>
+      <div>
+        <a class="pill-cta" href="/about/">
+          <span>了解更多</span>
+          <span class="pill-cta-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="about-metrics-grid">
+      {stats.map((item) => (
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-icon" aria-hidden="true">
+              {item.icon === 'building' && (
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="14" height="24" rx="2"/>
+                  <path d="M20 14h8a2 2 0 0 1 2 2v14H20"/>
+                  <path d="M10 11h2M14 11h2M10 16h2M14 16h2M10 21h2M14 21h2M24 19h2M24 24h2"/>
+                </svg>
+              )}
+              {item.icon === 'liposome' && (
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="18" r="12"/>
+                  <circle cx="18" cy="18" r="6.5" stroke-dasharray="2.5 2.5"/>
+                  <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+                  <path d="M18 3v3M18 30v3M3 18h3M30 18h3"/>
+                </svg>
+              )}
+              {item.icon === 'flask' && (
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 6h8M16 6v6l-6.5 11.5A3 3 0 0 0 12.1 28h11.8a3 3 0 0 0 2.6-4.5L20 12V6"/>
+                  <path d="M11.5 21h13"/>
+                  <circle cx="16" cy="24" r="1" fill="currentColor"/>
+                  <circle cx="20.5" cy="23.5" r="1" fill="currentColor"/>
+                </svg>
+              )}
+              {item.icon === 'globe' && (
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="18" r="12"/>
+                  <ellipse cx="18" cy="18" rx="5.5" ry="12"/>
+                  <path d="M6.5 14h23M6.5 22h23"/>
+                </svg>
+              )}
+              {item.icon === 'shield' && (
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 5l10 4v8.5c0 6.5-4.3 11.4-10 13.5-5.7-2.1-10-7-10-13.5V9l10-4z"/>
+                  <path d="M13.5 18.2l3 3 6-6"/>
+                </svg>
+              )}
+              {item.icon === 'partners' && (
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3.5"/>
+                  <circle cx="24" cy="12" r="3.5"/>
+                  <path d="M6 27c0-3.8 2.7-6.5 6-6.5 1.8 0 3.4.8 4.5 2"/>
+                  <path d="M30 27c0-3.8-2.7-6.5-6-6.5-1.8 0-3.4.8-4.5 2"/>
+                  <circle cx="18" cy="16" r="3"/>
+                  <path d="M12.5 29c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/>
+                </svg>
+              )}
+            </span>
+            <div class="metric-number">
+              <span class="num-val">{item.num}</span>
+              <sup class="num-sup">{item.sup}</sup>
+            </div>
+          </div>
+          <p class="metric-desc">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

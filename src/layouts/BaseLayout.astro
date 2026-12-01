@@ -1,0 +1,27 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const {
+  title = '西安新维禾｜脂质体与天然植物营养原料',
+  description = '西安新维禾专注脂质体原料、天然植物提取物、果蔬粉、植物蛋白及功能性营养原料。',
+  active = 'home',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f8f3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header active={active} />
+    <main><slot /></main>
+    <Footer />
+  </body>
+</html>
