@@ -4,35 +4,51 @@
 
 - Astro 6
 - Cloudflare Workers（`@astrojs/cloudflare`）
-- SheerDDS 询盘管理系统（浏览器端脚本接入）
+- Supabase Database（通过服务端 Supabase JS SDK 写入）
+- 询盘接口：`POST /api/contact`
 
-## 询盘接入方式
+## 1. Supabase 数据库准备
 
-本项目当前采用 **SheerDDS 脚本接入**，不再通过 Supabase 保存网站询盘。
+在 Supabase Dashboard → SQL Editor 中执行 `supabase/schema.sql`，创建 `public.inquiries` 表并启用 RLS。
 
-全站脚本位于 `src/layouts/BaseLayout.astro` 的 `</body>` 之前：
+网站服务端使用 Supabase Secret API key（`sb_secret_...`）或旧版 `service_role` JWT 写入。服务端高权限密钥会绕过 RLS，因此：
+- 只配置在 Cloudflare Worker 的 Secret 中；
+- 绝不能使用 `PUBLIC_` 前缀；
+- 绝不能写入前端脚本、HTML、仓库或 `.env.example`；
+- 不要将密钥粘贴到聊天窗口或公开工单；
+- 不要给 `anon` / publishable key 开放读取询盘表的策略。
 
-```html
-<script
-  src="https://admin.sheerdds.com/intake.js"
-  data-site="SH-13042953216"
-  async
-></script>
+## 2. Cloudflare Workers 配置
+
+在 Cloudflare Dashboard 打开部署此站点的 Worker：
+
+`Workers & Pages → 选择 Worker → Settings → Variables and Secrets`
+
+添加：
+
+| 名称 | 类型 | 值 |
+|---|---|---|
+| `SUPABASE_URL` | Variable | `https://你的项目ID.supabase.co` |
+| `SUPABASE_SECRET_KEY` | Secret | Supabase 新版 `sb_secret_...` |
+
+如果项目仍使用旧版密钥，可改为添加 `SUPABASE_SERVICE_ROLE_KEY`（Secret），值必须是旧版 `service_role` JWT。两种服务端密钥只需配置一种。`sb_publishable_...` / anon key 不是服务端高权限密钥，不能用于本接口。
+
+保存后重新部署 Worker，使新绑定在运行环境生效。
+
+## 3. 本地开发
+
+```bash
+npm install
+cp .env.example .dev.vars
 ```
 
-联系表单位于 `src/components/ContactFormSection.astro`。表单保留字段名称、`id="inquiry-form"` 和原有页面样式，交由 SheerDDS 脚本识别和回传。
+编辑 `.dev.vars`，填入真实 `SUPABASE_URL` 和 `SUPABASE_SECRET_KEY`。`.dev.vars` 已加入 `.gitignore`，不要提交。
 
-### 在 SheerDDS 后台完成设置
+```bash
+npm run dev
+```
 
-1. 在站点设置中选择「脚本接入」。
-2. 确认「表单回传」开关已开启。
-3. 保存更改。
-4. 部署本项目后，打开网站联系页面提交一条测试询盘。
-5. 在 SheerDDS 后台检查是否出现该条回传记录，并完成字段识别/映射。
-
-> 注意：脚本是否成功识别并回传表单，必须以 SheerDDS 后台实际收到测试记录为准。若后台未收到记录，不要把表单视为已接通。
-
-## 部署
+## 4. 构建与部署
 
 ```bash
 npm install
@@ -46,22 +62,27 @@ npx wrangler deploy
 npm run deploy
 ```
 
-本项目使用 Cloudflare Workers，不要作为纯静态 Pages 网站部署。
+请在 Cloudflare Worker 的构建/部署设置中使用与项目一致的 Node.js 版本和依赖安装方式。Astro Cloudflare adapter 生成 Worker 构建产物；不要将本项目当作纯静态 Pages 网站发布，否则 `/api/contact` 服务端接口不会运行。
 
-## 表单字段
+## 5. 询盘接口字段
 
-- `name`：姓名（必填）
-- `email`：邮箱（必填）
-- `phone`：电话 / WhatsApp
-- `product`：产品（必填）
-- `company`：公司
-- `intent`：询盘意向
-- `quantity`：订购数量
-- `message`：留言
-- `consent`：联系同意
+前端表单提交至 `POST /api/contact`，字段为：
 
-## 关于旧 Supabase 配置
+- `name`、`email`、`product`（必填）
+- `phone`、`company`、`intent`、`quantity`、`message`（选填）
+- `consent`（必须同意）
+- `sourcePage`（来源页面）
 
-当前网站前端不再调用 `/api/contact`，该 API 路由已移除，代码不再向 Supabase `inquiries` 表写入询盘。原 Supabase 项目和历史数据不会因本次代码修改而自动删除。
+接口会校验必填项、邮箱格式及同意状态，再写入 `public.inquiries`。数据库错误细节只写入 Worker 日志，不返回给访客。
 
-确认 SheerDDS 后台稳定收到测试询盘后，可以再从 Cloudflare Worker 设置中移除旧的 `SUPABASE_URL`、`SUPABASE_SECRET_KEY` 等绑定。不要删除 Supabase 项目或历史数据，除非确认不再需要它们。
+## 6. 验证
+
+部署后通过网站“联系我们”表单提交一条测试询盘，然后在 Supabase：
+
+`Table Editor → public.inquiries`
+
+确认新记录出现。若失败，先查看 Cloudflare Worker → Logs 中的服务端日志，再核对变量名称、密钥类型、SQL 表结构及 Worker 是否重新部署。
+
+## 安全说明
+
+你上传的原 `.env.example` 将 `sb_publishable_...` 填在 `SUPABASE_SERVICE_ROLE_KEY` 字段中，名称与密钥类型不匹配。本版本已移除该值并改为占位符。请不要把 publishable key 当作 Secret Key 使用。

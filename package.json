@@ -9,6 +9,8 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.8.0",
+    "@supabase/supabase-js": "^2.0.0",
     "astro": "^6.0.0"
   },
   "devDependencies": {
