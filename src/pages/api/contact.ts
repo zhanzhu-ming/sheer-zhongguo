@@ -5,7 +5,23 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    const body = await request.json();
+    // 1. 同时兼容 JSON 和 FormData 两种提交格式
+    const contentType = request.headers.get('content-type') || '';
+    let body: Record<string, unknown> = {};
+
+    if (contentType.includes('application/json')) {
+      body = await request.json();
+    } else if (
+      contentType.includes('multipart/form-data') ||
+      contentType.includes('application/x-www-form-urlencoded')
+    ) {
+      const formData = await request.formData();
+      body = Object.fromEntries(formData.entries());
+    } else {
+      // 兜底尝试按文本解析 JSON
+      const rawText = await request.text();
+      body = rawText ? JSON.parse(rawText) : {};
+    }
 
     const name = String(body.name ?? '').trim();
     const email = String(body.email ?? '').trim();
@@ -15,8 +31,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const intent = String(body.intent ?? '').trim();
     const quantity = String(body.quantity ?? '').trim();
     const message = String(body.message ?? '').trim();
-    const consent = Boolean(body.consent);
-    const sourcePage = String(body.sourcePage ?? '').trim();
+    // 兼容布尔值 true 或表单复选框传来的 "on" / "true"
+    const consent = body.consent === true || body.consent === 'true' || body.consent === 'on';
+    const sourcePage = String(body.sourcePage ?? body.source_page ?? '').trim();
 
     if (!name || !email || !product) {
       return new Response(
@@ -32,7 +49,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    // 兼容 Cloudflare 运行时环境变量与本地 .env 环境变量
     const runtimeEnv =
       (locals as { runtime?: { env?: Record<string, string> } }).runtime?.env ?? {};
     const supabaseUrl = runtimeEnv.SUPABASE_URL || import.meta.env.SUPABASE_URL;
@@ -70,7 +86,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (error) {
       console.error('Supabase insert error:', error);
       return new Response(
-        JSON.stringify({ ok: false, error: '保存询盘数据失败，请稍后重试。' }),
+        JSON.stringify({ ok: false, error: `保存询盘数据失败：${error.message}` }),
         { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -82,7 +98,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
   } catch (err) {
     console.error('Contact API error:', err);
     return new Response(
-      JSON.stringify({ ok: false, error: '请求格式错误。' }),
+      JSON.stringify({
+        ok: false,
+        error: `请求处理异常：${err instanceof Error ? err.message : '请求格式错误'}`,
+      }),
       { status: 400, headers: { 'Content-Type': 'application/json' } }
     );
   }
