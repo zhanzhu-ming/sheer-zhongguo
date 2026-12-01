@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { createClient } from '@supabase/supabase-js';
+import { env as cfEnv } from 'cloudflare:workers';
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     // 1. 同时兼容 JSON 和 FormData 两种提交格式
     const contentType = request.headers.get('content-type') || '';
@@ -18,7 +19,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
       const formData = await request.formData();
       body = Object.fromEntries(formData.entries());
     } else {
-      // 兜底尝试按文本解析 JSON
       const rawText = await request.text();
       body = rawText ? JSON.parse(rawText) : {};
     }
@@ -31,7 +31,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const intent = String(body.intent ?? '').trim();
     const quantity = String(body.quantity ?? '').trim();
     const message = String(body.message ?? '').trim();
-    // 兼容布尔值 true 或表单复选框传来的 "on" / "true"
     const consent = body.consent === true || body.consent === 'true' || body.consent === 'on';
     const sourcePage = String(body.sourcePage ?? body.source_page ?? '').trim();
 
@@ -49,12 +48,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
       );
     }
 
-    const runtimeEnv =
-      (locals as { runtime?: { env?: Record<string, string> } }).runtime?.env ?? {};
-    const supabaseUrl = runtimeEnv.SUPABASE_URL || import.meta.env.SUPABASE_URL;
+    // 2. Astro v6 + Cloudflare Workers 获取环境变量
+    const workerEnv = (cfEnv ?? {}) as Record<string, string | undefined>;
+    const supabaseUrl = workerEnv.SUPABASE_URL || import.meta.env.SUPABASE_URL;
     const supabaseKey =
-      runtimeEnv.SUPABASE_SERVICE_ROLE_KEY ||
-      runtimeEnv.SUPABASE_ANON_KEY ||
+      workerEnv.SUPABASE_SERVICE_ROLE_KEY ||
+      workerEnv.SUPABASE_ANON_KEY ||
       import.meta.env.SUPABASE_SERVICE_ROLE_KEY ||
       import.meta.env.SUPABASE_ANON_KEY;
 
