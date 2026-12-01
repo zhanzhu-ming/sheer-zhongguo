@@ -10,6 +10,7 @@ const {
 } = Astro.props;
 ---
 <!doctype html>
+
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -19,9 +20,17 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
+
   <body>
     <Header active={active} />
     <main><slot /></main>
     <Footer />
+
+    <!-- SheerDDS 询盘管理系统 -->
+    <script
+      src="https://admin.sheerdds.com/intake.js"
+      data-site="SH-13042953216"
+      async
+    ></script>
   </body>
 </html>
