@@ -85,7 +85,22 @@ Astro Vercel adapter 生成 Vercel Serverless 构建产物。不要把本项目�
 
 `Table Editor → public.inquiries`
 
-确认新记录出现。若失败，先查看 Vercel → Deployments → 对应部署 → Logs / Functions 日志，再核对变量名称、密钥类型、SQL 表结构及是否重新部署。
+确认新记录出现。
+
+## 7. 提交失败排查
+
+页面提示「询盘暂时保存失败」表示接口已经连上 Supabase，但写入 `public.inquiries` 失败。把 Vercel 连接到 Supabase 只会注入环境变量，**不会创建询盘表**。
+
+按下面顺序检查：
+
+1. 打开 Supabase → SQL Editor，整段执行仓库里的 `supabase/schema.sql`。
+2. 打开 Table Editor，确认存在 `public.inquiries`，且包含 `name`、`email`、`product`、`consent`、`source_page` 等字段。
+3. 打开 Vercel → Settings → Environment Variables，确认：
+   - `SUPABASE_URL` 为 `https://项目ID.supabase.co`（不要填 Postgres 连接串）
+   - `SUPABASE_SECRET_KEY` 为 `sb_secret_...`，或 `SUPABASE_SERVICE_ROLE_KEY` 为 Legacy `service_role` JWT
+   - 生产环境和 Preview 都已配置，改完变量后重新部署
+4. 若 `sb_secret_` 仍被拒绝，改用 Dashboard → Project Settings → API Keys → Legacy 中的 `service_role`，填到 `SUPABASE_SERVICE_ROLE_KEY`，并删掉错误的 `SUPABASE_SECRET_KEY`。
+5. 查看 Vercel → Deployments → 对应部署 → Functions 日志，搜索 `Supabase inquiry insert failed`。
 
 ## 安全说明
 

@@ -15,6 +15,58 @@ const json = (body: Record<string, unknown>, status = 200) =>
 const clean = (value: unknown, maxLength: number) =>
   String(value ?? '').trim().slice(0, maxLength);
 
+const readEnv = (name: 'SUPABASE_URL' | 'SUPABASE_SECRET_KEY' | 'SUPABASE_SERVICE_ROLE_KEY') => {
+  const fromMeta = import.meta.env[name];
+  const fromProcess = typeof process !== 'undefined' ? process.env[name] : undefined;
+  return String(fromMeta || fromProcess || '').trim();
+};
+
+const insertFailureMessage = (error: {
+  code?: string;
+  message?: string;
+  details?: string;
+  hint?: string;
+}) => {
+  const code = String(error.code ?? '');
+  const message = String(error.message ?? '').toLowerCase();
+  const blob = `${code} ${message} ${error.details ?? ''} ${error.hint ?? ''}`.toLowerCase();
+
+  if (
+    code === 'PGRST205' ||
+    code === 'PGRST106' ||
+    code === '42P01' ||
+    blob.includes('schema cache') ||
+    blob.includes('does not exist')
+  ) {
+    return '询盘表尚未创建。请在 Supabase SQL Editor 执行 supabase/schema.sql，然后重新提交。';
+  }
+
+  if (code === 'PGRST204' || (blob.includes('could not find the') && blob.includes('column'))) {
+    return '询盘表字段与网站不一致。请在 Supabase SQL Editor 重新执行最新的 supabase/schema.sql。';
+  }
+
+  if (
+    code === '42501' ||
+    code === 'PGRST301' ||
+    blob.includes('row-level security') ||
+    blob.includes('permission denied')
+  ) {
+    return '数据库权限阻止了写入。请确认 Vercel 使用 Secret Key 或 legacy service_role，并重新执行 schema.sql。';
+  }
+
+  if (
+    blob.includes('invalid api key') ||
+    blob.includes('invalid jwt') ||
+    blob.includes('jws') ||
+    blob.includes('unauthorized') ||
+    blob.includes('malformed')
+  ) {
+    return 'Supabase 密钥被拒绝。请确认 SUPABASE_URL 与密钥来自同一项目；若 sb_secret_ 无效，改用 Legacy service_role JWT。';
+  }
+
+  return '询盘暂时保存失败，请稍后重试或通过其他方式联系我们。';
+};
+
 export const POST: APIRoute = async ({ request }) => {
   let body: Record<string, unknown>;
 
@@ -59,15 +111,23 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ ok: false, error: '请勾选同意联系条款。' }, 400);
   }
 
-  const supabaseUrl = import.meta.env.SUPABASE_URL;
+  const supabaseUrl = readEnv('SUPABASE_URL').replace(/\/+$/, '');
   // Prefer the current Supabase Secret API key; also accept legacy service_role keys.
-  const supabaseKey = import.meta.env.SUPABASE_SECRET_KEY || import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseKey = readEnv('SUPABASE_SECRET_KEY') || readEnv('SUPABASE_SERVICE_ROLE_KEY');
 
   if (!supabaseUrl || !supabaseKey) {
     console.error('Supabase configuration missing: check Vercel environment variables.');
     return json({
       ok: false,
       error: '服务器尚未完成数据库配置，请联系网站管理员。',
+    }, 503);
+  }
+
+  if (!/^https:\/\//i.test(supabaseUrl) || /postgres/i.test(supabaseUrl)) {
+    console.error('SUPABASE_URL is not the https://<project>.supabase.co API URL.');
+    return json({
+      ok: false,
+      error: '数据库地址配置不正确，请使用 https://项目ID.supabase.co，不要使用 Postgres 连接串。',
     }, 503);
   }
 
@@ -100,12 +160,25 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   try {
+    const useOpaqueSecret = supabaseKey.startsWith('sb_secret_');
     const supabase = createClient(supabaseUrl, supabaseKey, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
         detectSessionInUrl: false,
       },
+      global: useOpaqueSecret
+        ? {
+            fetch: (input, init) => {
+              const headers = new Headers(init?.headers);
+              headers.set('apikey', supabaseKey);
+              if (headers.get('Authorization') === `Bearer ${supabaseKey}`) {
+                headers.delete('Authorization');
+              }
+              return fetch(input, { ...init, headers });
+            },
+          }
+        : {},
     });
 
     const { error } = await supabase.from('inquiries').insert({
@@ -122,14 +195,15 @@ export const POST: APIRoute = async ({ request }) => {
     });
 
     if (error) {
-      // Keep provider details in server logs only; do not expose schema or auth internals.
       console.error('Supabase inquiry insert failed:', {
         code: error.code,
         message: error.message,
+        details: error.details,
+        hint: error.hint,
       });
       return json({
         ok: false,
-        error: '询盘暂时保存失败，请稍后重试或通过其他方式联系我们。',
+        error: insertFailureMessage(error),
       }, 502);
     }
 
