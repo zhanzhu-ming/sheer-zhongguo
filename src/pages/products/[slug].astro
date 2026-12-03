@@ -64,7 +64,7 @@ const specs = [
           </ul>
 
           <div class="pd-actions">
-            <a class="btn btn-primary pd-btn-sample" href="/contact/">联系我们 / 样品申请</a>
+            <a class="btn btn-primary pd-btn-sample" href={`/contact/?product=${encodeURIComponent(product.title)}&intent=${encodeURIComponent('申请样品')}`}>联系我们 / 样品申请</a>
             <a class="btn btn-outline pd-btn-back" href={`/products/?cat=${product.category}`}>返回该分类</a>
           </div>
         </div>

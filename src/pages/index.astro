@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AboutOverviewSection from '../components/AboutOverviewSection.astro';
+import { getHomeNews, newsYear } from '../data/news';
+
+const homeNews = getHomeNews();
+const [featuredNews, ...sideNews] = homeNews;
 
 // 产品服务（轮播用）
 const serviceCategories = [
@@ -143,22 +147,40 @@ const showcaseProducts = [
   <!-- 多元应用领域 已按要求删除 -->
 
   <section class="rd-section">
-    <div class="rd-image slot-photo"><img src="/images/lab.jpg" alt="研发实验室" /></div>
+    <div class="rd-image slot-photo"><img src="/images/about/laboratory-benches.jpg" alt="实验室" /></div>
     <div class="rd-content"><span class="section-kicker">R&D AND INNOVATION</span><h2>研发与技术优势</h2><p>从天然原料到脂质体递送解决方案，持续为客户提供专业支持。</p><ul><li>原料筛选与应用研究</li><li>脂质体包埋与粒径工艺优化</li><li>检测分析与质量控制</li><li>定制化产品开发支持</li></ul><a class="btn btn-outline" href="/about/">了解研发实力 <span>↗</span></a></div>
     <div class="rd-decoration"></div>
   </section>
 
   <section class="quality-section">
-    <div class="container quality-layout"><div class="quality-copy"><span class="section-kicker">QUALITY ASSURANCE</span><h2>质量与供应保障</h2><p>以规范管理和稳定交付，建立长期可靠的合作关系。</p><a class="text-link" href="/about/">了解质量管理 <span>↗</span></a></div><div class="quality-photo slot-photo"><img src="/images/production.jpg" alt="生产与检测环境" /></div><div class="quality-points"><span>原料审核</span><span>过程管控</span><span>检测验证</span><span>供应协同</span></div></div>
+    <div class="container quality-layout"><div class="quality-copy"><span class="section-kicker">QUALITY ASSURANCE</span><h2>质量与供应保障</h2><p>以规范管理和稳定交付，建立长期可靠的合作关系。</p><a class="text-link" href="/about/">了解质量管理 <span>↗</span></a></div><div class="quality-photo slot-photo"><img src="/images/about/granulation-03.jpg" alt="制粒车间" /></div><div class="quality-points"><span>原料审核</span><span>过程管控</span><span>检测验证</span><span>供应协同</span></div></div>
   </section>
 
   <section class="section news-section">
     <div class="container">
       <div class="section-heading"><div><span class="section-kicker">NEWS & INSIGHTS</span><h2>新闻资讯与专业资源</h2><p>关注行业趋势，分享产品知识与企业动态</p></div><a class="text-link" href="/news/">查看全部资讯 <span>↗</span></a></div>
       <div class="news-grid">
-        <a class="news-card news-feature" href="/news/"><div class="news-image slot-photo"><img src="/images/news-liposome.jpg" alt="" /><b>FEATURED</b></div><div class="news-copy"><small>行业洞察　·　2026</small><h3>脂质体递送技术如何提升活性营养成分的生物利用度</h3><p>围绕磷脂双分子层包埋技术与应用场景，助力下游品牌打造差异化配方。</p><span class="text-link">阅读更多 ↗</span></div></a>
-        <a class="news-card" href="/news/"><div class="news-image slot-photo"><img src="/images/categories/fruit.jpg" alt="" /></div><div class="news-copy"><small>产品知识　·　2026</small><h3>果蔬粉原料：从自然来源到多元应用</h3><span class="text-link">阅读更多 ↗</span></div></a>
-        <a class="news-card" href="/news/"><div class="news-image slot-photo"><img src="/images/lab.jpg" alt="" /></div><div class="news-copy"><small>企业动态　·　2026</small><h3>持续提升品质管理与客户服务能力</h3><span class="text-link">阅读更多 ↗</span></div></a>
+        {featuredNews && (
+          <a class="news-card news-feature" href={`/news/${featuredNews.slug}/`}>
+            <div class="news-image slot-photo"><img src={featuredNews.image} alt={featuredNews.imageAlt} /><b>FEATURED</b></div>
+            <div class="news-copy">
+              <small>{featuredNews.categoryLabel}　·　{newsYear(featuredNews.date)}</small>
+              <h3>{featuredNews.title}</h3>
+              <p>{featuredNews.excerpt}</p>
+              <span class="text-link">阅读更多 ↗</span>
+            </div>
+          </a>
+        )}
+        {sideNews.map((item) => (
+          <a class="news-card" href={`/news/${item.slug}/`}>
+            <div class="news-image slot-photo"><img src={item.image} alt={item.imageAlt} /></div>
+            <div class="news-copy">
+              <small>{item.categoryLabel}　·　{newsYear(item.date)}</small>
+              <h3>{item.title}</h3>
+              <span class="text-link">阅读更多 ↗</span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>

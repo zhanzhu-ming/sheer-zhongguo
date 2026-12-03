@@ -5,9 +5,25 @@ const { lang = 'default' } = Astro.props;
   <div class="container inquiry-wrap">
     <div class="inquiry-header">
       <span class="section-kicker">CONTACT &amp; INQUIRY</span>
-      <h1>联系我们</h1>
-      <p class="inquiry-lead">姓名、邮箱，以及你需要的原料。</p>
+      <h1>合作咨询</h1>
+      <p class="inquiry-lead">写下原料和规格。我们据此回复报价、样品或技术文件。</p>
     </div>
+
+    <ol class="consult-steps">
+      <li><b>01</b><span>说明原料、规格和用途</span></li>
+      <li><b>02</b><span>核对供应、包装与文件</span></li>
+      <li><b>03</b><span>回复报价、样品或 COA</span></li>
+    </ol>
+
+    <div class="consult-paths" id="consult-paths">
+      <button type="button" data-intent="索取报价">索取报价</button>
+      <button type="button" data-intent="申请样品">申请样品</button>
+      <button type="button" data-intent="定制规格 / OEM">定制规格</button>
+      <button type="button" data-intent="技术资料 / COA">技术资料</button>
+      <button type="button" data-intent="商务合作">商务合作</button>
+    </div>
+
+    <p id="inquiry-context" class="inquiry-context" hidden></p>
 
     <form id="inquiry-form" class="inquiry-card" data-lang={lang} novalidate>
       <div class="form-grid-2">
@@ -107,9 +123,63 @@ const { lang = 'default' } = Astro.props;
   }
   .inquiry-lead {
     margin: 0;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 500;
     color: #555956;
+  }
+  .consult-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 0;
+  }
+  .consult-steps li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #ece9e2;
+    border-radius: 12px;
+    color: #3d4d44;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .consult-steps b {
+    color: #1e5c3a;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .consult-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .consult-paths button {
+    border: 1px solid #e1e3e1;
+    background: #fff;
+    color: #42594a;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .consult-paths button.active,
+  .consult-paths button:hover {
+    background: #24583d;
+    border-color: #24583d;
+    color: #fff;
+  }
+  .inquiry-context {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: #3f7649;
+    font-weight: 600;
   }
   .inquiry-card {
     background: #ffffff;
@@ -217,7 +287,8 @@ const { lang = 'default' } = Astro.props;
     .inquiry-card {
       padding: 24px 18px;
     }
-    .form-grid-2 {
+    .form-grid-2,
+    .consult-steps {
       grid-template-columns: 1fr;
     }
   }
@@ -227,6 +298,47 @@ const { lang = 'default' } = Astro.props;
   const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
   const statusEl = document.getElementById('form-status') as HTMLParagraphElement | null;
+  const contextEl = document.getElementById('inquiry-context') as HTMLParagraphElement | null;
+  const intentSelect = document.getElementById('intent') as HTMLSelectElement | null;
+  const productInput = document.getElementById('product') as HTMLInputElement | null;
+  const quantitySelect = document.getElementById('quantity') as HTMLSelectElement | null;
+  const pathButtons = document.querySelectorAll('#consult-paths button');
+
+  const setIntent = (intent: string) => {
+    if (!intentSelect) return;
+    const matched = Array.from(intentSelect.options).some((option) => option.value === intent);
+    if (!matched) return;
+    intentSelect.value = intent;
+    pathButtons.forEach((button) => {
+      button.classList.toggle('active', button.getAttribute('data-intent') === intent);
+    });
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const productParam = params.get('product')?.trim() || '';
+  const intentParam = params.get('intent')?.trim() || '';
+  const quantityParam = params.get('quantity')?.trim() || '';
+
+  if (productInput && productParam) productInput.value = productParam;
+  if (intentParam) setIntent(intentParam);
+  if (quantitySelect && quantityParam) {
+    const matched = Array.from(quantitySelect.options).some((option) => option.value === quantityParam);
+    if (matched) quantitySelect.value = quantityParam;
+  }
+  if (contextEl && (productParam || intentParam)) {
+    const parts = [intentParam, productParam].filter(Boolean);
+    contextEl.hidden = false;
+    contextEl.textContent = `当前咨询：${parts.join(' · ')}。规格和数量仍请你补充。`;
+  }
+
+  pathButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const intent = button.getAttribute('data-intent') || '';
+      setIntent(intent);
+      document.getElementById('inquiry-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  intentSelect?.addEventListener('change', () => setIntent(intentSelect.value));
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -286,6 +398,8 @@ const { lang = 'default' } = Astro.props;
         form.reset();
         const consentEl = document.getElementById('consent') as HTMLInputElement | null;
         if (consentEl) consentEl.checked = true;
+        pathButtons.forEach((button) => button.classList.remove('active'));
+        if (contextEl) contextEl.hidden = true;
       } else {
         statusEl.textContent = data.error || '提交失败，请稍后重试。';
         statusEl.classList.add('error');
