@@ -358,6 +358,10 @@
   background:#f2f2f2 !important;
   color:#1e5c3a !important;
 }
+.main-nav .nav-dropdown-item:after,
+.main-nav .nav-dropdown-item:hover:after{
+  content:none;
+}
 
 /* ========== 产品详情页 ========== */
 .products-hero-detail{height:240px}
@@ -497,5 +501,20 @@
 .pd-field strong{display:block;color:#1e5c3a;font-size:14px;margin-bottom:6px}
 .pd-field p{margin:0;font-size:14px;line-height:1.85;color:#444}
 .pd-field .pd-sub{margin-top:6px;color:#666;font-size:13px}
+
+.brand-logo{display:block;height:40px;width:auto}
+.brand{min-width:0}
+.site-footer .brand-logo{height:34px}
+.slot-photo{overflow:hidden;background:#e7efe4}
+.slot-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.rd-image.slot-photo,.quality-photo.slot-photo,.scale-image.slot-photo,.culture-main.slot-photo,.culture-side>.slot-photo,.prod-item-image.slot-photo,.pd-image.slot-photo,.pd-related-img.slot-photo{position:relative}
+.product-visual.slot-photo:before{display:none}
+.service-image b,.scope-image b,.news-image b,.intro-image small{z-index:2}
+.news-image b,.scope-image b{background:rgba(20,48,32,.55);color:#fff;padding:3px 8px;border-radius:4px}
+.products-hero-bg:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,40,28,.78),rgba(16,40,28,.42) 58%,rgba(16,40,28,.28))}
+.hero-bg:after,.about-hero-image:after,.contact-backdrop:after{z-index:1}
+.hero-bg>img,.about-hero-image>img,.products-hero-bg>img{object-position:72% center}
+.contact-person.slot-photo{background:none}
+@media(max-width:700px){.brand-logo{height:30px}.brand-copy small{letter-spacing:.12em}}
 .pd-test-index{margin:6px 0 0;padding-left:1.4em;font-size:14px;line-height:1.8;color:#444}
 .pd-test-index li{margin-bottom:2px}

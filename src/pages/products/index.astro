@@ -9,8 +9,8 @@ import { categories, allProducts } from '../../data/products';
   active="products"
 >
   <section class="products-hero">
-    <div class="products-hero-bg image-placeholder">
-      <span>产品页主视觉占位 · 原料粉末 / 植物提取物</span>
+    <div class="products-hero-bg slot-photo">
+      <img src="/images/hero-products.jpg" alt="" />
     </div>
     <div class="container products-hero-content">
       <h1>产品中心</h1>
@@ -32,8 +32,8 @@ import { categories, allProducts } from '../../data/products';
       <div class="products-card-grid" id="productsCardGrid">
         {allProducts.map((item) => (
           <a href={`/products/${item.slug}/`} class="prod-item-card" data-cat={item.category}>
-            <div class="prod-item-image image-placeholder">
-              <span>产品图片占位</span>
+            <div class="prod-item-image slot-photo">
+              <img src={item.image} alt={item.title} />
             </div>
             <div class="prod-item-body">
               <h3>{item.title}</h3>

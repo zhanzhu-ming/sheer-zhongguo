@@ -46,8 +46,8 @@ const specs = [
 
       <div class="pd-main">
         <div class="pd-gallery">
-          <div class="pd-image image-placeholder">
-            <span>产品图片占位</span>
+          <div class="pd-image slot-photo">
+            <img src={product.image} alt={product.title} />
           </div>
         </div>
 
@@ -174,8 +174,8 @@ const specs = [
         <div class="pd-related-list">
           {related.map((item) => (
             <a class="pd-related-card" href={`/products/${item.slug}/`}>
-              <div class="pd-related-img image-placeholder">
-                <span>图片占位</span>
+              <div class="pd-related-img slot-photo">
+                <img src={item.image} alt={item.title} />
               </div>
               <div class="pd-related-name">{item.title}{item.spec ? `：${item.spec}` : ''}</div>
             </a>
