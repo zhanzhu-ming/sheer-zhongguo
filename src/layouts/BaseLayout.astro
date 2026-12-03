@@ -9,8 +9,7 @@ const {
   active = 'home',
 } = Astro.props;
 ---
-<!doctype html>
-
+<!DOCTYPE html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -19,6 +18,43 @@ const {
     <meta name="theme-color" content="#f7f8f3" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    <!-- 关键首屏样式：防止默认蓝链 FOUC -->
+    <style is:inline>
+      html { background: #f7f8f3; }
+      body {
+        margin: 0;
+        color: #20382d;
+        background: #f7f8f3;
+        font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
+      }
+      a { color: #24583d; text-decoration: none; }
+      .site-header {
+        background: rgba(250, 252, 248, 0.95);
+        border-bottom: 1px solid rgba(220, 230, 218, 0.65);
+      }
+      .main-nav a,
+      .nav-link,
+      .brand,
+      .header-cta {
+        color: #42594a;
+      }
+      .header-cta {
+        background: #24583d;
+        color: #fff;
+      }
+      .home-hero,
+      .hero-content {
+        color: #20382d;
+      }
+      .home-hero h1,
+      .home-hero em {
+        color: #24583d;
+      }
+    </style>
+
+    <!-- 原来的完整样式仍然保留 -->
+    <slot name="head" />
   </head>
 
   <body>
