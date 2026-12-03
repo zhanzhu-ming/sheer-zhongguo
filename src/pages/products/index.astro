@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categories, allProducts } from '../../data/products';
+---
+
+<BaseLayout
+  title="产品中心｜西安新维禾"
+  description="西安新维禾产品中心：食品添加剂、植物提取物、果蔬粉、脂质体与微丸。"
+  active="products"
+>
+  <section class="products-hero">
+    <div class="products-hero-bg image-placeholder">
+      <span>产品页主视觉占位 · 原料粉末 / 植物提取物</span>
+    </div>
+    <div class="container products-hero-content">
+      <h1>产品中心</h1>
+      <p>食品添加剂 · 植物提取物 · 果蔬粉 · 脂质体与微丸</p>
+      <div class="breadcrumb">首页 &gt; 产品</div>
+    </div>
+  </section>
+
+  <section class="section products-list-section">
+    <div class="container">
+      <div class="product-cat-tabs" id="productCatTabs">
+        {categories.map((cat, i) => (
+          <button type="button" class:list={['cat-tab', { active: i === 0 }]} data-cat={cat.key}>
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="products-card-grid" id="productsCardGrid">
+        {allProducts.map((item) => (
+          <a href={`/products/${item.slug}/`} class="prod-item-card" data-cat={item.category}>
+            <div class="prod-item-image image-placeholder">
+              <span>产品图片占位</span>
+            </div>
+            <div class="prod-item-body">
+              <h3>{item.title}</h3>
+              <p>{item.spec}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <p class="content-note" style="margin-top:28px">
+        注：以上为展示示例产品，正式上线前请按实际产品目录核对。点击产品进入详情页，详情页可联系我们获取样品与报价。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (function () {
+    const tabs = document.getElementById('productCatTabs');
+    const grid = document.getElementById('productsCardGrid');
+    if (!tabs || !grid) return;
+
+    const buttons = tabs.querySelectorAll('.cat-tab');
+    const cards = grid.querySelectorAll('.prod-item-card');
+
+    function apply(cat) {
+      cards.forEach((card) => {
+        card.style.display = card.getAttribute('data-cat') === cat ? '' : 'none';
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        apply(btn.getAttribute('data-cat'));
+      });
+    });
+
+    if (buttons.length) apply(buttons[0].getAttribute('data-cat'));
+
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('cat');
+    if (catParam) {
+      const target = Array.from(buttons).find((b) => b.getAttribute('data-cat') === catParam);
+      if (target) {
+        buttons.forEach((b) => b.classList.remove('active'));
+        target.classList.add('active');
+        apply(catParam);
+      }
+    }
+  })();
+</script>

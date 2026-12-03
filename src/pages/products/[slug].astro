@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allProducts, getProductBySlug, getRelatedProducts } from '../../data/products';
+
+export function getStaticPaths() {
+  return allProducts.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const product = getProductBySlug(slug || '');
+
+if (!product) {
+  return Astro.redirect('/products/');
+}
+
+const related = getRelatedProducts(product, 3);
+
+const specs = [
+  { label: '产品名称', value: product.title },
+  { label: '英文品名', value: product.enName },
+  { label: '产品规格', value: product.spec },
+  { label: '外观性状', value: product.appearance },
+  { label: '产品粒度', value: product.particleSize },
+  { label: '提取来源', value: product.source },
+  { label: '检测方式', value: product.testMethod },
+  { label: '溶解性', value: product.solubility },
+].filter((item) => item.value);
+---
+
+<BaseLayout
+  title={`${product.title}｜西安新维禾`}
+  description={`${product.title}${product.enName ? ' · ' + product.enName : ''} - ${product.spec}`}
+  active="products"
+>
+  <section class="pd-top">
+    <div class="container">
+      <div class="pd-breadcrumb">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/products/">产品</a>
+        <span>/</span>
+        <a href={`/products/?cat=${product.category}`}>{product.categoryLabel}</a>
+        <span>/</span>
+        <span>{product.title}</span>
+      </div>
+
+      <div class="pd-main">
+        <div class="pd-gallery">
+          <div class="pd-image image-placeholder">
+            <span>产品图片占位</span>
+          </div>
+        </div>
+
+        <div class="pd-info">
+          <h1 class="pd-title">{product.title}{product.spec ? `：${product.spec}` : ''}</h1>
+
+          <ul class="pd-specs">
+            {specs.map((item) => (
+              <li>
+                <span class="pd-spec-label">【{item.label}】</span>
+                <span class="pd-spec-value">{item.value}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="pd-actions">
+            <a class="btn btn-primary pd-btn-sample" href="/contact/">联系我们 / 样品申请</a>
+            <a class="btn btn-outline pd-btn-back" href={`/products/?cat=${product.category}`}>返回该分类</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-bottom">
+    <div class="container pd-bottom-grid">
+      <div class="pd-detail-block">
+        <h2 class="pd-section-title">详细介绍</h2>
+        <div class="pd-detail-body">
+          <div class="pd-field">
+            <strong>【产品概述】</strong>
+            <p>{product.overview || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【别名】</strong>
+            <p>{product.alias || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【CAS 号】</strong>
+            <p>{product.cas || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【分子式】</strong>
+            <p>{product.formula || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【分子量】</strong>
+            <p>{product.molecularWeight || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【检测指标】</strong>
+            {product.testIndex && product.testIndex.length > 0 ? (
+              <ol class="pd-test-index">
+                {product.testIndex.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ol>
+            ) : (
+              <p>待补充</p>
+            )}
+          </div>
+
+          <div class="pd-field">
+            <strong>【检测方式】</strong>
+            <p>{product.testMethod || '待补充'}</p>
+            {product.testMethodDetail && product.testMethodDetail !== '待补充' && (
+              <p class="pd-sub">{product.testMethodDetail}</p>
+            )}
+          </div>
+
+          <div class="pd-field">
+            <strong>【理化性质】</strong>
+            <p>{product.physicalChemical || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【熔点】</strong>
+            <p>{product.meltingPoint || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【溶解性】</strong>
+            <p>{product.solubility || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【包装规格】</strong>
+            <p>{product.packSpec || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【生产工艺】</strong>
+            <p>{product.process || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【储存条件】</strong>
+            <p>{product.storage || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【保质期】</strong>
+            <p>{product.shelfLife || '待补充'}</p>
+          </div>
+
+          <div class="pd-field">
+            <strong>【应用领域】</strong>
+            <p>
+              {product.applications && product.applications.length > 0
+                ? product.applications.join('、')
+                : '待补充'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="pd-related">
+        <h2 class="pd-section-title">相关产品</h2>
+        <div class="pd-related-list">
+          {related.map((item) => (
+            <a class="pd-related-card" href={`/products/${item.slug}/`}>
+              <div class="pd-related-img image-placeholder">
+                <span>图片占位</span>
+              </div>
+              <div class="pd-related-name">{item.title}{item.spec ? `：${item.spec}` : ''}</div>
+            </a>
+          ))}
+          {related.length === 0 && (
+            <p class="pd-related-empty">暂无同分类其他产品</p>
+          )}
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

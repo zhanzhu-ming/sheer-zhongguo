@@ -46,3 +46,456 @@
 @media(max-width:480px){
   .about-metrics-grid{grid-template-columns:1fr;row-gap:26px}
 }
+
+/* ========== 产品服务 轮播 ========== */
+.service-carousel-section .section-heading{margin-bottom:36px}
+.service-carousel-wrapper{position:relative;display:flex;align-items:center;gap:12px}
+.service-carousel{overflow:hidden;flex:1}
+.service-track{display:flex;gap:20px;transition:transform .45s ease;will-change:transform}
+.service-card{flex:0 0 calc(25% - 15px);min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;text-decoration:none;color:inherit}
+.service-card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.service-image{height:150px;position:relative;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.service-image b{position:absolute;top:12px;left:12px;background:var(--green);color:#fff;font-size:11px;padding:3px 8px;border-radius:4px}
+.service-body{padding:18px 16px 20px;display:flex;flex-direction:column;flex:1}
+.service-body h3{font-size:16px;font-weight:700;margin:0 0 4px;color:var(--ink)}
+.service-body small{font-size:11px;color:var(--green-2);letter-spacing:.04em;margin-bottom:8px}
+.service-body p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 14px;flex:1}
+.service-more{font-size:13px;font-weight:600;color:var(--green);margin-top:auto}
+.carousel-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.carousel-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.carousel-dot{width:8px;height:8px;border-radius:50%;border:none;background:#c5d4c8;cursor:pointer;padding:0;transition:all .2s}
+.carousel-dot.active{background:var(--green);width:22px;border-radius:4px}
+
+/* ========== 产品展示 分类筛选 + 卡片 ========== */
+.product-showcase-section .section-heading{margin-bottom:28px}
+.product-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;justify-content:flex-start}
+.filter-btn{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--green-2);color:var(--green)}
+.filter-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+.showcase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.showcase-card{transition:opacity .25s}
+
+@media(max-width:1100px){
+  .service-card{flex:0 0 calc(50% - 10px);min-width:220px}
+  .showcase-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .service-card{flex:0 0 100%;min-width:260px}
+  .carousel-btn{display:none}
+  .showcase-grid{grid-template-columns:repeat(2,1fr)}
+  .product-filters{gap:8px}
+  .filter-btn{padding:7px 14px;font-size:12px}
+}
+@media(max-width:480px){
+  .showcase-grid{grid-template-columns:1fr}
+}
+
+/* ========== 导航「产品」下拉菜单（类似金泰） ========== */
+.main-nav{display:flex;align-items:center;gap:28px;margin-left:auto}
+.main-nav .nav-link,
+.main-nav > a{font-size:14px;font-weight:600;color:#42594a;padding:28px 0;position:relative;display:inline-flex;align-items:center;gap:4px}
+.main-nav .nav-link:after,
+.main-nav > a:after{content:'';position:absolute;bottom:17px;left:0;width:0;height:2px;background:var(--green-2);transition:.25s}
+.main-nav .nav-link:hover:after,
+.main-nav .nav-link.active:after,
+.main-nav > a:hover:after,
+.main-nav > a.active:after{width:100%}
+.main-nav .nav-link.active,
+.main-nav > a.active{color:var(--green)}
+.nav-item.has-dropdown{position:relative}
+.nav-item.has-dropdown .nav-chevron{font-size:12px;margin-left:2px;color:#8da28d;transition:transform .2s}
+.nav-item.has-dropdown:hover .nav-chevron{transform:rotate(180deg)}
+.nav-dropdown{
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%) translateY(6px);
+  min-width:160px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 12px 32px rgba(36,75,52,.12);
+  padding:8px 0;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .2s,visibility .2s,transform .2s;
+  z-index:50;
+}
+.nav-item.has-dropdown:hover .nav-dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(0);
+}
+.nav-dropdown-item{
+  display:block;
+  padding:10px 20px;
+  font-size:13px;
+  font-weight:500;
+  color:#42594a;
+  white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.nav-dropdown-item:hover{
+  background:var(--cream,#f6f8f3);
+  color:var(--green);
+}
+/* 移动端 */
+@media(max-width:900px){
+  .nav-item.has-dropdown{width:100%}
+  .nav-dropdown{
+    position:static;
+    transform:none;
+    opacity:1;
+    visibility:visible;
+    display:none;
+    box-shadow:none;
+    border:none;
+    border-radius:0;
+    padding:0 0 8px 16px;
+    background:transparent;
+  }
+  .nav-item.has-dropdown.open .nav-dropdown{display:block}
+  .nav-item.has-dropdown.open .nav-chevron{transform:rotate(180deg)}
+  .nav-dropdown-item{padding:8px 12px}
+}
+
+/* ========== 导航下拉优化（左对齐 + 金泰风格背景） ========== */
+.nav-dropdown{
+  position:absolute;
+  top:100%;
+  left:0;
+  transform:translateY(6px);
+  min-width:180px;
+  background:#fff;
+  border:1px solid #e5ebe2;
+  border-radius:4px;
+  box-shadow:0 8px 24px rgba(0,0,0,.1);
+  padding:6px 0;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .2s,visibility .2s,transform .2s;
+  z-index:50;
+  text-align:left;
+}
+.nav-item.has-dropdown:hover .nav-dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+.nav-dropdown-item{
+  display:block;
+  padding:10px 22px;
+  font-size:13px;
+  font-weight:500;
+  color:#333;
+  white-space:nowrap;
+  text-align:left;
+  transition:background .15s,color .15s;
+}
+.nav-dropdown-item:hover{
+  background:#f5f8f5;
+  color:var(--green,#24583d);
+}
+
+/* ========== 产品列表页（金泰结构） ========== */
+.products-hero{
+  position:relative;
+  height:280px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  background:#1a3c2a;
+}
+.products-hero-bg{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,255,255,.35);
+  font-size:14px;
+}
+.products-hero-content{
+  position:relative;
+  z-index:2;
+  color:#fff;
+}
+.products-hero-content h1{
+  font-size:36px;
+  font-weight:800;
+  margin:0 0 10px;
+}
+.products-hero-content p{
+  font-size:15px;
+  color:#c5e0d0;
+  margin:0 0 14px;
+}
+.products-hero-content .breadcrumb{
+  font-size:13px;
+  color:#a8c0b0;
+}
+.products-list-section{padding:48px 0 80px;background:#f7faf8}
+.product-cat-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 4px;
+  margin-bottom:32px;
+  border-bottom:1px solid #e0ebe4;
+  padding-bottom:16px;
+}
+.cat-tab{
+  padding:8px 20px;
+  border:none;
+  background:transparent;
+  font-size:14px;
+  font-weight:500;
+  color:#5a6f63;
+  cursor:pointer;
+  border-radius:4px;
+  transition:all .2s;
+}
+.cat-tab:hover{color:var(--green,#24583d);background:#e8f3ec}
+.cat-tab.active{
+  color:#fff;
+  background:var(--green,#24583d);
+  font-weight:600;
+}
+.products-card-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.prod-item-card{
+  background:#fff;
+  border:1px solid #e5ebe2;
+  border-radius:8px;
+  overflow:hidden;
+  transition:box-shadow .25s,transform .25s;
+  text-decoration:none;
+  color:inherit;
+}
+.prod-item-card:hover{
+  box-shadow:0 10px 28px rgba(36,75,52,.1);
+  transform:translateY(-3px);
+}
+.prod-item-image{
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#f0f7f2,#e0ede5);
+  font-size:13px;
+  color:#718077;
+}
+.prod-item-body{padding:16px}
+.prod-item-body h3{
+  font-size:15px;
+  font-weight:600;
+  margin:0 0 6px;
+  color:#20382d;
+}
+.prod-item-body p{
+  font-size:13px;
+  color:#718077;
+  margin:0;
+}
+
+@media(max-width:1100px){
+  .products-card-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .products-hero{height:220px}
+  .products-hero-content h1{font-size:28px}
+  .products-card-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .prod-item-image{height:140px}
+  .product-cat-tabs{gap:6px}
+  .cat-tab{padding:7px 14px;font-size:13px}
+}
+@media(max-width:480px){
+  .products-card-grid{grid-template-columns:1fr}
+}
+
+/* ========== 导航下拉强制样式（左对齐 + 紧凑金泰风） ========== */
+.main-nav .nav-item.has-dropdown{position:relative}
+.main-nav .nav-dropdown{
+  position:absolute !important;
+  top:100% !important;
+  left:0 !important;
+  right:auto !important;
+  transform:translateY(4px) !important;
+  min-width:168px !important;
+  width:auto !important;
+  background:#ffffff !important;
+  border:1px solid #e5e5e5 !important;
+  border-radius:2px !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.12) !important;
+  padding:4px 0 !important;
+  opacity:0;
+  visibility:hidden;
+  z-index:200 !important;
+  text-align:left !important;
+}
+.main-nav .nav-item.has-dropdown:hover .nav-dropdown{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:translateY(0) !important;
+}
+.main-nav .nav-dropdown-item{
+  display:block !important;
+  padding:9px 20px !important;
+  margin:0 !important;
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.4 !important;
+  color:#333 !important;
+  text-align:left !important;
+  white-space:nowrap !important;
+  background:transparent !important;
+  border:none !important;
+}
+.main-nav .nav-dropdown-item:hover{
+  background:#f2f2f2 !important;
+  color:#1e5c3a !important;
+}
+
+/* ========== 产品详情页 ========== */
+.products-hero-detail{height:240px}
+.product-detail-section{padding:56px 0 80px;background:#fff}
+.product-detail-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:start;
+}
+.product-detail-image{
+  height:360px;
+  border-radius:10px;
+  border:1px solid #e5ebe2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#f0f7f2,#e0ede5);
+  color:#718077;
+  font-size:14px;
+}
+.product-detail-info .detail-cat{
+  display:inline-block;
+  font-size:12px;
+  font-weight:600;
+  color:var(--green,#24583d);
+  background:#e8f3ec;
+  padding:4px 12px;
+  border-radius:999px;
+  margin-bottom:14px;
+}
+.product-detail-info h2{
+  font-size:28px;
+  font-weight:800;
+  margin:0 0 10px;
+  color:#20382d;
+}
+.product-detail-info .detail-spec{
+  font-size:15px;
+  color:#5a6f63;
+  margin:0 0 18px;
+}
+.product-detail-info .detail-desc{
+  font-size:14.5px;
+  line-height:1.85;
+  color:#4a5c52;
+  margin:0 0 22px;
+}
+.detail-apps h4{
+  font-size:14px;
+  font-weight:700;
+  margin:0 0 10px;
+  color:#20382d;
+}
+.detail-apps ul{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  list-style:none;
+  padding:0;
+  margin:0 0 28px;
+}
+.detail-apps li{
+  font-size:13px;
+  padding:6px 14px;
+  background:#f6f8f3;
+  border-radius:999px;
+  color:#42594a;
+}
+.detail-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+.detail-note{
+  font-size:13px;
+  color:#718077;
+  margin:0;
+  line-height:1.7;
+}
+.products-hero-content .breadcrumb a{color:#c5e0d0;text-decoration:underline}
+.products-hero-content .breadcrumb a:hover{color:#fff}
+
+@media(max-width:768px){
+  .product-detail-layout{grid-template-columns:1fr;gap:28px}
+  .product-detail-image{height:260px}
+  .product-detail-info h2{font-size:22px}
+}
+
+/* ========== 产品详情页（金泰结构） ========== */
+.pd-top{padding:32px 0 48px;background:#fff;border-bottom:1px solid #edf2eb}
+.pd-breadcrumb{font-size:13px;color:#8a9a90;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pd-breadcrumb a{color:#5a6f63}
+.pd-breadcrumb a:hover{color:var(--green,#24583d)}
+.pd-main{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.pd-gallery{position:sticky;top:100px}
+.pd-image{height:380px;border:1px solid #e8eee9;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f5f9f6,#eaf2ec);color:#8a9a90;font-size:14px}
+.pd-title{font-size:24px;font-weight:700;color:#1e5c3a;margin:0 0 22px;line-height:1.35}
+.pd-specs{list-style:none;padding:0;margin:0 0 28px}
+.pd-specs li{display:flex;flex-wrap:wrap;gap:6px 10px;padding:9px 0;border-bottom:1px dashed #e8eee9;font-size:14px;line-height:1.6}
+.pd-specs li:last-child{border-bottom:none}
+.pd-spec-label{color:#1e5c3a;font-weight:600;flex-shrink:0}
+.pd-spec-value{color:#444}
+.pd-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pd-btn-sample{padding:12px 28px !important;border-radius:4px !important}
+.pd-btn-back{padding:11px 22px !important;border-radius:4px !important}
+
+.pd-bottom{padding:48px 0 80px;background:#f7faf8}
+.pd-bottom-grid{display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start}
+.pd-detail-block,.pd-related{background:#fff;border:1px solid #e8eee9;border-radius:8px;padding:28px}
+.pd-section-title{font-size:18px;font-weight:700;color:#1e5c3a;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #1e5c3a;display:inline-block}
+.pd-detail-body p{font-size:14px;line-height:1.85;color:#444;margin:0 0 14px}
+.pd-detail-body p:last-child{margin-bottom:0}
+.pd-detail-body strong{color:#1e5c3a}
+.pd-related-list{display:flex;flex-direction:column;gap:16px}
+.pd-related-card{display:block;border:1px solid #e8eee9;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
+.pd-related-card:hover{box-shadow:0 6px 16px rgba(30,92,58,.1)}
+.pd-related-img{height:120px;display:flex;align-items:center;justify-content:center;background:#f0f7f2;font-size:12px;color:#8a9a90}
+.pd-related-name{padding:12px;font-size:13px;font-weight:600;color:#20382d;line-height:1.45}
+.pd-related-empty{font-size:13px;color:#8a9a90;margin:0}
+
+@media(max-width:960px){
+  .pd-main{grid-template-columns:1fr;gap:28px}
+  .pd-gallery{position:static}
+  .pd-image{height:280px}
+  .pd-bottom-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .pd-title{font-size:20px}
+  .pd-actions{flex-direction:column;align-items:stretch}
+  .pd-btn-sample,.pd-btn-back{text-align:center;justify-content:center}
+}
+
+/* 详细介绍字段排版 */
+.pd-field{margin-bottom:16px}
+.pd-field strong{display:block;color:#1e5c3a;font-size:14px;margin-bottom:6px}
+.pd-field p{margin:0;font-size:14px;line-height:1.85;color:#444}
+.pd-field .pd-sub{margin-top:6px;color:#666;font-size:13px}
+.pd-test-index{margin:6px 0 0;padding-left:1.4em;font-size:14px;line-height:1.8;color:#444}
+.pd-test-index li{margin-bottom:2px}

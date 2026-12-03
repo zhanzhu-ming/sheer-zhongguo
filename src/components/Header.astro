@@ -1,10 +1,24 @@
 ---
 const { active = 'home' } = Astro.props;
+
+const productSubItems = [
+  { label: '食品添加剂', href: '/products/?cat=food-additive' },
+  { label: '植物提取物', href: '/products/?cat=botanical-extract' },
+  { label: '果蔬粉', href: '/products/?cat=fruit-veg-powder' },
+  { label: '脂质体与微丸', href: '/products/?cat=liposome-pellet' },
+];
+
 const links = [
   { label: '首页', href: '/', key: 'home' },
-  { label: '产品', href: '/products/', key: 'products', dropdown: true },
-  { label: '服务', href: '/services/', key: 'services', dropdown: true },
-  { label: '资讯', href: '/news/', key: 'news', dropdown: true },
+  {
+    label: '产品',
+    href: '/products/',
+    key: 'products',
+    dropdown: true,
+    children: productSubItems,
+  },
+  { label: '服务', href: '/services/', key: 'services' },
+  { label: '资讯', href: '/news/', key: 'news' },
   { label: '关于我们', href: '/about/', key: 'about' },
 ];
 ---
@@ -17,10 +31,23 @@ const links = [
     <button class="menu-toggle" aria-label="打开导航" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav" aria-label="主导航">
       {links.map((item) => (
-        <a class:list={[{ active: active === item.key }]} href={item.href}>
-          {item.label}
-          {item.dropdown && <span class="nav-chevron">⌄</span>}
-        </a>
+        item.dropdown && item.children ? (
+          <div class:list={['nav-item', 'has-dropdown', { active: active === item.key }]}>
+            <a class:list={['nav-link', { active: active === item.key }]} href={item.href}>
+              {item.label}
+              <span class="nav-chevron">⌄</span>
+            </a>
+            <div class="nav-dropdown">
+              {item.children.map((sub) => (
+                <a class="nav-dropdown-item" href={sub.href}>{sub.label}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a class:list={['nav-link', { active: active === item.key }]} href={item.href}>
+            {item.label}
+          </a>
+        )
       ))}
     </nav>
     <a class="header-cta" href="/contact/">联系我们 <span>↗</span></a>
@@ -33,5 +60,15 @@ const links = [
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
     nav?.classList.toggle('open', open);
+  });
+
+  // 移动端点击展开下拉
+  document.querySelectorAll('.has-dropdown > .nav-link').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 900) {
+        e.preventDefault();
+        link.parentElement?.classList.toggle('open');
+      }
+    });
   });
 </script>
