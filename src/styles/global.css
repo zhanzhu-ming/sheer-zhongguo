@@ -569,7 +569,21 @@
 .hist-nav:hover{color:#143f28}
 .hist-nav:disabled{opacity:.28;cursor:default}
 @media(max-width:980px){.hist-track li{flex-basis:50%}}
-@media(max-width:640px){.hist.is-paged{padding:0 32px}.hist-track li{flex-basis:100%;height:400px}}
+@media(max-width:640px){
+  .hist.is-paged{padding:0}
+  .hist-nav{display:none}
+  .hist-viewport{overflow:visible}
+  .hist-viewport:before{display:none}
+  .hist-track{flex-direction:column;transform:none !important}
+  .hist-track li{flex-basis:auto;height:auto}
+  .hist-track li:before{content:'';position:absolute;left:5px;top:8px;bottom:-8px;width:1px;background:#d3d3d2}
+  .hist-track li:last-child:before{bottom:8px}
+  .hist-node,.hist-track li:nth-child(odd) .hist-node,.hist-track li:nth-child(even) .hist-node{position:relative;top:auto;bottom:auto;left:0;right:0;display:block;padding:0 0 26px 28px}
+  .hist-track li:nth-child(even) .hist-desc{display:block}
+  .hist-node:before{display:none}
+  .hist-node:after,.hist-track li:nth-child(odd) .hist-node:after,.hist-track li:nth-child(even) .hist-node:after{top:4px;bottom:auto;left:-1px;margin-left:0}
+  .hist-node h3,.hist-desc p:first-child{text-align:left}
+}
 @media(prefers-reduced-motion:reduce){.hist-track{transition:none}}
 .abk-culture{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
 .abk-culture>img{width:100%;height:420px;object-fit:cover;border-radius:4px}
