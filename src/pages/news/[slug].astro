@@ -57,7 +57,7 @@ const contactHref = inquiryHref(article);
             }
             if (block.type === 'figure') {
               return (
-                <figure class="nw-figure">
+                <figure class:list={['nw-figure', { 'is-diagram': block.src.endsWith('.svg') }]}>
                   <img src={block.src} alt={block.alt} />
                   {block.caption && <figcaption>{block.caption}</figcaption>}
                 </figure>
@@ -190,7 +190,7 @@ const contactHref = inquiryHref(article);
     overflow: hidden;
   }
   .nw-hero.is-diagram {
-    height: 420px;
+    height: 480px;
     background: #f4f7f1;
   }
   .nw-hero.is-diagram img {
@@ -227,6 +227,12 @@ const contactHref = inquiryHref(article);
     display: block;
     border-radius: 6px;
     background: #e7efe4;
+  }
+  .nw-figure.is-diagram img {
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    background: #f4f7f1;
   }
   .nw-figure figcaption,
   .nw-table-wrap > figcaption {

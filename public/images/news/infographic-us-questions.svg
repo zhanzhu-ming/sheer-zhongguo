@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  
+  <text x="800" y="72" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">美国终端采购在问的五个问题</text>
+  <text x="800" y="108" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">2026年5月中美植提座谈与对接会上反复出现的，不是新的产品名，而是旧问题有没有文件</text>
+  <rect x="120" y="150" width="1360" height="112" rx="14" fill="#fff" stroke="#e5ebe2"/>
+        <rect x="120" y="150" width="112" height="112" rx="14" fill="#1e5c3a"/>
+        <text x="176" y="216" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#fff">01</text>
+        <text x="270" y="198" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1e5c3a">含量方法双方认可吗？</text>
+        <text x="270" y="232" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">HPLC / UV 窗口、对照品和合同口径要先写清。</text><rect x="120" y="278" width="1360" height="112" rx="14" fill="#fff" stroke="#e5ebe2"/>
+        <rect x="120" y="278" width="112" height="112" rx="14" fill="#1e5c3a"/>
+        <text x="176" y="344" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#fff">02</text>
+        <text x="270" y="326" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1e5c3a">溶剂残留能否按美国放行？</text>
+        <text x="270" y="360" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">同一规格会因收货地变化，询盘请写用途和国家。</text><rect x="120" y="406" width="1360" height="112" rx="14" fill="#fff" stroke="#e5ebe2"/>
+        <rect x="120" y="406" width="112" height="112" rx="14" fill="#1e5c3a"/>
+        <text x="176" y="472" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#fff">03</text>
+        <text x="270" y="454" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1e5c3a">微生物和重金属窗口是多少？</text>
+        <text x="270" y="488" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">放行看这一批 COA，不是看工厂介绍。</text><rect x="120" y="534" width="1360" height="112" rx="14" fill="#fff" stroke="#e5ebe2"/>
+        <rect x="120" y="534" width="112" height="112" rx="14" fill="#1e5c3a"/>
+        <text x="176" y="600" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#fff">04</text>
+        <text x="270" y="582" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1e5c3a">清真 / 有机声明这一批能否随货？</text>
+        <text x="270" y="616" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">公司资质不等于每个 SKU、每一批都能出声明。</text><rect x="120" y="662" width="1360" height="112" rx="14" fill="#fff" stroke="#e5ebe2"/>
+        <rect x="120" y="662" width="112" height="112" rx="14" fill="#1e5c3a"/>
+        <text x="176" y="728" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#fff">05</text>
+        <text x="270" y="710" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1e5c3a">脂质体包封率要不要进合同？</text>
+        <text x="270" y="744" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">只写 Liposomal 不够。方法与是否进合同必须点名。</text>
+  <text x="800" y="862" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#7a8b7e">官方平台解决见面。交付仍靠书面规格和批次文件。体系证书可在关于我们页面查看。</text>
+
+</svg>

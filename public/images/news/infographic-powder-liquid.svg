@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  
+  <text x="800" y="72" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">粉末还是液体：看你的产线</text>
+  <text x="800" y="108" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">形态选择是应用判断，不是档次判断</text>
+  <rect x="80" y="160" width="640" height="620" rx="16" fill="#fff" stroke="#e5ebe2"/>
+  <rect x="80" y="160" width="640" height="84" rx="16" fill="#1e5c3a"/>
+  <rect x="80" y="212" width="640" height="32" fill="#1e5c3a"/>
+  <text x="400" y="214" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#fff">更适合粉末</text>
+  
+      <rect x="120" y="280" width="560" height="72" rx="10" fill="#eef6ee"/>
+      <text x="400" y="324" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#1e5c3a">成品：胶囊、片剂、固体饮料、预混粉</text>
+      <rect x="120" y="368" width="560" height="72" rx="10" fill="#eef6ee"/>
+      <text x="400" y="412" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#1e5c3a">产线：固体混合 / 灌囊 / 条包</text>
+      <rect x="120" y="456" width="560" height="72" rx="10" fill="#eef6ee"/>
+      <text x="400" y="500" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#1e5c3a">仓储：常温、避光、干燥即可沟通</text>
+      <rect x="120" y="544" width="560" height="72" rx="10" fill="#eef6ee"/>
+      <text x="400" y="588" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#1e5c3a">风险：吸潮、氧化、干燥后包封率变化</text>
+      <rect x="120" y="632" width="560" height="72" rx="10" fill="#eef6ee"/>
+      <text x="400" y="676" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#1e5c3a">出口：不带大量水分，微生物路径更短</text>
+
+  <rect x="880" y="160" width="640" height="620" rx="16" fill="#fff" stroke="#e5ebe2"/>
+  <rect x="880" y="160" width="640" height="84" rx="16" fill="#2c6ea8"/>
+  <rect x="880" y="212" width="640" height="32" fill="#2c6ea8"/>
+  <text x="1200" y="214" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#fff">更适合液体</text>
+  
+      <rect x="920" y="280" width="560" height="72" rx="10" fill="#eef4fa"/>
+      <text x="1200" y="324" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#2c6ea8">成品：滴剂、口服液、即饮小瓶</text>
+      <rect x="920" y="368" width="560" height="72" rx="10" fill="#eef4fa"/>
+      <text x="1200" y="412" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#2c6ea8">产线：液体配料 / 均质 / 灌装</text>
+      <rect x="920" y="456" width="560" height="72" rx="10" fill="#eef4fa"/>
+      <text x="1200" y="500" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#2c6ea8">仓储：避光、控温、限制震荡</text>
+      <rect x="920" y="544" width="560" height="72" rx="10" fill="#eef4fa"/>
+      <text x="1200" y="588" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#2c6ea8">风险：分层、沉淀、微生物、口感变化</text>
+      <rect x="920" y="632" width="560" height="72" rx="10" fill="#eef4fa"/>
+      <text x="1200" y="676" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#2c6ea8">前提：已有防腐体系和包材方案</text>
+
+  <circle cx="800" cy="470" r="46" fill="#fff" stroke="#1e5c3a" stroke-width="3"/>
+  <text x="800" y="464" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#1e5c3a">看你的</text>
+  <text x="800" y="486" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1e5c3a">产线</text>
+  <text x="800" y="862" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#7a8b7e">目录主力是粉末。液体按浓度、pH、防腐和包材另行评估。微丸是第三条线，不要和脂质体形态混报。</text>
+
+</svg>

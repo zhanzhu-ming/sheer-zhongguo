@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  
+  <text x="800" y="72" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">包裹后的功效验证分三层</text>
+  <text x="800" y="108" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">原料厂证明工艺可重复；品牌证明成品能不能说</text>
+  <polygon points="360,730 1100,730 980,500 500,500" fill="#7aa37a"/>
+  <polygon points="500,500 980,500 900,310 620,310" fill="#3f8a58"/>
+  <polygon points="620,310 900,310 760,150" fill="#1e5c3a"/>
+  <rect x="1188" y="150" width="340" height="120" rx="12" fill="#fff" stroke="#e5ebe2"/>
+  <text x="1358" y="198" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1e5c3a">产品层</text>
+  <text x="1358" y="232" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#52695a">法规允许的人体 / 体外试验</text>
+  <text x="1358" y="256" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#66786c">谁出具：品牌或第三方</text>
+  <rect x="1188" y="360" width="340" height="120" rx="12" fill="#fff" stroke="#e5ebe2"/>
+  <text x="1358" y="408" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1e5c3a">配方层</text>
+  <text x="1358" y="442" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#52695a">含量保留、分散、色泽、分层</text>
+  <text x="1358" y="466" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#66786c">谁出具：客户中试 + 稳定性方案</text>
+  <rect x="1188" y="580" width="340" height="120" rx="12" fill="#fff" stroke="#e5ebe2"/>
+  <text x="1358" y="628" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#1e5c3a">原料层</text>
+  <text x="1358" y="662" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#52695a">含量、包封率、粒径、水分、微生物</text>
+  <text x="1358" y="686" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#66786c">谁出具：供应商批次 COA</text>
+  <text x="760" y="250" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#fff">产品层</text>
+  <text x="740" y="420" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#fff">配方层</text>
+  <text x="730" y="630" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#fff">原料层</text>
+  <rect x="70" y="200" width="300" height="500" rx="14" fill="#fff" stroke="#e5ebe2"/>
+  <text x="220" y="250" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#c46a22">不要混为一谈</text>
+  <text x="220" y="310" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#1e5c3a">企业证书</text>
+  <text x="220" y="342" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#66786c">说明体系怎么运行</text>
+  <text x="220" y="400" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="800" fill="#c46a22">≠</text>
+  <text x="220" y="470" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#1e5c3a">批次 COA</text>
+  <text x="220" y="502" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#66786c">说明这一桶测了什么</text>
+  <text x="220" y="580" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#52695a">ISO / 清真 / 有机</text>
+  <text x="220" y="608" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="15" fill="#52695a">不能代替包封率数字</text>
+  <text x="800" y="862" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#7a8b7e">四组原料数字：含量、包封率、物理状态、卫生指标。人体功效由品牌按目标市场另立试验。</text>
+
+</svg>

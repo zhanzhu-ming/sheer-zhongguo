@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  
+  <text x="800" y="72" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">活性物应用的分水岭</text>
+  <text x="800" y="108" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">含量回答“加了多少”；包封率、粒径、分散和稳定性回答“还能用多少”</text>
+  <rect x="80" y="160" width="620" height="560" rx="16" fill="#fff" stroke="#e5ebe2"/>
+  <rect x="80" y="160" width="620" height="72" rx="16" fill="#dfe8dd"/>
+  <rect x="80" y="200" width="620" height="32" fill="#dfe8dd"/>
+  <text x="390" y="206" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#42594a">拼含量</text>
+  <text x="390" y="300" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#66786c">HPLC / UV</text>
+  <text x="390" y="390" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="64" font-weight="800" fill="#6b7d70">98%</text>
+  <text x="390" y="440" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18" fill="#66786c">这一公斤粉里有多少目标成分</text>
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3d4d44">
+    <text x="130" y="510">· 标准化提取物粉末</text>
+    <text x="130" y="548">· 成本、色泽、溶剂残留</text>
+    <text x="130" y="586">· 含量是否落在合同窗口</text>
+    <text x="130" y="624">· 容易误判：含量高就等于效果好</text>
+  </g>
+
+  <rect x="900" y="160" width="620" height="560" rx="16" fill="#fff" stroke="#c5d9c4"/>
+  <rect x="900" y="160" width="620" height="72" rx="16" fill="#1e5c3a"/>
+  <rect x="900" y="200" width="620" height="32" fill="#1e5c3a"/>
+  <text x="1210" y="206" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#fff">拼吸收</text>
+  <rect x="960" y="300" width="240" height="88" rx="12" fill="#e7f2e6"/>
+        <text x="1080" y="352" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#1e5c3a">包封率</text><rect x="1230" y="300" width="240" height="88" rx="12" fill="#e7f2e6"/>
+        <text x="1350" y="352" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#1e5c3a">粒径</text><rect x="960" y="420" width="240" height="88" rx="12" fill="#e7f2e6"/>
+        <text x="1080" y="472" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#1e5c3a">分散</text><rect x="1230" y="420" width="240" height="88" rx="12" fill="#e7f2e6"/>
+        <text x="1350" y="472" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#1e5c3a">稳定性</text>
+  <text x="1210" y="580" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#3d4d44">加进去之后，还能剩多少、用得上多少</text>
+  <text x="1210" y="640" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">写了 Liposomal，不等于吸收已经验证</text>
+
+  <polygon points="740,400 860,440 740,480" fill="#1e5c3a"/>
+  <rect x="748" y="348" width="64" height="36" rx="6" fill="#1e5c3a"/>
+  <text x="780" y="372" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#fff">分水岭</text>
+  <text x="800" y="862" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#7a8b7e">两边都要测含量。分水岭是能不能把“吸收多少”写成双方都认的书面规格。</text>
+
+</svg>

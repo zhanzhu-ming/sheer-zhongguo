@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  
+  <text x="800" y="72" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">出口岗位要接得住的四项能力</text>
+  <text x="800" y="108" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">2026年4月高校师生走访新维禾：缺的不是陪同翻译，而是能把规格写对的人</text>
+  
+      <rect x="80" y="160" width="700" height="300" rx="16" fill="#fff" stroke="#e5ebe2"/>
+      <text x="120" y="224" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="800" fill="#1e5c3a">语言</text>
+      <text x="120" y="290" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">英语读写是工作语言</text><text x="120" y="332" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">能确认国家、用途、待办</text><text x="120" y="374" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">其他语种是加分项</text>
+      <rect x="820" y="160" width="700" height="300" rx="16" fill="#fff" stroke="#e5ebe2"/>
+      <text x="860" y="224" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="800" fill="#1e5c3a">产品</text>
+      <text x="860" y="290" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">分得清提取物、果蔬粉</text><text x="860" y="332" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">脂质体和微丸不能混报</text><text x="860" y="374" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">NAD+ 与 NADH 不是同一 SKU</text>
+      <rect x="80" y="500" width="700" height="300" rx="16" fill="#fff" stroke="#e5ebe2"/>
+      <text x="120" y="564" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="800" fill="#1e5c3a">合规</text>
+      <text x="120" y="630" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">公司证书 ≠ 批次文件</text><text x="120" y="672" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">有机资质不能套到每个产品</text><text x="120" y="714" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">声明能否随货要按批次确认</text>
+      <rect x="820" y="500" width="700" height="300" rx="16" fill="#fff" stroke="#e5ebe2"/>
+      <text x="860" y="564" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="800" fill="#1e5c3a">节奏</text>
+      <text x="860" y="630" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">样品、报价、补资料是一条线索</text><text x="860" y="672" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">先问清规格，再写热情的句子</text><text x="860" y="714" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3d4d44">写错规格比晚回一天更贵</text>
+  <text x="800" y="862" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#7a8b7e">走访展示岗位缺口，不构成招聘承诺。客户询盘仍请写原料名称、规格和数量。</text>
+
+</svg>

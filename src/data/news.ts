@@ -49,8 +49,8 @@ const articles: NewsArticle[] = [
     category: 'insight',
     categoryLabel: '行业洞察',
     date: '2026-11-18',
-    image: '/images/news/liposome-structure.svg',
-    imageAlt: '脂质体结构示意图：磷脂双分子层、内水相及水溶与脂溶性活性物',
+    image: '/images/news/infographic-cagr.svg',
+    imageAlt: '脂质体相关市场增速区间图：整体8%—12%，营养保健10%—14%，包埋技术约11%—12%',
     inquiryProduct: '脂质体维生素C',
     inquiryIntent: '索取报价',
     related: [
@@ -87,12 +87,6 @@ const articles: NewsArticle[] = [
       {
         type: 'p',
         text: '北美和欧洲仍然是需求最集中的市场。公开研究里，北美在营养包埋技术中的份额大约三分之一。陕西作为国内植物提取物的主产区，原料端并不缺含量。缺的是把含量做成下游用得上的剂型。美国作为中国植物提取物的重要出口目的地，采购方越来越少只看一份 HPLC 含量，而会问包封率、粒径、分散性、氧化指标和储存条件。这正是脂质体询盘变多的背景。',
-      },
-      {
-        type: 'figure',
-        src: '/images/products/liposomal-vitamin-c.jpg',
-        alt: '脂质体维生素C粉末',
-        caption: '脂质体维生素C是营养保健端最常见的询盘之一，规格仍以书面确认和批次 COA 为准。',
       },
       { type: 'h2', text: '扩容并不等于所有脂质体都能卖出去' },
       {
@@ -136,8 +130,8 @@ const articles: NewsArticle[] = [
     category: 'insight',
     categoryLabel: '行业洞察',
     date: '2026-10-22',
-    image: '/images/news/news-bioavailability.jpg',
-    imageAlt: '粉末与液体剂型对照',
+    image: '/images/news/infographic-watershed.svg',
+    imageAlt: '含量与吸收的分水岭对照：左边HPLC 98%，右边包封率、粒径、分散、稳定性',
     inquiryProduct: '脂质体姜黄素',
     inquiryIntent: '技术资料 / COA',
     related: [
@@ -171,12 +165,7 @@ const articles: NewsArticle[] = [
         type: 'p',
         text: '欧美品牌和合同制造商审核供应商时，已经很少只收一张含量表。他们会问：粉末在水里是分散还是沉淀，加热后颜色会不会发暗，包封率用什么方法测，加速试验做了几天，包材是不是避光。国内保健食品和功能饮料客户也在补这一课。原因很直接。终端消费者看不懂 HPLC，但看得懂“同样加了维生素 C，为什么口感和稳定性差一截”。品牌要把这个差异写成可验证的规格，就必须从原料端把载体说清楚。',
       },
-      {
-        type: 'figure',
-        src: '/images/news/news-liposome-vc.jpg',
-        alt: '维生素C晶体与脂质体粉末',
-        caption: '同一活性物可以是普通粉，也可以是脂质体粉。两者含量数字可能接近，使用方式和稳定性并不相同。',
-      },
+
       {
         type: 'p',
         text: '这也解释了为什么植物提取物整体仍在增长，价格战却越来越难打。含量做到 98% 之后，再往上的空间有限，检测成本却上去了。真正拉开差距的，是下游能不能把这 98% 做成稳定的胶囊、液体或固体饮料。制剂能力因此从“可选项”变成门槛。谁能同时给出提取物和载体规格，谁就还能参与下一轮讨论；只会报含量的工厂，会停在询价表的第一列。',
@@ -219,8 +208,8 @@ const articles: NewsArticle[] = [
     category: 'insight',
     categoryLabel: '行业洞察',
     date: '2026-09-15',
-    image: '/images/news/news-extract-formulation.jpg',
-    imageAlt: '植物提取物与草本原料',
+    image: '/images/news/infographic-capability-steps.svg',
+    imageAlt: '能力升级阶梯：提取、制剂、文件、供应',
     inquiryProduct: '白藜芦醇',
     inquiryIntent: '索取报价',
     related: [
@@ -253,12 +242,7 @@ const articles: NewsArticle[] = [
         type: 'p',
         text: '欧美市场对植物提取物的审核，已经从“有没有这个成分”转向“这个成分在成品里是否站得住”。这会传导到原料端，但传导的方式经常被说错。原料厂可以提供含量方法、溶剂残留、微生物、包封率和稳定性数据，帮助品牌做自己的功效验证。原料厂不能把商品名写成治疗或保健功能承诺。新维禾官网写“对活性物载体系统进行功效验证”，指的是载体是否包得住、放得出、放得稳，不是代替客户做人体试验。把这两件事分开，合作才会顺。',
       },
-      {
-        type: 'figure',
-        src: '/images/categories/extract.jpg',
-        alt: '标准化植物提取物',
-        caption: '标准化提取物仍是基础盘。差异化越来越多出现在提取之后的剂型和验证。',
-      },
+
       { type: 'h2', text: '“提取之后怎么用”可以拆成四条产品线' },
       {
         type: 'p',
@@ -297,8 +281,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2026-08-28',
-    image: '/images/news/news-liposome-vc.jpg',
-    imageAlt: '维生素C与脂质体粉末',
+    image: '/images/news/infographic-vc-nad-pain.svg',
+    imageAlt: '脂质体囊泡结构与隔离、分散、少损失三个作用',
     inquiryProduct: '脂质体维生素C',
     inquiryIntent: '技术资料 / COA',
     related: [
@@ -333,12 +317,7 @@ const articles: NewsArticle[] = [
         type: 'p',
         text: '包封率描述的是活性物有多少被包在囊泡里，而不是游离在外面。它是工艺和质控指标。客户常把包封率直接理解成吸收率，这会把讨论带偏。吸收率要在具体剂型、剂量和试验设计里看。原料厂能保证的是：按约定方法测包封率，含量用 HPLC，粉末能分散，储存条件写在标签上。新维禾维生素 C 页面写明支持定制包封率，就是把这一项从口头宣传改成可以谈的规格。不需要进合同也可以，但请在询盘里写明，避免样品和大货口径不一致。',
       },
-      {
-        type: 'figure',
-        src: '/images/products/liposomal-nad.jpg',
-        alt: '脂质体NAD相关原料',
-        caption: '脂质体 NAD 相关原料按 HPLC 沟通含量。NAD+、NADH 请在询盘中点名，不要互相替代。',
-      },
+
       { type: 'h2', text: 'NAD 相关原料为什么也适合走载体' },
       {
         type: 'p',
@@ -377,8 +356,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2026-07-16',
-    image: '/images/news/news-powder-liquid.jpg',
-    imageAlt: '脂质体粉末与液体对照',
+    image: '/images/news/infographic-powder-liquid.svg',
+    imageAlt: '脂质体粉末与液体选型决策图：看你的产线',
     inquiryProduct: '脂质体维生素C',
     inquiryIntent: '定制规格 / OEM',
     related: [
@@ -412,12 +391,7 @@ const articles: NewsArticle[] = [
         type: 'p',
         text: '干燥会改变囊泡状态，这是事实。因此粉末必须重新定义规格：含量、包封率、粒度、水分、分散性。不能拿液体的粒径数据直接印到粉末标签上。反过来，粉末的优势同样明确。运输按公斤计，不带大量水分；与维生素、矿物质、植物提取物预混更方便；出口时包装和微生物控制路径更短。新维禾把主力规格放在粉末，是因为跨境原料供应里，固体形态更容易被合同制造商接受。如果你的成品是胶囊或固体饮料，先按粉末评估，通常更快。',
       },
-      {
-        type: 'figure',
-        src: '/images/products/liposomal-vitamin-c.jpg',
-        alt: '脂质体维生素C粉末',
-        caption: '目录中的脂质体维生素C以粉末沟通。液体需求请按浓度、防腐和包材另行评估。',
-      },
+
       { type: 'h2', text: '什么时候值得做液体' },
       {
         type: 'p',
@@ -456,8 +430,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2026-06-12',
-    image: '/images/news/news-efficacy-lab.jpg',
-    imageAlt: '实验室检测与样品',
+    image: '/images/news/infographic-verify-layers.svg',
+    imageAlt: '功效验证三层：原料层供应商COA、配方层客户中试、产品层品牌或第三方',
     inquiryProduct: '脂质体谷胱甘肽',
     inquiryIntent: '技术资料 / COA',
     related: [
@@ -491,12 +465,7 @@ const articles: NewsArticle[] = [
         type: 'p',
         text: '第一是含量。维生素 C、谷胱甘肽、姜黄素、NAD 相关原料用 HPLC，铁用原子吸收或 ICP。没有含量，包封率没有分母。第二是包封率。方法必须双方确认，离心、透析还是其他分离手段，结果不能直接横比。第三是物理状态：粒度或过筛、水分、外观。粉末吸潮会改变后续分散。第四是卫生指标：菌落总数、霉菌酵母、致病菌。液体还要单独看防腐效力。这四组数字构成“包得住”的最低集。粒径如果要写进合同，请同时写测定方法和可接受范围，不要只写“纳米级”。',
       },
-      {
-        type: 'figure',
-        src: '/images/about/laboratory-benches.jpg',
-        alt: '检测实验室',
-        caption: '功效验证在原料端首先是可重复的检测，而不是一句吸收更好。',
-      },
+
       { type: 'h2', text: '稳定性怎么验，才对得上货架期' },
       {
         type: 'p',
@@ -535,8 +504,8 @@ const articles: NewsArticle[] = [
     category: 'company',
     categoryLabel: '企业动态',
     date: '2026-04-18',
-    image: '/images/news/news-campus-visit.jpg',
-    imageAlt: '师生走访与样品交流',
+    image: '/images/news/infographic-talent-matrix.svg',
+    imageAlt: '出口岗位能力矩阵：语言、产品、合规、节奏',
     inquiryProduct: '',
     inquiryIntent: '商务合作',
     related: [
@@ -569,12 +538,7 @@ const articles: NewsArticle[] = [
         type: 'p',
         text: '植物提取和脂质体原料的出口，看起来是生产和检测，实际上大量时间花在沟通。客户问的是目数、包衣、包封率要不要进合同、清真声明能不能随这批货走。这些内容写错一个词，就会变成错误样品。新维禾需要的不是宽泛的“国际贸易专业”，而是愿意把规格表读完、愿意问清楚 NAD+ 和 NADH 不是同一规格的人。走访提供了一个低成本的对齐机会：学校看到真实岗位，公司看到学生能问到哪一层。',
       },
-      {
-        type: 'figure',
-        src: '/images/about/factory-visit.jpg',
-        alt: '工厂参观交流',
-        caption: '走访以业务沟通和样品认知为主，岗位能力要对准询盘、文件和目的市场，而不是展陈话术。',
-      },
+
       { type: 'h2', text: '海外市场需要的，是能把规格写完整的人' },
       {
         type: 'p',
@@ -613,8 +577,8 @@ const articles: NewsArticle[] = [
     category: 'company',
     categoryLabel: '企业动态',
     date: '2026-05-20',
-    image: '/images/news/news-ccpit-talk.jpg',
-    imageAlt: '产业座谈与样品沟通',
+    image: '/images/news/infographic-us-questions.svg',
+    imageAlt: '美国终端采购在问的五个问题',
     inquiryProduct: '',
     inquiryIntent: '商务合作',
     related: [
@@ -648,12 +612,7 @@ const articles: NewsArticle[] = [
         type: 'p',
         text: '座谈和会场交流里反复出现的，不是新的产品名，而是旧问题有没有文件。含量方法是不是双方认可，溶剂残留能不能按美国放行，微生物和重金属窗口，清真、有机声明是不是这一批就能提供，脂质体还要不要包封率。美国天然产品联盟等机构关注的，是可核查的质量信用，不是展台口号。新维禾能当场对齐的，是公司已公布的 ISO 9001、ISO 22000、IFANCA 清真、MUI 清真和 USDA 有机扫描件，以及目录里的提取物与脂质体规格。某一 SKU、某一批次能不能随货出具对应声明，仍然要回到报价确认，有机资质尤其不能套用到全部产品。',
       },
-      {
-        type: 'figure',
-        src: '/images/certs/iso-22000.webp',
-        alt: 'ISO 22000 证书扫描件',
-        caption: '体系证书说明工厂按什么标准运行。进入美国供应链时，采购方仍会追问这一批的检测和声明。',
-      },
+
       { type: 'h2', text: '新维禾带到现场的，是可询盘的规格而不是概念' },
       {
         type: 'p',
