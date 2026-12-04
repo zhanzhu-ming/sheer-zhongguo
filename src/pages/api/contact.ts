@@ -101,8 +101,13 @@ export const POST: APIRoute = async ({ request }) => {
   const sourcePage = clean(body.sourcePage ?? body.source_page, 300);
   const consent = body.consent === true || body.consent === 'true' || body.consent === 'on';
 
-  if (!name || !email || !product) {
-    return json({ ok: false, error: '请填写必填项：姓名、邮箱、产品。' }, 400);
+  const missing = [
+    name ? '' : '姓名',
+    email ? '' : '邮箱',
+    product ? '' : '产品',
+  ].filter(Boolean);
+  if (missing.length) {
+    return json({ ok: false, error: `请填写必填项：${missing.join('、')}。` }, 400);
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ ok: false, error: '请输入有效的邮箱地址。' }, 400);

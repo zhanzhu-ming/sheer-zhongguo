@@ -361,8 +361,13 @@ const { lang = 'default' } = Astro.props;
       sourcePage: window.location.pathname,
     };
 
-    if (!payload.name || !payload.email || !payload.product) {
-      statusEl.textContent = '请填写必填项：姓名、邮箱、产品。';
+    const missing = [
+      payload.name ? '' : '姓名',
+      payload.email ? '' : '邮箱',
+      payload.product ? '' : '产品',
+    ].filter(Boolean);
+    if (missing.length) {
+      statusEl.textContent = `请填写必填项：${missing.join('、')}。`;
       statusEl.classList.add('error');
       return;
     }
