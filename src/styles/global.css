@@ -709,3 +709,66 @@
   .brand-copy{display:none}
   .header-cta{padding:8px 10px}
 }
+
+/* 窄屏按视口伸缩，不锁死一套手机像素。 */
+@media(max-width:900px){
+  .container{width:min(1200px,calc(100% - clamp(28px,7vw,48px)))}
+  .section,
+  .about-overview-section,
+  .abk-block,
+  .about-cta{padding:clamp(28px,7vw,64px) 0}
+  .section-heading{margin-bottom:clamp(12px,3vw,28px)}
+  .section-heading h2,
+  .rd-content h2,
+  .quality-copy h2,
+  .about-intro h2,
+  .culture-copy h2,
+  .about-cta h2,
+  .contact-content h2,
+  .abk-title,
+  .products-hero-content h1,
+  .abk-banner-copy h1{font-size:clamp(22px,5.8vw,34px)}
+  .about-overview-left h2{font-size:clamp(22px,6vw,40px)}
+  .metric-number .num-val,
+  .abk-stats strong{font-size:clamp(24px,7vw,40px)}
+  .pd-title{font-size:clamp(20px,5.2vw,28px)}
+  .home-hero,
+  .contact-banner,
+  .rd-section{min-height:0}
+  .hero-content{padding-top:clamp(24px,7vw,72px);padding-bottom:clamp(24px,6vw,56px)}
+  .hero-content h1{font-size:clamp(24px,7vw,42px);line-height:1.28}
+  .hero-desc,
+  .inquiry-lead{font-size:clamp(14px,3.7vw,16px)}
+  .brand-logo{height:clamp(22px,6.2vw,34px)}
+  .site-header{height:clamp(56px,15vw,72px)}
+  .products-hero,
+  .abk-banner{height:auto;min-height:clamp(128px,34vw,220px)}
+  .abk-banner-copy{padding-bottom:clamp(16px,4vw,36px)}
+  .service-image,
+  .product-visual,
+  .prod-item-image,
+  .news-image,
+  .news-feature .news-image,
+  .quality-photo,
+  .rd-image,
+  .pd-image,
+  .abk-gallery img{height:auto;min-height:0;aspect-ratio:3/2}
+  .news-image.is-diagram,
+  .service-image.is-diagram{aspect-ratio:16/9}
+  .abk-portrait{min-height:0}
+  .abk-portrait img,
+  .abk-culture>img{width:100%;min-height:0;height:auto;flex:none;aspect-ratio:3/2;object-fit:cover}
+  .abk-certs img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+  .showcase-grid,
+  .products-card-grid,
+  .abk-gallery,
+  .abk-certs,
+  .abk-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:clamp(8px,2vw,16px)}
+  .products-list-section,
+  .pd-bottom{padding:clamp(20px,5vw,48px) 0 clamp(32px,7vw,64px)}
+  .pd-top{padding:clamp(16px,4vw,32px) 0 clamp(20px,5vw,40px)}
+  .rd-content{padding:clamp(20px,5vw,48px) clamp(16px,4vw,32px)}
+  .quality-section{padding:clamp(24px,6vw,48px) 0}
+  .contact-banner{padding:clamp(28px,7vw,52px) 0}
+  .site-footer{padding-top:clamp(24px,6vw,48px)}
+}

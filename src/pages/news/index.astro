@@ -188,14 +188,31 @@ import { allNews, formatNewsDate, newsCategories } from '../../data/news';
     .news-board {
       grid-template-columns: 1fr;
     }
+    .news-entry {
+      grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    }
+    .news-entry-image {
+      min-height: 0;
+      height: auto;
+      aspect-ratio: 1;
+    }
+    .news-entry-image.is-diagram {
+      aspect-ratio: 16 / 9;
+    }
+    .news-entry-body h2 {
+      font-size: clamp(16px, 4vw, 18px);
+    }
   }
   @media (max-width: 640px) {
     .news-entry {
       grid-template-columns: 1fr;
     }
-    .news-entry-image {
-      min-height: 180px;
-      height: 180px;
+    .news-entry-image,
+    .news-entry-image.is-diagram {
+      aspect-ratio: 16 / 9;
+    }
+    .news-entry-body {
+      padding: clamp(12px, 3vw, 18px);
     }
     .news-cta-row {
       flex-direction: column;
