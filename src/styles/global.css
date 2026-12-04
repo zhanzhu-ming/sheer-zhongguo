@@ -641,9 +641,10 @@
   .menu-toggle span{display:block;width:16px;height:1.5px;background:#315d3d}
   .site-header{height:64px}
   .header-inner{gap:8px;min-width:0}
-  .brand{min-width:0;flex:1}
-  .brand-logo{height:28px}
-  .brand-copy small{letter-spacing:.08em;font-size:10px}
+  .brand{min-width:0;flex:1;overflow:hidden}
+  .brand-logo{height:28px;width:auto}
+  .brand-copy{min-width:0}
+  .brand-copy small{letter-spacing:.08em;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .header-cta{padding:8px 12px;font-size:12px;gap:6px}
   .main-nav{
     display:none !important;

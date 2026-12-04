@@ -363,7 +363,16 @@ const contactHref = inquiryHref(article);
   }
   @media (max-width: 900px) {
     .nw-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .nw-grid > *,
+    .nw-body,
+    .nw-side,
+    .nw-table-scroll,
+    .nw-hero,
+    .nw-figure {
+      min-width: 0;
+      max-width: 100%;
     }
     .nw-side {
       position: static;
