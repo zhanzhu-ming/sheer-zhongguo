@@ -72,11 +72,25 @@ const {
           if (!el || !('value' in el)) return '';
           return String(el.value || '').trim();
         }
+        var name = fieldValue('name');
         var email = fieldValue('email');
+        var product = fieldValue('product');
         var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         var consent = form.elements.namedItem('consent');
-        var ready = fieldValue('name') && emailOk && fieldValue('product') && consent && consent.checked;
+        var ready = name && emailOk && product && consent && consent.checked;
         if (ready) return;
+        var missing = [];
+        if (!name) missing.push('姓名');
+        if (!email) missing.push('邮箱');
+        if (!product) missing.push('产品');
+        var message = missing.length
+          ? '请填写必填项：' + missing.join('、') + '。'
+          : (!emailOk ? '请输入有效的邮箱地址。' : '请先勾选同意联系条款。');
+        var statusEl = document.getElementById('form-status');
+        if (statusEl) {
+          statusEl.textContent = message;
+          statusEl.className = 'form-status error';
+        }
         event.stopImmediatePropagation();
         event.preventDefault();
       }, true);
