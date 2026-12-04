@@ -67,6 +67,69 @@ const insertFailureMessage = (error: {
   return '询盘暂时保存失败，请稍后重试或通过其他方式联系我们。';
 };
 
+const SHEERDDS_INTAKE_URL = 'https://admin.sheerdds.com/api/public/inquiries';
+const SHEERDDS_SITE_CODE = 'SH-13042953216';
+
+const forwardToInquiryAdmin = async (
+  record: {
+    name: string;
+    email: string;
+    phone: string;
+    product: string;
+    company: string;
+    intent: string;
+    quantity: string;
+    message: string;
+  },
+  sourcePage: string,
+) => {
+  const fields = (
+    [
+      ['name', 'text', '姓名', record.name],
+      ['email', 'email', '邮箱', record.email],
+      ['phone', 'text', '电话', record.phone],
+      ['product', 'text', '产品', record.product],
+      ['company', 'text', '公司', record.company],
+      ['intent', 'select-one', '我要', record.intent],
+      ['quantity', 'select-one', '订购数量', record.quantity],
+      ['message', 'textarea', '留言', record.message],
+    ] as const
+  )
+    .filter((field) => field[3])
+    .map(([name, type, label, value]) => ({
+      name,
+      type,
+      label,
+      autocomplete: '',
+      value,
+    }));
+
+  const response = await fetch(SHEERDDS_INTAKE_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Site-Code': SHEERDDS_SITE_CODE,
+    },
+    body: JSON.stringify({
+      fields,
+      form_kind: 'inquiry',
+      form_id: 'inquiry-form',
+      form_name: '',
+      form_action: '',
+      form_class: 'inquiry-card',
+      form_role: '',
+      source_page: sourcePage,
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+
+  if (!response.ok) {
+    console.error('SheerDDS intake rejected the inquiry:', response.status);
+    return false;
+  }
+  return true;
+};
+
 export const POST: APIRoute = async ({ request }) => {
   let body: Record<string, unknown>;
 
@@ -99,6 +162,7 @@ export const POST: APIRoute = async ({ request }) => {
   const quantity = clean(body.quantity, 120);
   const message = clean(body.message, 5000);
   const sourcePage = clean(body.sourcePage ?? body.source_page, 300);
+  const pageUrl = clean(body.pageUrl ?? body.page_url, 500);
   const consent = body.consent === true || body.consent === 'true' || body.consent === 'on';
 
   const missing = [
@@ -186,7 +250,7 @@ export const POST: APIRoute = async ({ request }) => {
         : {},
     });
 
-    const { error } = await supabase.from('inquiries').insert({
+    const { data: inserted, error } = await supabase.from('inquiries').insert({
       name,
       email,
       phone: phone || null,
@@ -197,18 +261,40 @@ export const POST: APIRoute = async ({ request }) => {
       message: message || null,
       consent,
       source_page: sourcePage || null,
-    });
+    }).select('id').single();
 
-    if (error) {
+    if (error || !inserted) {
       console.error('Supabase inquiry insert failed:', {
-        code: error.code,
-        message: error.message,
-        details: error.details,
-        hint: error.hint,
+        code: error?.code,
+        message: error?.message,
+        details: error?.details,
+        hint: error?.hint,
       });
       return json({
         ok: false,
-        error: insertFailureMessage(error),
+        error: insertFailureMessage(error ?? {}),
+      }, 502);
+    }
+
+    const adminSource = /^https?:\/\//i.test(pageUrl) ? pageUrl : sourcePage;
+    let forwarded = false;
+    try {
+      forwarded = await forwardToInquiryAdmin(
+        { name, email, phone, product, company, intent, quantity, message },
+        adminSource,
+      );
+    } catch (forwardError) {
+      console.error('SheerDDS intake request failed:', forwardError);
+    }
+
+    if (!forwarded) {
+      const { error: deleteError } = await supabase.from('inquiries').delete().eq('id', inserted.id);
+      if (deleteError) {
+        console.error('Could not roll back inquiry after SheerDDS failure:', deleteError.message);
+      }
+      return json({
+        ok: false,
+        error: '询盘后台没有收到，请再试一次。',
       }, 502);
     }
 

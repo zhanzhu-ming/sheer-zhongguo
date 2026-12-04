@@ -340,7 +340,7 @@ const { lang = 'default' } = Astro.props;
   });
   intentSelect?.addEventListener('change', () => setIntent(intentSelect.value));
 
-  form?.addEventListener('submit', async (e) => {
+  form?.addEventListener('inquiry:submit', async (e) => {
     e.preventDefault();
     if (!form || !submitBtn || !statusEl) return;
 
@@ -359,6 +359,7 @@ const { lang = 'default' } = Astro.props;
       message: String(fd.get('message') ?? '').trim(),
       consent: fd.get('consent') === 'on',
       sourcePage: window.location.pathname,
+      pageUrl: window.location.href,
     };
 
     const missing = [

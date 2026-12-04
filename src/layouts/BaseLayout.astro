@@ -78,7 +78,12 @@ const {
         var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         var consent = form.elements.namedItem('consent');
         var ready = name && emailOk && product && consent && consent.checked;
-        if (ready) return;
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        if (ready) {
+          form.dispatchEvent(new CustomEvent('inquiry:submit'));
+          return;
+        }
         var missing = [];
         if (!name) missing.push('姓名');
         if (!email) missing.push('邮箱');
@@ -91,11 +96,9 @@ const {
           statusEl.textContent = message;
           statusEl.className = 'form-status error';
         }
-        event.stopImmediatePropagation();
-        event.preventDefault();
       }, true);
     </script>
-    <!-- SheerDDS 询盘管理系统。上面的脚本会拦住未通过校验的提交。 -->
+    <!-- 询盘表单不走这段自动采集。通过校验后由 /api/contact 写入数据库并转发到询盘后台。 -->
     <script src="https://admin.sheerdds.com/intake.js" data-site="SH-13042953216" async></script>
   </body>
 </html>
