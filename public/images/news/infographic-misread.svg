@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="三个误判：包封率不等于吸收率，加含量不等于代载体，不是所有活性物都上脂质体">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="64" y="78" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">三个常见误判</text>
+  <text x="64" y="118" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">立项时先划掉。划不掉，询盘会对不准产品线。</text>
+
+  <rect x="64" y="180" width="1472" height="180" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <circle cx="168" cy="270" r="40" fill="#f6e4df"/>
+  <text x="168" y="284" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="36" font-weight="700" fill="#8c3d32">×</text>
+  <text x="240" y="252" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#1e5c3a">包封率 ≠ 吸收率</text>
+  <text x="240" y="298" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">只说明有多少在囊泡里。剂型和试验变了，吸收数据要重做。</text>
+
+  <rect x="64" y="390" width="1472" height="180" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <circle cx="168" cy="480" r="40" fill="#f6e4df"/>
+  <text x="168" y="494" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="36" font-weight="700" fill="#8c3d32">×</text>
+  <text x="240" y="462" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#1e5c3a">加含量 ≠ 代载体</text>
+  <text x="240" y="508" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">含量再高两个点，溶解性和氧化问题不会因此消失。</text>
+
+  <rect x="64" y="600" width="1472" height="180" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <circle cx="168" cy="690" r="40" fill="#f6e4df"/>
+  <text x="168" y="704" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="36" font-weight="700" fill="#8c3d32">×</text>
+  <text x="240" y="672" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#1e5c3a">所有活性物 ≠ 都上脂质体</text>
+  <text x="240" y="718" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">要掩味或肠道释放，先看微丸。果蔬粉不必包成囊泡。</text>
+</svg>

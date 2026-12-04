@@ -1,34 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="能力阶梯：提取车间，制剂与载体，批次文件。含量战在提取到边界，差异化在后面两级">
   <rect width="1600" height="900" fill="#f4f7f1"/>
-  
-  <text x="800" y="72" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">制剂能力正在成为差异化门槛</text>
-  <text x="800" y="108" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">含量战打到边界之后，提取之后怎么用、文件能不能被核查，决定谁还留在供应商名单里</text>
-  
-      <polygon points="420,479 452,495 420,511" fill="#9fbf9a"/>
-      <rect x="90" y="280" width="310" height="430" rx="16" fill="#fff" stroke="#e5ebe2"/>
-      <text x="118" y="336" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#83a978">01</text>
-      <text x="245" y="430" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="800" fill="#1e5c3a">提取</text>
-      <text x="245" y="478" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3f8a58">含量与检测</text>
-      <text x="245" y="550" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">HPLC / UV 百分比</text><text x="245" y="586" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">方法、对照品、合同窗口</text>
-      <polygon points="785,470 817,486 785,502" fill="#9fbf9a"/>
-      <rect x="455" y="262" width="310" height="448" rx="16" fill="#fff" stroke="#e5ebe2"/>
-      <text x="483" y="318" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#83a978">02</text>
-      <text x="610" y="412" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="800" fill="#1e5c3a">制剂</text>
-      <text x="610" y="460" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3f8a58">载体与剂型</text>
-      <text x="610" y="532" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">脂质体 / 微丸</text><text x="610" y="568" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">分散、包封、释放</text>
-      <polygon points="1150,461 1182,477 1150,493" fill="#9fbf9a"/>
-      <rect x="820" y="244" width="310" height="466" rx="16" fill="#fff" stroke="#e5ebe2"/>
-      <text x="848" y="300" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#83a978">03</text>
-      <text x="975" y="394" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="800" fill="#1e5c3a">文件</text>
-      <text x="975" y="442" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3f8a58">批次可核查</text>
-      <text x="975" y="514" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">COA 与声明</text><text x="975" y="550" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">不是证书墙复印件</text>
-      
-      <rect x="1185" y="226" width="310" height="484" rx="16" fill="#fff" stroke="#e5ebe2"/>
-      <text x="1213" y="282" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#83a978">04</text>
-      <text x="1340" y="376" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="800" fill="#1e5c3a">供应</text>
-      <text x="1340" y="424" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" fill="#3f8a58">重复交付</text>
-      <text x="1340" y="496" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">书面规格</text><text x="1340" y="532" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#52695a">样品与大货口径一致</text>
-  <text x="800" y="862" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#7a8b7e">证书墙看起来一样。真正拉开差距的是制剂规格和这一批货的文件。</text>
+  <text x="64" y="72" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">制剂能力的三级阶梯</text>
+  <text x="64" y="112" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">提取车间 → 制剂 / 载体 → 批次文件</text>
 
+  <rect x="64" y="168" width="980" height="150" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="100" y="222" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#83a978">03</text>
+  <text x="168" y="228" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">批次文件</text>
+  <text x="168" y="272" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">这一批的 COA 和声明，不是证书墙</text>
+
+  <polygon points="150,334 166,358 134,358" fill="#9fbf9a"/>
+
+  <rect x="64" y="372" width="820" height="150" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="100" y="426" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#83a978">02</text>
+  <text x="168" y="432" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">制剂 / 载体</text>
+  <text x="168" y="476" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">脂质体、微丸、分散和释放</text>
+
+  <polygon points="150,538 166,562 134,562" fill="#9fbf9a"/>
+
+  <rect x="64" y="576" width="660" height="150" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="100" y="630" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#83a978">01</text>
+  <text x="168" y="636" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">提取车间</text>
+  <text x="168" y="680" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">含量、方法、合同窗口</text>
+
+  <line x1="724" y1="651" x2="1088" y2="651" stroke="#c5d4c6" stroke-width="1.5"/>
+  <rect x="1088" y="600" width="448" height="102" rx="12" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="1116" y="648" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#8a5a2a">含量战在这里到边界</text>
+  <text x="1116" y="678" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#66786c">再往上加含量，空间已经很小</text>
+
+  <rect x="1088" y="168" width="448" height="354" rx="16" fill="#1e5c3a"/>
+  <text x="1124" y="250" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#ffffff">差异化在这里</text>
+  <text x="1124" y="330" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#d7ead8">制剂 / 载体：做成下游接得住的形态</text>
+  <text x="1124" y="372" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#d7ead8">批次文件：这一批能够被核对</text>
+  <text x="1124" y="450" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#b7d4b4">证书墙看起来一样，拉不开差距。</text>
 </svg>

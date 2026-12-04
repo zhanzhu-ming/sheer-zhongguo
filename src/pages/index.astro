@@ -173,7 +173,7 @@ const showcaseProducts = [
         )}
         {sideNews.map((item) => (
           <a class="news-card" href={`/news/${item.slug}/`}>
-            <div class="news-image slot-photo"><img src={item.image} alt={item.imageAlt} /></div>
+            <div class:list={['news-image', 'slot-photo', { 'is-diagram': item.image.endsWith('.svg') }]}><img src={item.image} alt={item.imageAlt} /></div>
             <div class="news-copy">
               <small>{item.categoryLabel}　·　{newsYear(item.date)}</small>
               <h3>{item.title}</h3>

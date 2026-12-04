@@ -50,7 +50,7 @@ const articles: NewsArticle[] = [
     categoryLabel: '行业洞察',
     date: '2026-11-18',
     image: '/images/news/infographic-cagr.svg',
-    imageAlt: '脂质体相关市场增速区间图：整体8%—12%，营养保健10%—14%，包埋技术约11%—12%',
+    imageAlt: '脂质体整体8%—12%，营养保健/功能食品10%—14%，包埋技术11%—12%。增速方向比绝对规模更重要',
     inquiryProduct: '脂质体维生素C',
     inquiryIntent: '索取报价',
     related: [
@@ -87,6 +87,12 @@ const articles: NewsArticle[] = [
       {
         type: 'p',
         text: '北美和欧洲仍然是需求最集中的市场。公开研究里，北美在营养包埋技术中的份额大约三分之一。陕西作为国内植物提取物的主产区，原料端并不缺含量。缺的是把含量做成下游用得上的剂型。美国作为中国植物提取物的重要出口目的地，采购方越来越少只看一份 HPLC 含量，而会问包封率、粒径、分散性、氧化指标和储存条件。这正是脂质体询盘变多的背景。',
+      },
+      {
+        type: 'figure',
+        src: '/images/news/infographic-na-share.svg',
+        alt: '北美在营养包埋技术中的份额约三分之一，旁边写着审核更熟这套文件',
+        caption: '公开研究里，北美约占三分之一。份额高，说明那里审核更熟这套文件。',
       },
       { type: 'h2', text: '扩容并不等于所有脂质体都能卖出去' },
       {
@@ -190,6 +196,12 @@ const articles: NewsArticle[] = [
         text: '第一个误判，是把包封率当成人体吸收率。包封率只说明活性物有多少在囊泡里，试验设计和剂型变了，吸收数据就要重做。第二个误判，是认为含量再提高两个点就能代替载体。姜黄素从 95% 到 98%，溶解性不会发生质变；维生素 C 含量再高，照样怕热和氧。第三个误判，是所有活性物都上脂质体。丁酸钠要的是掩味和肠道释放，微丸更对口；果蔬粉要的是风味和颜色，不必包成囊泡。把误判划掉，询盘才能对准一条产品线。',
       },
       {
+        type: 'figure',
+        src: '/images/news/infographic-misread.svg',
+        alt: '三个误判，各标一个叉：包封率不等于吸收率，加含量不等于代载体，不是所有活性物都上脂质体',
+        caption: '包封率、含量和“是不是脂质体”，都不能互相代替。',
+      },
+      {
         type: 'p',
         text: '新维禾同时保留标准化提取物和脂质体规格，就是为了让客户对照，而不是被单一路线绑死。白藜芦醇可以继续按 HPLC 含量采购；姜黄素如果已经在水体系里沉淀，再谈脂质体。分水岭不是“要不要时髦”，而是配方里那一个过不去的点。把那个点写进询盘，规格讨论才开始。',
       },
@@ -209,7 +221,7 @@ const articles: NewsArticle[] = [
     categoryLabel: '行业洞察',
     date: '2026-09-15',
     image: '/images/news/infographic-capability-steps.svg',
-    imageAlt: '能力升级阶梯：提取、制剂、文件、供应',
+    imageAlt: '三级阶梯：提取车间、制剂与载体、批次文件。含量战在提取到边界，差异化在后面两级',
     inquiryProduct: '白藜芦醇',
     inquiryIntent: '索取报价',
     related: [
@@ -281,8 +293,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2026-08-28',
-    image: '/images/news/infographic-vc-nad-pain.svg',
-    imageAlt: '脂质体囊泡结构与隔离、分散、少损失三个作用',
+    image: '/images/news/infographic-liposome-logic.svg',
+    imageAlt: '磷脂双层囊泡：水相装水溶性成分，脂双层装脂溶性成分，三个箭头指向隔离、分散和减少加工损失',
     inquiryProduct: '脂质体维生素C',
     inquiryIntent: '技术资料 / COA',
     related: [
@@ -311,6 +323,12 @@ const articles: NewsArticle[] = [
           ['常见用途', '膳食补充剂、固体饮料、功能食品', '抗衰老营养、膳食补充剂', '用途和收货国家'],
         ],
         note: 'NAD 相关原料在询盘中可能写成 NAD+、NADH 或 NMN 路线，三者不是同一个 SKU。请写清要哪一种，以及含量如何表达。',
+      },
+      {
+        type: 'figure',
+        src: '/images/news/infographic-vc-nad-pain.svg',
+        alt: '维生素C的痛点是氧化、热和金属离子；NAD相关原料的痛点是湿度、温度、pH和剂型',
+        caption: '维生素 C 怕氧化、热和金属离子。NAD 相关原料怕湿度、温度、pH 和剂型。',
       },
       { type: 'h2', text: '包封率解决的是“包进去了没有”，不是“人吸收了多少”' },
       {
@@ -357,7 +375,7 @@ const articles: NewsArticle[] = [
     categoryLabel: '产品知识',
     date: '2026-07-16',
     image: '/images/news/infographic-powder-liquid.svg',
-    imageAlt: '脂质体粉末与液体选型决策图：看你的产线',
+    imageAlt: '决策流程：胶囊、固体饮料、预混走粉末；滴剂、口服液、即饮再评估液体，并标出产线要求',
     inquiryProduct: '脂质体维生素C',
     inquiryIntent: '定制规格 / OEM',
     related: [
@@ -385,6 +403,12 @@ const articles: NewsArticle[] = [
           ['稳定性风险', '吸潮、氧化、包封率在干燥后的变化', '分层、沉淀、微生物、口感变化', '货架期目标和包材'],
           ['起订与样品', '样品常见按公斤沟通', '样品要说明浓度和防腐体系', '样品用途是口感还是含量'],
         ],
+      },
+      {
+        type: 'figure',
+        src: '/images/news/infographic-powder-liquid-risk.svg',
+        alt: '左右对照：粉末的风险是吸潮和氧化，液体的风险是分层、微生物和口感',
+        caption: '粉末怕吸潮和氧化，液体怕分层、微生物和口感。',
       },
       { type: 'h2', text: '粉末不是“低配脂质体”' },
       {
@@ -431,7 +455,7 @@ const articles: NewsArticle[] = [
     categoryLabel: '产品知识',
     date: '2026-06-12',
     image: '/images/news/infographic-verify-layers.svg',
-    imageAlt: '功效验证三层：原料层供应商COA、配方层客户中试、产品层品牌或第三方',
+    imageAlt: '三层验证框架：原料层由供应商出具，配方层由客户中试，产品层由品牌或第三方，每层写明回答什么问题',
     inquiryProduct: '脂质体谷胱甘肽',
     inquiryIntent: '技术资料 / COA',
     related: [
@@ -464,6 +488,12 @@ const articles: NewsArticle[] = [
       {
         type: 'p',
         text: '第一是含量。维生素 C、谷胱甘肽、姜黄素、NAD 相关原料用 HPLC，铁用原子吸收或 ICP。没有含量，包封率没有分母。第二是包封率。方法必须双方确认，离心、透析还是其他分离手段，结果不能直接横比。第三是物理状态：粒度或过筛、水分、外观。粉末吸潮会改变后续分散。第四是卫生指标：菌落总数、霉菌酵母、致病菌。液体还要单独看防腐效力。这四组数字构成“包得住”的最低集。粒径如果要写进合同，请同时写测定方法和可接受范围，不要只写“纳米级”。',
+      },
+      {
+        type: 'figure',
+        src: '/images/news/infographic-verify-metrics.svg',
+        alt: '四组数字：含量、包封率、物理状态、卫生指标。含量旁边注明没有它包封率没有分母',
+        caption: '没有含量，包封率没有分母。方法不确认，包封率也不能横比。',
       },
 
       { type: 'h2', text: '稳定性怎么验，才对得上货架期' },

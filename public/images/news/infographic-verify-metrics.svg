@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="四组原料指标：含量、包封率、物理状态、卫生指标">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="64" y="78" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">原料层先锁四组数字</text>
+  <text x="64" y="118" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">这四组构成“包得住”的最低集。粒径若进合同，要同时写方法和范围。</text>
+
+  <rect x="64" y="190" width="340" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="100" y="270" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#83a978">01</text>
+  <text x="100" y="360" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">含量</text>
+  <text x="100" y="450" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">没有它，</text>
+  <text x="100" y="484" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">包封率没有分母</text>
+
+  <rect x="440" y="190" width="340" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="476" y="270" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#83a978">02</text>
+  <text x="476" y="360" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">包封率</text>
+  <text x="476" y="450" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">方法必须双方确认，</text>
+  <text x="476" y="484" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">结果不能直接横比</text>
+
+  <rect x="816" y="190" width="340" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="852" y="270" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#83a978">03</text>
+  <text x="852" y="360" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">物理状态</text>
+  <text x="852" y="450" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">粒度、水分、外观。</text>
+  <text x="852" y="484" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">吸潮会改变后续分散</text>
+
+  <rect x="1192" y="190" width="344" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="1228" y="270" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#83a978">04</text>
+  <text x="1228" y="360" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">卫生指标</text>
+  <text x="1228" y="450" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">菌落、霉菌酵母、致病菌。</text>
+  <text x="1228" y="484" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">液体还要看防腐效力</text>
+</svg>

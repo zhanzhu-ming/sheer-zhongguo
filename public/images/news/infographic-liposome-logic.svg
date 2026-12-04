@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="磷脂双层囊泡：水相装水溶性成分，脂双层装脂溶性成分，并指向隔离、分散和减少加工损失">
+  <defs>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#1e5c3a"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="64" y="72" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">脂质体包裹在解决什么</text>
+  <text x="64" y="112" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">水相放水溶性成分，脂双层放脂溶性成分。不是把维生素 C 变成另一种化合物。</text>
+
+  <circle cx="390" cy="520" r="196" fill="#f4e7b0"/>
+  <circle cx="390" cy="520" r="118" fill="#e7f4fb"/>
+  <line x1="390.0" y1="402.0" x2="390.0" y2="324.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="390.0" cy="324.0" r="12" fill="#3f8a58"/>
+  <circle cx="390.0" cy="402.0" r="10" fill="#69b07e"/>
+  <line x1="449.0" y1="417.8" x2="488.0" y2="350.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="488.0" cy="350.3" r="12" fill="#3f8a58"/>
+  <circle cx="449.0" cy="417.8" r="10" fill="#69b07e"/>
+  <line x1="492.2" y1="461.0" x2="559.7" y2="422.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="559.7" cy="422.0" r="12" fill="#3f8a58"/>
+  <circle cx="492.2" cy="461.0" r="10" fill="#69b07e"/>
+  <line x1="508.0" y1="520.0" x2="586.0" y2="520.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="586.0" cy="520.0" r="12" fill="#3f8a58"/>
+  <circle cx="508.0" cy="520.0" r="10" fill="#69b07e"/>
+  <line x1="492.2" y1="579.0" x2="559.7" y2="618.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="559.7" cy="618.0" r="12" fill="#3f8a58"/>
+  <circle cx="492.2" cy="579.0" r="10" fill="#69b07e"/>
+  <line x1="449.0" y1="622.2" x2="488.0" y2="689.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="488.0" cy="689.7" r="12" fill="#3f8a58"/>
+  <circle cx="449.0" cy="622.2" r="10" fill="#69b07e"/>
+  <line x1="390.0" y1="638.0" x2="390.0" y2="716.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="390.0" cy="716.0" r="12" fill="#3f8a58"/>
+  <circle cx="390.0" cy="638.0" r="10" fill="#69b07e"/>
+  <line x1="331.0" y1="622.2" x2="292.0" y2="689.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="292.0" cy="689.7" r="12" fill="#3f8a58"/>
+  <circle cx="331.0" cy="622.2" r="10" fill="#69b07e"/>
+  <line x1="287.8" y1="579.0" x2="220.3" y2="618.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="220.3" cy="618.0" r="12" fill="#3f8a58"/>
+  <circle cx="287.8" cy="579.0" r="10" fill="#69b07e"/>
+  <line x1="272.0" y1="520.0" x2="194.0" y2="520.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="194.0" cy="520.0" r="12" fill="#3f8a58"/>
+  <circle cx="272.0" cy="520.0" r="10" fill="#69b07e"/>
+  <line x1="287.8" y1="461.0" x2="220.3" y2="422.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="220.3" cy="422.0" r="12" fill="#3f8a58"/>
+  <circle cx="287.8" cy="461.0" r="10" fill="#69b07e"/>
+  <line x1="331.0" y1="417.8" x2="292.0" y2="350.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="292.0" cy="350.3" r="12" fill="#3f8a58"/>
+  <circle cx="331.0" cy="417.8" r="10" fill="#69b07e"/>
+  <ellipse cx="336.3" cy="372.5" rx="16" ry="9" transform="rotate(-20 336.3 372.5)" fill="#e08a3a"/>
+  <ellipse cx="242.5" cy="466.3" rx="16" ry="9" transform="rotate(20 242.5 466.3)" fill="#e08a3a"/>
+  <ellipse cx="254.0" cy="598.5" rx="16" ry="9" transform="rotate(-30 254.0 598.5)" fill="#e08a3a"/>
+  <ellipse cx="336.3" cy="667.5" rx="16" ry="9" transform="rotate(15 336.3 667.5)" fill="#e08a3a"/>
+  <circle cx="458" cy="488" r="8" fill="#3b8fd4"/>
+  <circle cx="322" cy="488" r="8" fill="#5aa6e0"/>
+  <circle cx="458" cy="568" r="8" fill="#5aa6e0"/>
+  <circle cx="322" cy="568" r="8" fill="#3b8fd4"/>
+  <text x="390" y="508" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#2c6ea8">水相</text>
+  <text x="390" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#2c6ea8">（水溶性成分）</text>
+
+  <polyline points="250,760 292,700" fill="none" stroke="#b86a24" stroke-width="1.6"/>
+  <text x="64" y="792" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#b86a24">脂双层（脂溶性成分）</text>
+
+  <line x1="575" y1="430" x2="900" y2="263" stroke="#1e5c3a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="600" y1="508" x2="900" y2="475" stroke="#1e5c3a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="585" y1="610" x2="900" y2="687" stroke="#1e5c3a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="920" y="188" width="616" height="150" rx="14" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="956" y="252" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#1e5c3a">隔离氧 / 光 / 水分</text>
+  <text x="956" y="296" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#52695a">活性物少和外界直接接触</text>
+  <rect x="920" y="400" width="616" height="150" rx="14" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="956" y="464" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#1e5c3a">改善分散</text>
+  <text x="956" y="508" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#52695a">难溶成分在水体系里更好处理</text>
+  <rect x="920" y="612" width="616" height="150" rx="14" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="956" y="676" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#1e5c3a">减少加工损失</text>
+  <text x="956" y="720" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#52695a">后续胶囊或液体少做一轮补救</text>
+</svg>

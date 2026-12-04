@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="北美在营养包埋技术中的份额约三分之一，审核更熟这套文件">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="64" y="78" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">北美份额大约三分之一</text>
+  <text x="64" y="118" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">营养包埋技术的公开研究口径。份额说明审核熟不熟，不说明订单已经到手。</text>
+
+  <circle cx="430" cy="470" r="210" fill="#d7e6d4"/>
+  <path d="M430 260 A210 210 0 0 1 611.9 575 L430 470 Z" fill="#1e5c3a"/>
+  <circle cx="430" cy="470" r="126" fill="#f4f7f1"/>
+  <text x="430" y="454" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#66786c">北美</text>
+  <text x="430" y="502" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#1e5c3a">约三分之一</text>
+
+  <rect x="250" y="730" width="18" height="18" rx="3" fill="#1e5c3a"/>
+  <text x="280" y="746" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">北美</text>
+  <rect x="390" y="730" width="18" height="18" rx="3" fill="#d7e6d4"/>
+  <text x="420" y="746" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">其他市场</text>
+
+  <rect x="860" y="250" width="676" height="420" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="908" y="360" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="40" font-weight="700" fill="#1e5c3a">审核更熟这套文件</text>
+  <text x="908" y="440" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#3d4d44">含量方法、溶剂残留、微生物和重金属、</text>
+  <text x="908" y="476" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#3d4d44">包封率要不要进合同。</text>
+  <text x="908" y="540" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">东南亚和欧洲客户也在问这些，只是法规细节不同。</text>
+</svg>
