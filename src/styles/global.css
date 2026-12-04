@@ -617,3 +617,94 @@
   .abk-certs{grid-template-columns:1fr}
 }
 .pd-test-index li{margin-bottom:2px}
+
+.service-carousel-wrapper,
+.service-carousel{min-width:0}
+
+/* 后写的导航规则会盖掉前面的手机样式，这里用同级选择器把手机排版收回来。 */
+@media(max-width:900px){
+  .menu-toggle{
+    display:flex;
+    margin-left:auto;
+    width:40px;
+    height:40px;
+    padding:0;
+    border:1px solid #dbe6d8;
+    border-radius:50%;
+    background:#fff;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:5px;
+    flex:none;
+  }
+  .menu-toggle span{display:block;width:16px;height:1.5px;background:#315d3d}
+  .site-header{height:64px}
+  .header-inner{gap:8px;min-width:0}
+  .brand{min-width:0;flex:1}
+  .brand-logo{height:28px}
+  .brand-copy small{letter-spacing:.08em;font-size:10px}
+  .header-cta{padding:8px 12px;font-size:12px;gap:6px}
+  .main-nav{
+    display:none !important;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    margin:0;
+    padding:6px 18px 14px;
+    background:#fbfcf9;
+    box-shadow:0 16px 28px rgba(20,50,30,.12);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    z-index:40;
+  }
+  .main-nav.open{display:flex !important}
+  .main-nav .nav-link,
+  .main-nav > a{
+    width:100%;
+    padding:13px 0;
+    justify-content:space-between;
+  }
+  .main-nav .nav-link:after,
+  .main-nav > a:after{display:none}
+  .main-nav .nav-item.has-dropdown{width:100%}
+  .nav-dropdown,
+  .main-nav .nav-dropdown{
+    position:static !important;
+    top:auto !important;
+    left:auto !important;
+    right:auto !important;
+    transform:none !important;
+    min-width:0 !important;
+    width:100% !important;
+    margin:0;
+    padding:0 0 8px 12px !important;
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    display:none !important;
+  }
+  .nav-item.has-dropdown.open > .nav-dropdown,
+  .main-nav .nav-item.has-dropdown.open > .nav-dropdown{display:block !important}
+  .nav-dropdown-item,
+  .main-nav .nav-dropdown-item{
+    white-space:normal !important;
+    padding:10px 0 !important;
+  }
+  .hero-actions{flex-wrap:wrap}
+  .hero-content h1{font-size:34px}
+  .eyebrow,.section-kicker{letter-spacing:.08em}
+  .contact-content h2,.contact-content p{max-width:none}
+  .contact-person{display:none}
+  .about-hero-bottom{left:0;width:100%}
+  .service-card{min-width:0;flex-basis:100%}
+}
+@media(max-width:380px){
+  .brand-copy{display:none}
+  .header-cta{padding:8px 10px}
+}
