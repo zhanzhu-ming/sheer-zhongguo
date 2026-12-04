@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="脂质体结构示意图">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#f3fbff"/>
+      <stop offset="100%" stop-color="#cfe8f6"/>
+    </radialGradient>
+    <radialGradient id="bilayer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f4e7b0"/>
+      <stop offset="100%" stop-color="#e6d28a"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1e5c3a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="800" y="78" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#1e5c3a">脂质体结构示意图</text>
+  <text x="800" y="112" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">磷脂双分子层包裹内水相，可同时负载水溶性与脂溶性活性物</text>
+
+  <circle cx="780" cy="470" r="276" fill="url(#bilayer)" filter="url(#soft)"/>
+  <circle cx="780" cy="470" r="160" fill="url(#core)"/>
+  
+    <line x1="780.0" y1="202.0" x2="785.2" y2="252.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="780.0" y1="202.0" x2="774.8" y2="252.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="780.0" y1="302.0" x2="785.2" y2="252.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="780.0" y1="302.0" x2="774.8" y2="252.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="780.0" cy="202.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="780.0" cy="302.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="826.5" y1="206.1" x2="823.0" y2="256.2" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="826.5" y1="206.1" x2="812.7" y2="254.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="809.2" y1="304.6" x2="823.0" y2="256.2" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="809.2" y1="304.6" x2="812.7" y2="254.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="826.5" cy="206.1" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="809.2" cy="304.6" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="871.7" y1="218.2" x2="859.4" y2="266.9" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="871.7" y1="218.2" x2="849.7" y2="263.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="837.5" y1="312.1" x2="859.4" y2="266.9" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="837.5" y1="312.1" x2="849.7" y2="263.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="871.7" cy="218.2" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="837.5" cy="312.1" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="914.0" y1="237.9" x2="893.5" y2="283.8" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="914.0" y1="237.9" x2="884.5" y2="278.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="864.0" y1="324.5" x2="893.5" y2="283.8" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="864.0" y1="324.5" x2="884.5" y2="278.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="914.0" cy="237.9" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="864.0" cy="324.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="952.3" y1="264.7" x2="924.1" y2="306.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="952.3" y1="264.7" x2="916.1" y2="299.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="888.0" y1="341.3" x2="924.1" y2="306.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="888.0" y1="341.3" x2="916.1" y2="299.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="952.3" cy="264.7" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="888.0" cy="341.3" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="985.3" y1="297.7" x2="950.3" y2="333.9" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="985.3" y1="297.7" x2="943.7" y2="325.9" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="908.7" y1="362.0" x2="950.3" y2="333.9" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="908.7" y1="362.0" x2="943.7" y2="325.9" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="985.3" cy="297.7" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="908.7" cy="362.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="1012.1" y1="336.0" x2="971.4" y2="365.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="1012.1" y1="336.0" x2="966.2" y2="356.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="925.5" y1="386.0" x2="971.4" y2="365.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="925.5" y1="386.0" x2="966.2" y2="356.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="1012.1" cy="336.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="925.5" cy="386.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="1031.8" y1="378.3" x2="986.6" y2="400.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="1031.8" y1="378.3" x2="983.1" y2="390.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="937.9" y1="412.5" x2="986.6" y2="400.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="937.9" y1="412.5" x2="983.1" y2="390.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="1031.8" cy="378.3" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="937.9" cy="412.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="1043.9" y1="423.5" x2="995.6" y2="437.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="1043.9" y1="423.5" x2="993.8" y2="427.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="945.4" y1="440.8" x2="995.6" y2="437.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="945.4" y1="440.8" x2="993.8" y2="427.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="1043.9" cy="423.5" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="945.4" cy="440.8" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="1048.0" y1="470.0" x2="998.0" y2="475.2" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="1048.0" y1="470.0" x2="998.0" y2="464.8" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="948.0" y1="470.0" x2="998.0" y2="475.2" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="948.0" y1="470.0" x2="998.0" y2="464.8" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="1048.0" cy="470.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="948.0" cy="470.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="1043.9" y1="516.5" x2="993.8" y2="513.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="1043.9" y1="516.5" x2="995.6" y2="502.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="945.4" y1="499.2" x2="993.8" y2="513.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="945.4" y1="499.2" x2="995.6" y2="502.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="1043.9" cy="516.5" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="945.4" cy="499.2" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="1031.8" y1="561.7" x2="983.1" y2="549.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="1031.8" y1="561.7" x2="986.6" y2="539.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="937.9" y1="527.5" x2="983.1" y2="549.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="937.9" y1="527.5" x2="986.6" y2="539.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="1031.8" cy="561.7" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="937.9" cy="527.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="1012.1" y1="604.0" x2="966.2" y2="583.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="1012.1" y1="604.0" x2="971.4" y2="574.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="925.5" y1="554.0" x2="966.2" y2="583.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="925.5" y1="554.0" x2="971.4" y2="574.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="1012.1" cy="604.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="925.5" cy="554.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="985.3" y1="642.3" x2="943.7" y2="614.1" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="985.3" y1="642.3" x2="950.3" y2="606.1" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="908.7" y1="578.0" x2="943.7" y2="614.1" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="908.7" y1="578.0" x2="950.3" y2="606.1" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="985.3" cy="642.3" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="908.7" cy="578.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="952.3" y1="675.3" x2="916.1" y2="640.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="952.3" y1="675.3" x2="924.1" y2="633.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="888.0" y1="598.7" x2="916.1" y2="640.3" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="888.0" y1="598.7" x2="924.1" y2="633.7" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="952.3" cy="675.3" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="888.0" cy="598.7" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="914.0" y1="702.1" x2="884.5" y2="661.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="914.0" y1="702.1" x2="893.5" y2="656.2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="864.0" y1="615.5" x2="884.5" y2="661.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="864.0" y1="615.5" x2="893.5" y2="656.2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="914.0" cy="702.1" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="864.0" cy="615.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="871.7" y1="721.8" x2="849.7" y2="676.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="871.7" y1="721.8" x2="859.4" y2="673.1" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="837.5" y1="627.9" x2="849.7" y2="676.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="837.5" y1="627.9" x2="859.4" y2="673.1" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="871.7" cy="721.8" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="837.5" cy="627.9" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="826.5" y1="733.9" x2="812.7" y2="685.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="826.5" y1="733.9" x2="823.0" y2="683.8" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="809.2" y1="635.4" x2="812.7" y2="685.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="809.2" y1="635.4" x2="823.0" y2="683.8" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="826.5" cy="733.9" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="809.2" cy="635.4" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="780.0" y1="738.0" x2="774.8" y2="688.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="780.0" y1="738.0" x2="785.2" y2="688.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="780.0" y1="638.0" x2="774.8" y2="688.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="780.0" y1="638.0" x2="785.2" y2="688.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="780.0" cy="738.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="780.0" cy="638.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="733.5" y1="733.9" x2="737.0" y2="683.8" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="733.5" y1="733.9" x2="747.3" y2="685.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="750.8" y1="635.4" x2="737.0" y2="683.8" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="750.8" y1="635.4" x2="747.3" y2="685.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="733.5" cy="733.9" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="750.8" cy="635.4" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="688.3" y1="721.8" x2="700.6" y2="673.1" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="688.3" y1="721.8" x2="710.3" y2="676.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="722.5" y1="627.9" x2="700.6" y2="673.1" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="722.5" y1="627.9" x2="710.3" y2="676.6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="688.3" cy="721.8" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="722.5" cy="627.9" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="646.0" y1="702.1" x2="666.5" y2="656.2" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="646.0" y1="702.1" x2="675.5" y2="661.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="696.0" y1="615.5" x2="666.5" y2="656.2" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="696.0" y1="615.5" x2="675.5" y2="661.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="646.0" cy="702.1" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="696.0" cy="615.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="607.7" y1="675.3" x2="635.9" y2="633.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="607.7" y1="675.3" x2="643.9" y2="640.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="672.0" y1="598.7" x2="635.9" y2="633.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="672.0" y1="598.7" x2="643.9" y2="640.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="607.7" cy="675.3" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="672.0" cy="598.7" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="574.7" y1="642.3" x2="609.7" y2="606.1" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="574.7" y1="642.3" x2="616.3" y2="614.1" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="651.3" y1="578.0" x2="609.7" y2="606.1" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="651.3" y1="578.0" x2="616.3" y2="614.1" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="574.7" cy="642.3" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="651.3" cy="578.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="547.9" y1="604.0" x2="588.6" y2="574.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="547.9" y1="604.0" x2="593.8" y2="583.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="634.5" y1="554.0" x2="588.6" y2="574.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="634.5" y1="554.0" x2="593.8" y2="583.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="547.9" cy="604.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="634.5" cy="554.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="528.2" y1="561.7" x2="573.4" y2="539.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="528.2" y1="561.7" x2="576.9" y2="549.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="622.1" y1="527.5" x2="573.4" y2="539.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="622.1" y1="527.5" x2="576.9" y2="549.4" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="528.2" cy="561.7" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="622.1" cy="527.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="516.1" y1="516.5" x2="564.4" y2="502.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="516.1" y1="516.5" x2="566.2" y2="513.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="614.6" y1="499.2" x2="564.4" y2="502.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="614.6" y1="499.2" x2="566.2" y2="513.0" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="516.1" cy="516.5" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="614.6" cy="499.2" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="512.0" y1="470.0" x2="562.0" y2="464.8" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="512.0" y1="470.0" x2="562.0" y2="475.2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="612.0" y1="470.0" x2="562.0" y2="464.8" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="612.0" y1="470.0" x2="562.0" y2="475.2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="512.0" cy="470.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="612.0" cy="470.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="516.1" y1="423.5" x2="566.2" y2="427.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="516.1" y1="423.5" x2="564.4" y2="437.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="614.6" y1="440.8" x2="566.2" y2="427.0" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="614.6" y1="440.8" x2="564.4" y2="437.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="516.1" cy="423.5" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="614.6" cy="440.8" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="528.2" y1="378.3" x2="576.9" y2="390.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="528.2" y1="378.3" x2="573.4" y2="400.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="622.1" y1="412.5" x2="576.9" y2="390.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="622.1" y1="412.5" x2="573.4" y2="400.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="528.2" cy="378.3" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="622.1" cy="412.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="547.9" y1="336.0" x2="593.8" y2="356.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="547.9" y1="336.0" x2="588.6" y2="365.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="634.5" y1="386.0" x2="593.8" y2="356.5" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="634.5" y1="386.0" x2="588.6" y2="365.5" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="547.9" cy="336.0" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="634.5" cy="386.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="574.7" y1="297.7" x2="616.3" y2="325.9" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="574.7" y1="297.7" x2="609.7" y2="333.9" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="651.3" y1="362.0" x2="616.3" y2="325.9" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="651.3" y1="362.0" x2="609.7" y2="333.9" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="574.7" cy="297.7" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="651.3" cy="362.0" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="607.7" y1="264.7" x2="643.9" y2="299.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="607.7" y1="264.7" x2="635.9" y2="306.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="672.0" y1="341.3" x2="643.9" y2="299.7" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="672.0" y1="341.3" x2="635.9" y2="306.3" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="607.7" cy="264.7" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="672.0" cy="341.3" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="646.0" y1="237.9" x2="675.5" y2="278.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="646.0" y1="237.9" x2="666.5" y2="283.8" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="696.0" y1="324.5" x2="675.5" y2="278.6" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="696.0" y1="324.5" x2="666.5" y2="283.8" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="646.0" cy="237.9" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="696.0" cy="324.5" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="688.3" y1="218.2" x2="710.3" y2="263.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="688.3" y1="218.2" x2="700.6" y2="266.9" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="722.5" y1="312.1" x2="710.3" y2="263.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="722.5" y1="312.1" x2="700.6" y2="266.9" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="688.3" cy="218.2" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="722.5" cy="312.1" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+    <line x1="733.5" y1="206.1" x2="747.3" y2="254.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="733.5" y1="206.1" x2="737.0" y2="256.2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="750.8" y1="304.6" x2="747.3" y2="254.4" stroke="#d4b15a" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="750.8" y1="304.6" x2="737.0" y2="256.2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="733.5" cy="206.1" r="13" fill="#3f8a58" stroke="#2f6b44" stroke-width="1.4"/>
+    <circle cx="750.8" cy="304.6" r="13" fill="#4f9a66" stroke="#2f6b44" stroke-width="1.4"/>
+  <ellipse cx="984.9" cy="544.6" rx="11" ry="7" transform="rotate(20 984.9 544.6)" fill="#e08a3a" stroke="#b86a24" stroke-width="1.1"/><ellipse cx="854.6" cy="674.9" rx="11" ry="7" transform="rotate(70 854.6 674.9)" fill="#e08a3a" stroke="#b86a24" stroke-width="1.1"/><ellipse cx="639.9" cy="637.0" rx="11" ry="7" transform="rotate(130 639.9 637.0)" fill="#e08a3a" stroke="#b86a24" stroke-width="1.1"/><ellipse cx="575.1" cy="395.4" rx="11" ry="7" transform="rotate(200 575.1 395.4)" fill="#e08a3a" stroke="#b86a24" stroke-width="1.1"/><ellipse cx="705.4" cy="265.1" rx="11" ry="7" transform="rotate(250 705.4 265.1)" fill="#e08a3a" stroke="#b86a24" stroke-width="1.1"/><ellipse cx="920.1" cy="303.0" rx="11" ry="7" transform="rotate(310 920.1 303.0)" fill="#e08a3a" stroke="#b86a24" stroke-width="1.1"/>
+  <circle cx="738" cy="442" r="16" fill="#5aa6e0" stroke="#2c6ea8" stroke-width="1.2"/><circle cx="818" cy="462" r="14" fill="#3b8fd4" stroke="#2c6ea8" stroke-width="1.2"/><circle cx="772" cy="518" r="15" fill="#5aa6e0" stroke="#2c6ea8" stroke-width="1.2"/><circle cx="832" cy="506" r="12" fill="#3b8fd4" stroke="#2c6ea8" stroke-width="1.2"/><circle cx="722" cy="488" r="13" fill="#5aa6e0" stroke="#2c6ea8" stroke-width="1.2"/><circle cx="790" cy="418" r="12" fill="#3b8fd4" stroke="#2c6ea8" stroke-width="1.2"/>
+
+  <!-- 标注线 -->
+  <polyline points="968,274 1110,210 1210,210" fill="none" stroke="#1e5c3a" stroke-width="1.6"/>
+  <circle cx="968" cy="274" r="4" fill="#1e5c3a"/>
+  <text x="1220" y="216" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#1e5c3a">亲水头部</text>
+  <text x="1220" y="242" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#66786c">磷脂极性基团，朝向水相</text>
+
+  <polyline points="1020,430 1140,430 1210,430" fill="none" stroke="#1e5c3a" stroke-width="1.6"/>
+  <circle cx="1020" cy="430" r="4" fill="#1e5c3a"/>
+  <text x="1220" y="436" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#1e5c3a">磷脂双分子层</text>
+  <text x="1220" y="462" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#66786c">两层磷脂尾对尾排列，构成囊泡壁</text>
+
+  <polyline points="872,488 1080,566 1210,566" fill="none" stroke="#1e5c3a" stroke-width="1.6"/>
+  <circle cx="872" cy="488" r="4" fill="#1e5c3a"/>
+  <text x="1220" y="572" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#1e5c3a">内水相</text>
+  <text x="1220" y="598" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#66786c">囊泡内部水性核心</text>
+
+  <polyline points="990,540 1080,638 1210,638" fill="none" stroke="#b86a24" stroke-width="1.6"/>
+  <circle cx="990" cy="540" r="4" fill="#e08a3a"/>
+  <text x="1220" y="644" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#b86a24">脂溶性活性物</text>
+  <text x="1220" y="670" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#66786c">嵌在双层疏水区，如姜黄素</text>
+
+  <polyline points="530,350 420,270 350,270" fill="none" stroke="#1e5c3a" stroke-width="1.6"/>
+  <circle cx="530" cy="350" r="4" fill="#1e5c3a"/>
+  <text x="340" y="276" text-anchor="end" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#1e5c3a">疏水尾部</text>
+  <text x="340" y="302" text-anchor="end" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#66786c">脂肪酸链，两层相对排列</text>
+
+  <polyline points="740,434 480,478 350,478" fill="none" stroke="#2c6ea8" stroke-width="1.6"/>
+  <circle cx="740" cy="434" r="4" fill="#3b8fd4"/>
+  <text x="340" y="484" text-anchor="end" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#2c6ea8">水溶性活性物</text>
+  <text x="340" y="510" text-anchor="end" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" fill="#66786c">包在内水相，如维生素C</text>
+
+  <!-- 图例 -->
+  <g transform="translate(120, 780)">
+    <rect x="0" y="0" width="1360" height="72" rx="10" fill="#fff" stroke="#e5ebe2"/>
+    <circle cx="48" cy="36" r="11" fill="#3f8a58" stroke="#2f6b44"/>
+    <text x="68" y="42" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#20382d">亲水头部</text>
+    <line x1="188" y1="36" x2="228" y2="36" stroke="#d4b15a" stroke-width="4" stroke-linecap="round"/>
+    <text x="240" y="42" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#20382d">疏水尾部</text>
+    <circle cx="380" cy="36" r="11" fill="#5aa6e0" stroke="#2c6ea8"/>
+    <text x="400" y="42" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#20382d">水溶性活性物</text>
+    <ellipse cx="568" cy="36" rx="12" ry="8" fill="#e08a3a" stroke="#b86a24"/>
+    <text x="590" y="42" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#20382d">脂溶性活性物</text>
+    <text x="760" y="42" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" fill="#66786c">剖面示意：外层与内层磷脂头朝水，尾部相对构成双分子层</text>
+  </g>
+</svg>

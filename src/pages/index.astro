@@ -162,7 +162,7 @@ const showcaseProducts = [
       <div class="news-grid">
         {featuredNews && (
           <a class="news-card news-feature" href={`/news/${featuredNews.slug}/`}>
-            <div class="news-image slot-photo"><img src={featuredNews.image} alt={featuredNews.imageAlt} /><b>FEATURED</b></div>
+            <div class:list={['news-image', 'slot-photo', { 'is-diagram': featuredNews.image.endsWith('.svg') }]}><img src={featuredNews.image} alt={featuredNews.imageAlt} /><b>FEATURED</b></div>
             <div class="news-copy">
               <small>{featuredNews.categoryLabel}　·　{newsYear(featuredNews.date)}</small>
               <h3>{featuredNews.title}</h3>
