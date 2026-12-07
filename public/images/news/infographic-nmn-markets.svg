@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="NMN在美国、中国、澳大利亚的公开口径不同：美国可讨论膳食补充剂但仍要NDI；中国食品与保健食品未获批；澳大利亚有时限和人群限制">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="64" y="78" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">同一个 NMN，三个市场三种口径</text>
+  <text x="64" y="118" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">脂质体标签不能把中国未获批的成分，写成已经可以当食品原料出口。</text>
+
+  <rect x="64" y="180" width="464" height="580" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <rect x="64" y="180" width="464" height="88" rx="16" fill="#1e5c3a"/>
+  <rect x="64" y="236" width="464" height="32" fill="#1e5c3a"/>
+  <text x="296" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#ffffff">美国</text>
+  <text x="96" y="340" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#1e5c3a">可讨论膳食补充剂</text>
+  <text x="96" y="400" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">2025 年 9 月起，FDA 认为 NMN</text>
+  <text x="96" y="436" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">未被排除出膳食补充剂定义。</text>
+  <text x="96" y="500" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">仍走 NDI 沟通，不是功效批准。</text>
+  <text x="96" y="536" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">2026 年行业诉讼仍在进行。</text>
+  <text x="96" y="620" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#3f8a58">询盘请写收货州和用途。</text>
+
+  <rect x="568" y="180" width="464" height="580" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <rect x="568" y="180" width="464" height="88" rx="16" fill="#1e5c3a"/>
+  <rect x="568" y="236" width="464" height="32" fill="#1e5c3a"/>
+  <text x="800" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#ffffff">中国</text>
+  <text x="600" y="340" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#1e5c3a">食品路径未获批</text>
+  <text x="600" y="400" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">药品、保健食品、食品添加剂、</text>
+  <text x="600" y="436" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">新食品原料均未见公开批准。</text>
+  <text x="600" y="500" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">2023 年食品添加剂新品种申请</text>
+  <text x="600" y="536" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">曾作出不予行政许可决定。</text>
+  <text x="600" y="620" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#3f8a58">不能按国内食品原料报价。</text>
+
+  <rect x="1072" y="180" width="464" height="580" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <rect x="1072" y="180" width="464" height="88" rx="16" fill="#1e5c3a"/>
+  <rect x="1072" y="236" width="464" height="32" fill="#1e5c3a"/>
+  <text x="1304" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#ffffff">澳大利亚</text>
+  <text x="1104" y="340" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#1e5c3a">有时限的补充药品口径</text>
+  <text x="1104" y="400" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">2025 年 12 月纳入允许成分清单。</text>
+  <text x="1104" y="436" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">公开口径带使用时限和人群限制。</text>
+  <text x="1104" y="500" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">成人使用、孕妇哺乳期除外等</text>
+  <text x="1104" y="536" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#52695a">条件以当地清单为准。</text>
+  <text x="1104" y="620" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#3f8a58">询盘请写是否走补充药品路径。</text>
+
+  <text x="64" y="850" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#7a8b7e">公开监管口径会更新。具体某一 SKU、某一批次能不能进某一市场，以书面确认和目的地法规为准。</text>
+</svg>
