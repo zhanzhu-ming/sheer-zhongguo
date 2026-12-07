@@ -357,8 +357,14 @@ export const categories = [
   { key: 'food-additive', label: '食品添加剂' },
   { key: 'botanical-extract', label: '植物提取物' },
   { key: 'fruit-veg-powder', label: '果蔬粉' },
+  { key: 'plant-protein', label: '植物蛋白' },
   { key: 'liposome-pellet', label: '脂质体与微丸' },
 ] as const;
+
+export const categoryTabs: { key: string; label: string }[] = [
+  { key: 'all', label: '全部' },
+  ...categories,
+];
 
 function baseDetail(partial: Partial<Product> & Pick<Product, 'slug' | 'title' | 'spec' | 'category' | 'categoryLabel'>): Product {
   return {
@@ -686,12 +692,27 @@ export const allProducts: Product[] = [
     applications: ['固体饮料', '营养粉', '代餐'],
   }),
   baseDetail({
+    slug: 'matcha-powder',
+    title: '抹茶粉',
+    enName: 'Matcha Powder',
+    spec: '速溶茶粉',
+    category: 'fruit-veg-powder',
+    categoryLabel: '果蔬粉',
+    appearance: '绿色细粉',
+    source: '绿茶叶',
+    solubility: '分散于水',
+    overview: '抹茶/速溶茶粉，适用于饮品与烘焙。具体指标以批次 COA 为准。',
+    applications: ['饮品', '烘焙', '甜品'],
+  }),
+
+  // 植物蛋白
+  baseDetail({
     slug: 'pea-protein',
     title: '豌豆蛋白',
     enName: 'Pea Protein',
     spec: '蛋白含量 ≥ 80%',
-    category: 'fruit-veg-powder',
-    categoryLabel: '果蔬粉',
+    category: 'plant-protein',
+    categoryLabel: '植物蛋白',
     appearance: '浅黄色至米色粉末',
     source: '豌豆',
     testMethod: '凯氏定氮法 / Dumas',
@@ -704,27 +725,14 @@ export const allProducts: Product[] = [
     title: '大米蛋白',
     enName: 'Rice Protein',
     spec: '蛋白含量 ≥ 80%',
-    category: 'fruit-veg-powder',
-    categoryLabel: '果蔬粉',
+    category: 'plant-protein',
+    categoryLabel: '植物蛋白',
     appearance: '类白色至浅米色粉末',
     source: '大米',
     testMethod: '凯氏定氮法 / Dumas',
     solubility: '分散于水',
     overview: '大米来源植物蛋白。具体指标以批次 COA 为准。',
     applications: ['蛋白粉', '婴幼儿营养', '代餐'],
-  }),
-  baseDetail({
-    slug: 'matcha-powder',
-    title: '抹茶粉',
-    enName: 'Matcha Powder',
-    spec: '速溶茶粉',
-    category: 'fruit-veg-powder',
-    categoryLabel: '果蔬粉',
-    appearance: '绿色细粉',
-    source: '绿茶叶',
-    solubility: '分散于水',
-    overview: '抹茶/速溶茶粉，适用于饮品与烘焙。具体指标以批次 COA 为准。',
-    applications: ['饮品', '烘焙', '甜品'],
   }),
 
   // 脂质体与微丸

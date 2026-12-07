@@ -772,3 +772,9 @@
   .contact-banner{padding:clamp(28px,7vw,52px) 0}
   .site-footer{padding-top:clamp(24px,6vw,48px)}
 }
+
+.section-kicker,
+.eyebrow {
+  letter-spacing: 0.12em;
+  text-transform: none;
+}

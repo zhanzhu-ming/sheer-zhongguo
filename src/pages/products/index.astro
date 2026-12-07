@@ -1,11 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { categories, allProducts } from '../../data/products';
+import { allProducts, categoryTabs } from '../../data/products';
+
+const categoryLine = categoryTabs
+  .filter((cat) => cat.key !== 'all')
+  .map((cat) => cat.label)
+  .join(' · ');
 ---
 
 <BaseLayout
   title="产品中心｜西安新维禾"
-  description="西安新维禾产品中心：食品添加剂、植物提取物、果蔬粉、脂质体与微丸。"
+  description={`西安新维禾产品中心：${categoryLine}。`}
   active="products"
 >
   <section class="products-hero">
@@ -14,7 +19,7 @@ import { categories, allProducts } from '../../data/products';
     </div>
     <div class="container products-hero-content">
       <h1>产品中心</h1>
-      <p>食品添加剂 · 植物提取物 · 果蔬粉 · 脂质体与微丸</p>
+      <p>{categoryLine}</p>
       <div class="breadcrumb">首页 &gt; 产品</div>
     </div>
   </section>
@@ -22,7 +27,7 @@ import { categories, allProducts } from '../../data/products';
   <section class="section products-list-section">
     <div class="container">
       <div class="product-cat-tabs" id="productCatTabs">
-        {categories.map((cat, i) => (
+        {categoryTabs.map((cat, i) => (
           <button type="button" class:list={['cat-tab', { active: i === 0 }]} data-cat={cat.key}>
             {cat.label}
           </button>
@@ -44,7 +49,7 @@ import { categories, allProducts } from '../../data/products';
       </div>
 
       <p class="content-note" style="margin-top:28px">
-        注：以上为展示示例产品，正式上线前请按实际产品目录核对。点击产品进入详情页，详情页可联系我们获取样品与报价。
+        注：规格以批次 COA 为准。点击产品进入详情页，可联系我们获取样品与报价。
       </p>
     </div>
   </section>
@@ -61,29 +66,27 @@ import { categories, allProducts } from '../../data/products';
 
     function apply(cat) {
       cards.forEach((card) => {
-        card.style.display = card.getAttribute('data-cat') === cat ? '' : 'none';
+        const match = !cat || cat === 'all' || card.getAttribute('data-cat') === cat;
+        card.style.display = match ? '' : 'none';
       });
+    }
+
+    function activate(cat) {
+      const target = Array.from(buttons).find((b) => b.getAttribute('data-cat') === cat) || buttons[0];
+      buttons.forEach((b) => b.classList.remove('active'));
+      target.classList.add('active');
+      apply(target.getAttribute('data-cat'));
     }
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        apply(btn.getAttribute('data-cat'));
+        activate(btn.getAttribute('data-cat'));
       });
     });
 
-    if (buttons.length) apply(buttons[0].getAttribute('data-cat'));
-
     const params = new URLSearchParams(window.location.search);
     const catParam = params.get('cat');
-    if (catParam) {
-      const target = Array.from(buttons).find((b) => b.getAttribute('data-cat') === catParam);
-      if (target) {
-        buttons.forEach((b) => b.classList.remove('active'));
-        target.classList.add('active');
-        apply(catParam);
-      }
-    }
+    const known = catParam && Array.from(buttons).some((b) => b.getAttribute('data-cat') === catParam);
+    activate(known ? catParam : 'all');
   })();
 </script>

@@ -1,10 +1,9 @@
 ---
-const { lang = 'default' } = Astro.props;
 ---
 <section class="inquiry-page">
   <div class="container inquiry-wrap">
     <div class="inquiry-header">
-      <span class="section-kicker">CONTACT &amp; INQUIRY</span>
+      <span class="section-kicker">合作咨询</span>
       <h1>合作咨询</h1>
       <p class="inquiry-lead">写下原料和规格。我们据此回复报价、样品或技术文件。</p>
     </div>
@@ -25,7 +24,7 @@ const { lang = 'default' } = Astro.props;
 
     <p id="inquiry-context" class="inquiry-context" hidden></p>
 
-    <form id="inquiry-form" class="inquiry-card" data-lang={lang} novalidate>
+    <form id="inquiry-form" class="inquiry-card" novalidate>
       <div class="form-grid-2">
         <div class="form-field">
           <label for="name">姓名 <span class="req">*</span></label>
@@ -34,7 +33,7 @@ const { lang = 'default' } = Astro.props;
 
         <div class="form-field">
           <label for="email">邮箱 <span class="req">*</span></label>
-          <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          <input id="email" name="email" type="email" placeholder="请输入工作邮箱" required />
         </div>
 
         <div class="form-field">

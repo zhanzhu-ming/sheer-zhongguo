@@ -1,12 +1,12 @@
 ---
+import { categories } from '../data/products';
+
 const { active = 'home' } = Astro.props;
 
-const productSubItems = [
-  { label: '食品添加剂', href: '/products/?cat=food-additive' },
-  { label: '植物提取物', href: '/products/?cat=botanical-extract' },
-  { label: '果蔬粉', href: '/products/?cat=fruit-veg-powder' },
-  { label: '脂质体与微丸', href: '/products/?cat=liposome-pellet' },
-];
+const productSubItems = categories.map((cat) => ({
+  label: cat.label,
+  href: `/products/?cat=${cat.key}`,
+}));
 
 const links = [
   { label: '首页', href: '/', key: 'home' },
