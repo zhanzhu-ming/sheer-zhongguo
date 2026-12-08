@@ -1,27 +1,94 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsBoard from '../../components/NewsBoard.astro';
 import {
+  allNews,
   formatNewsDate,
-  getNewsBySlug,
+  getNewsByCategory,
   getRelatedNews,
   inquiryHref,
+  newsCategories,
+  newsCategoryHref,
+  type NewsArticle,
+  type NewsCategory,
 } from '../../data/news';
+import {
+  articleNode,
+  clip,
+  itemListNode,
+  newsCategoryCopy,
+  newsCategoryTitle,
+  newsTitle,
+} from '../../lib/seo';
 
-const { slug } = Astro.params;
-const article = getNewsBySlug(slug || '');
+export const prerender = true;
 
-if (!article) {
-  return Astro.redirect('/news/');
+type Props =
+  | { kind: 'category'; category: NewsCategory }
+  | { kind: 'article'; article: NewsArticle };
+
+export function getStaticPaths() {
+  const categoryPaths = newsCategories
+    .filter((item) => item.key !== 'all')
+    .map((item) => ({
+      params: { slug: item.key },
+      props: { kind: 'category' as const, category: item.key as NewsCategory },
+    }));
+  const articlePaths = allNews.map((article) => ({
+    params: { slug: article.slug },
+    props: { kind: 'article' as const, article },
+  }));
+  return [...categoryPaths, ...articlePaths];
 }
 
-const relatedNews = getRelatedNews(article, 3);
-const contactHref = inquiryHref(article);
+const props = Astro.props as Props;
+const isCategory = props.kind === 'category';
+const category = isCategory ? props.category : undefined;
+const article = isCategory ? undefined : props.article;
+const categoryLabel = category
+  ? newsCategories.find((item) => item.key === category)?.label ?? ''
+  : '';
+const categoryItems = category ? getNewsByCategory(category) : [];
+const relatedNews = article ? getRelatedNews(article, 3) : [];
+const contactHref = article ? inquiryHref(article) : '/contact/';
 ---
 
+{isCategory && category ? (
 <BaseLayout
-  title={`${article.title}｜新闻资讯｜西安新维禾`}
-  description={article.excerpt}
+  title={newsCategoryTitle(categoryLabel)}
+  description={newsCategoryCopy[category].description}
+  keywords={newsCategoryCopy[category].keywords}
   active="news"
+  image="/images/news-liposome.jpg"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '新闻资讯', path: '/news/' },
+    { name: categoryLabel, path: newsCategoryHref(category) },
+  ]}
+  jsonLd={[
+    itemListNode(categoryItems.map((item) => ({ name: item.title, path: `/news/${item.slug}/` }))),
+  ]}
+>
+  <NewsBoard category={category} />
+</BaseLayout>
+) : article && (
+<BaseLayout
+  title={newsTitle(article)}
+  description={clip(article.excerpt, 120)}
+  keywords={`${article.categoryLabel},脂质体,植物提取物,西安新维禾`}
+  active="news"
+  image={article.image}
+  pageType="WebPage"
+  publishedTime={article.date}
+  modifiedTime={article.date}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '新闻资讯', path: '/news/' },
+    { name: article.categoryLabel, path: newsCategoryHref(article.category) },
+    { name: article.title, path: `/news/${article.slug}/` },
+  ]}
+  jsonLd={[articleNode(article)]}
 >
   <article class="nw-page">
     <header class="nw-top">
@@ -31,7 +98,7 @@ const contactHref = inquiryHref(article);
           <span>/</span>
           <a href="/news/">资讯</a>
           <span>/</span>
-          <span>{article.categoryLabel}</span>
+          <a href={newsCategoryHref(article.category)}>{article.categoryLabel}</a>
         </div>
         <p class="nw-kicker">{article.categoryLabel} · {formatNewsDate(article.date)}</p>
         <h1>{article.title}</h1>
@@ -136,6 +203,7 @@ const contactHref = inquiryHref(article);
     </div>
   </article>
 </BaseLayout>
+)}
 
 <style>
   .nw-top {

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { allNews } from '../data/news';
-import { allProducts, categories } from '../data/products';
+import { allProducts, categories, categoryMeta } from '../data/products';
 import { fileUrl, pageUrl, siteOrigin } from '../lib/site';
 
 export const prerender = true;
@@ -53,8 +53,10 @@ Base URL: ${home}
 ${linkLine('首页', home, '公司概览、产品服务与代表原料')}
 ${linkLine('关于我们', about, '公司简介、发展历程、工厂与认证')}
 ${linkLine('产品中心', products, '食品添加剂、植物提取物、果蔬粉、脂质体与微丸')}
+${categories.map((category) => linkLine(category.label, pageUrl(origin, `/products/${category.key}/`), categoryMeta[category.key].intro)).join('\n')}
 ${linkLine('新闻资讯', news, '行业洞察、产品知识与企业动态')}
 ${linkLine('合作咨询', contact, '询盘、样品、报价、COA 与 OEM 定制')}
+${linkLine('网站地图', pageUrl(origin, '/sitemap/'), '全部页面入口')}
 
 ${productSections}
 

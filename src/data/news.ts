@@ -696,7 +696,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '商务合作',
     related: [
       { title: '认证资质', href: '/about/#certs' },
-      { title: '植物提取物', href: '/products/?cat=botanical-extract' },
+      { title: '植物提取物', href: '/products/botanical-extract/' },
       { title: '合作咨询', href: '/contact/' },
     ],
     blocks: [
@@ -792,6 +792,14 @@ export function formatNewsDate(iso: string) {
 
 export function newsYear(iso: string) {
   return iso.slice(0, 4);
+}
+
+export function newsCategoryHref(key: NewsCategory | 'all') {
+  return key === 'all' ? '/news/' : `/news/${key}/`;
+}
+
+export function getNewsByCategory(category: NewsCategory) {
+  return allNews.filter((item) => item.category === category);
 }
 
 export function inquiryHref(article: Pick<NewsArticle, 'inquiryProduct' | 'inquiryIntent'>) {

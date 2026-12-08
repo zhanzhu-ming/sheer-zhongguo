@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCatalog from '../../components/ProductCatalog.astro';
 import { allProducts, categoryTabs } from '../../data/products';
+import { itemListNode } from '../../lib/seo';
+
+export const prerender = true;
 
 const categoryLine = categoryTabs
   .filter((cat) => cat.key !== 'all')
@@ -9,84 +13,19 @@ const categoryLine = categoryTabs
 ---
 
 <BaseLayout
-  title="产品中心｜西安新维禾"
-  description={`西安新维禾产品中心：${categoryLine}。`}
+  title="产品中心｜脂质体·提取物·果蔬粉｜西安新维禾"
+  description={`西安新维禾产品中心：${categoryLine}。规格以批次 COA 为准，可询盘样品与报价。`}
+  keywords="脂质体原料,植物提取物,果蔬粉,植物蛋白,天然色素,微丸,西安新维禾"
   active="products"
+  image="/images/hero-products.jpg"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '产品中心', path: '/products/' },
+  ]}
+  jsonLd={[
+    itemListNode(allProducts.map((item) => ({ name: item.title, path: `/products/${item.slug}/` }))),
+  ]}
 >
-  <section class="products-hero">
-    <div class="products-hero-bg slot-photo">
-      <img src="/images/hero-products.jpg" alt="" />
-    </div>
-    <div class="container products-hero-content">
-      <h1>产品中心</h1>
-      <p>{categoryLine}</p>
-      <div class="breadcrumb">首页 &gt; 产品</div>
-    </div>
-  </section>
-
-  <section class="section products-list-section">
-    <div class="container">
-      <div class="product-cat-tabs" id="productCatTabs">
-        {categoryTabs.map((cat, i) => (
-          <button type="button" class:list={['cat-tab', { active: i === 0 }]} data-cat={cat.key}>
-            {cat.label}
-          </button>
-        ))}
-      </div>
-
-      <div class="products-card-grid" id="productsCardGrid">
-        {allProducts.map((item) => (
-          <a href={`/products/${item.slug}/`} class="prod-item-card" data-cat={item.category}>
-            <div class="prod-item-image slot-photo">
-              <img src={item.image} alt={item.title} />
-            </div>
-            <div class="prod-item-body">
-              <h3>{item.title}</h3>
-              <p>{item.spec}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-
-      <p class="content-note" style="margin-top:28px">
-        注：规格以批次 COA 为准。点击产品进入详情页，可联系我们获取样品与报价。
-      </p>
-    </div>
-  </section>
+  <ProductCatalog categoryKey="all" />
 </BaseLayout>
-
-<script>
-  (function () {
-    const tabs = document.getElementById('productCatTabs');
-    const grid = document.getElementById('productsCardGrid');
-    if (!tabs || !grid) return;
-
-    const buttons = tabs.querySelectorAll('.cat-tab');
-    const cards = grid.querySelectorAll('.prod-item-card');
-
-    function apply(cat) {
-      cards.forEach((card) => {
-        const match = !cat || cat === 'all' || card.getAttribute('data-cat') === cat;
-        card.style.display = match ? '' : 'none';
-      });
-    }
-
-    function activate(cat) {
-      const target = Array.from(buttons).find((b) => b.getAttribute('data-cat') === cat) || buttons[0];
-      buttons.forEach((b) => b.classList.remove('active'));
-      target.classList.add('active');
-      apply(target.getAttribute('data-cat'));
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activate(btn.getAttribute('data-cat'));
-      });
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    const catParam = params.get('cat');
-    const known = catParam && Array.from(buttons).some((b) => b.getAttribute('data-cat') === catParam);
-    activate(known ? catParam : 'all');
-  })();
-</script>

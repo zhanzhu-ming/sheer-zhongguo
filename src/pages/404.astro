@@ -1,7 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
 ---
-<BaseLayout title="页面未找到｜西安新维禾" description="您访问的页面不存在。">
+<BaseLayout
+  title="页面未找到｜西安新维禾"
+  description="您访问的页面不存在，请返回首页继续浏览西安新维禾产品与资讯。"
+  keywords=""
+  robots="noindex,follow"
+>
   <section class="placeholder-page">
     <div class="container">
       <span class="section-kicker">404</span>

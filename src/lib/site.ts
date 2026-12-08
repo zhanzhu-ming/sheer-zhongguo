@@ -1,6 +1,39 @@
 /** Canonical origin from astro.config.mjs `site`. */
 export const SITE_ORIGIN = 'https://www.sheerherb.cn';
 
+export const SITE = {
+  origin: SITE_ORIGIN,
+  name: '西安新维禾 SHEERHERB',
+  legalName: '西安新维禾有机生物科技有限公司',
+  brand: 'SHEERHERB',
+  shortName: '西安新维禾',
+  tagline: '脂质体与天然植物营养原料',
+  description:
+    '西安新维禾专注脂质体原料、天然植物提取物、果蔬粉、植物蛋白及功能性营养原料，面向营养保健、功能食品与化妆品品牌供应。',
+  defaultTitle: '西安新维禾｜脂质体原料、植物提取物与果蔬粉厂家',
+  defaultImage: '/images/hero-home.jpg',
+  logo: '/images/brand/logo.png',
+  email: 'sales@sheerherb.com',
+  phone: '19591570368',
+  phoneIntl: '+86-19591570368',
+  foundingDate: '2017-06',
+  icp: '陕ICP备18012816号-3',
+  keywords:
+    '脂质体原料,植物提取物,果蔬粉,植物蛋白,天然色素,脂质体维生素C,西安新维禾,SHEERHERB',
+  office: {
+    street: '雁塔区西沣路56号万科汇智中心1号楼1204',
+    locality: '西安市',
+    region: '陕西省',
+    country: 'CN',
+  },
+  factory: {
+    street: '经济技术开发区草滩六路绘锦创业园',
+    locality: '西安市',
+    region: '陕西省',
+    country: 'CN',
+  },
+} as const;
+
 export function siteOrigin(site?: URL | undefined) {
   return site?.origin ?? SITE_ORIGIN;
 }

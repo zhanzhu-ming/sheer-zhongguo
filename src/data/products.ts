@@ -361,10 +361,66 @@ export const categories = [
   { key: 'liposome-pellet', label: '脂质体与微丸' },
 ] as const;
 
+export type CategoryKey = (typeof categories)[number]['key'];
+
 export const categoryTabs: { key: string; label: string }[] = [
   { key: 'all', label: '全部' },
   ...categories,
 ];
+
+export const categoryMeta: Record<
+  CategoryKey,
+  { title: string; description: string; keywords: string; intro: string; image: string }
+> = {
+  'food-additive': {
+    title: '食品添加剂原料｜天然色素厂家｜西安新维禾',
+    description:
+      '西安新维禾供应甜菜根红、栀子黄、叶绿素铜钠盐、藻蓝蛋白、姜黄素、叶黄素等食品级天然色素与添加剂。规格以批次 COA 为准。',
+    keywords: '食品添加剂,天然色素,甜菜红,姜黄素,叶黄素,栀子黄,藻蓝蛋白,叶绿素铜钠',
+    intro: '天然色素与食品级原料，适用于饮料、糖果、烘焙及营养产品。含量、色价与微生物以批次 COA 为准。',
+    image: '/images/categories/functional.jpg',
+  },
+  'botanical-extract': {
+    title: '植物提取物厂家｜标准化提取物原料｜西安新维禾',
+    description:
+      '西安新维禾供应白藜芦醇、芹菜素、芒果苷、迷迭香酸、绿原酸、灵芝提取物、虫草提取物、EGCG、葡萄籽 OPC 等标准化植物提取物。',
+    keywords: '植物提取物,白藜芦醇,芹菜素,绿原酸,迷迭香酸,EGCG,葡萄籽OPC,灵芝提取物',
+    intro: '甄选天然植物原料，提供高纯度标准化提取物。规格、含量与检测方法以合同和批次 COA 为准。',
+    image: '/images/categories/extract.jpg',
+  },
+  'fruit-veg-powder': {
+    title: '果蔬粉原料｜冻干与喷雾干燥｜西安新维禾',
+    description:
+      '西安新维禾供应草莓粉、菠菜粉、甜菜根粉、番茄粉、羽衣甘蓝粉、抹茶粉等天然果蔬粉，适用于固体饮料、烘焙与营养粉。',
+    keywords: '果蔬粉,草莓粉,甜菜根粉,菠菜粉,番茄粉,抹茶粉,羽衣甘蓝粉',
+    intro: '保留自然风味与营养特性，适用于食品饮料与营养产品。工艺可选冻干或喷雾干燥，以合同为准。',
+    image: '/images/categories/fruit.jpg',
+  },
+  'plant-protein': {
+    title: '植物蛋白原料｜豌豆蛋白与大米蛋白｜西安新维禾',
+    description:
+      '西安新维禾供应豌豆蛋白、大米蛋白等植物基蛋白原料，蛋白含量可按合同规格沟通，适用于蛋白粉、运动营养与代餐。',
+    keywords: '植物蛋白,豌豆蛋白,大米蛋白,植物基蛋白,蛋白粉原料',
+    intro: '为多元营养产品提供优质植物基蛋白选择。蛋白含量与微生物以批次 COA 为准。',
+    image: '/images/categories/protein.jpg',
+  },
+  'liposome-pellet': {
+    title: '脂质体原料厂家｜脂质体维生素C与微丸｜西安新维禾',
+    description:
+      '西安新维禾供应脂质体维生素C、谷胱甘肽、姜黄素、NAD+、铁、维生素D3，以及复合维生素微丸、丁酸钠微丸。支持包封率与规格定制。',
+    keywords: '脂质体原料,脂质体维生素C,脂质体谷胱甘肽,脂质体姜黄素,微丸,包封率',
+    intro: '高生物利用度脂质体包埋活性成分，并以微丸形态支持定制。包封率、含量与释放度按合同方法检测。',
+    image: '/images/categories/liposome.jpg',
+  },
+};
+
+export function getCategory(key: string) {
+  return categories.find((item) => item.key === key);
+}
+
+export function categoryHref(key: string) {
+  return `/products/${key}/`;
+}
 
 function baseDetail(partial: Partial<Product> & Pick<Product, 'slug' | 'title' | 'spec' | 'category' | 'categoryLabel'>): Product {
   return {

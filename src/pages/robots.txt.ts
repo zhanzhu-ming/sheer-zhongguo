@@ -62,6 +62,7 @@ export const GET: APIRoute = ({ site }) => {
     'Disallow: /api/',
     '',
     `Sitemap: ${fileUrl(origin, '/sitemap.xml')}`,
+    `Host: ${origin.replace(/^https?:\/\//, '')}`,
     '',
   ].join('\n');
 

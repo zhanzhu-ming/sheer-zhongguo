@@ -37,10 +37,23 @@ const factory = [
   '/images/about/factory-444.jpg',
   '/images/about/factory-zas.jpg',
 ];
+
+export const prerender = true;
 ---
-<BaseLayout title="关于我们｜西安新维禾 SHEERHERB" description="西安新维禾有机生物科技有限公司创立于2017年6月，专业从事植物提取物、脂质体原料、果蔬粉及植物蛋白的研发、生产及销售。" active="about">
+<BaseLayout
+  title="关于新维禾｜西安植物提取物与脂质体工厂"
+  description="西安新维禾有机生物科技有限公司创立于2017年6月，从事植物提取物、脂质体原料、果蔬粉及植物蛋白的研发、生产及销售。工厂位于西安经开区绘锦创业园。"
+  keywords="西安新维禾,SHEERHERB,植物提取物厂家,脂质体工厂,ISO 22000,USDA有机"
+  active="about"
+  image="/images/about/granulation-03.jpg"
+  pageType="AboutPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '关于我们', path: '/about/' },
+  ]}
+>
   <section class="abk-banner">
-    <img src="/images/about/granulation-03.jpg" alt="" />
+    <img src="/images/about/granulation-03.jpg" alt="西安新维禾绘锦创业园制粒车间" />
     <div class="container abk-banner-copy">
       <h1>公司简介</h1>
       <div class="abk-crumb"><a href="/">首页</a><span>/</span>关于我们</div>
@@ -148,8 +161,8 @@ const factory = [
     <div class="container">
       <h2 class="abk-title">工厂实景</h2>
       <div class="abk-gallery">
-        {factory.map((src) => (
-          <img src={src} alt="" />
+        {factory.map((src, index) => (
+          <img src={src} alt={`西安新维禾绘锦创业园工厂实景 ${index + 1}`} />
         ))}
       </div>
     </div>

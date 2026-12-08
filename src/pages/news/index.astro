@@ -1,222 +1,26 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { allNews, formatNewsDate, newsCategories } from '../../data/news';
+import NewsBoard from '../../components/NewsBoard.astro';
+import { allNews } from '../../data/news';
+import { itemListNode } from '../../lib/seo';
+
+export const prerender = true;
 ---
 
 <BaseLayout
-  title="新闻资讯｜西安新维禾"
-  description="西安新维禾新闻资讯：脂质体与植物提取物的行业观察、产品选型说明，以及企业动态。"
+  title="新闻资讯｜脂质体与植物提取物观察｜西安新维禾"
+  description="西安新维禾新闻资讯：脂质体与植物提取物的行业观察、产品选型说明，以及企业动态。规格以书面报价和批次 COA 为准。"
+  keywords="脂质体资讯,植物提取物,包封率,原料选型,西安新维禾"
   active="news"
+  image="/images/news-liposome.jpg"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '新闻资讯', path: '/news/' },
+  ]}
+  jsonLd={[
+    itemListNode(allNews.map((item) => ({ name: item.title, path: `/news/${item.slug}/` }))),
+  ]}
 >
-  <section class="products-hero">
-    <div class="products-hero-bg slot-photo">
-      <img src="/images/news-liposome.jpg" alt="" />
-    </div>
-    <div class="container products-hero-content">
-      <h1>新闻资讯</h1>
-      <p>行业洞察 · 产品知识 · 企业动态</p>
-      <div class="breadcrumb"><a href="/">首页</a> &gt; 资讯</div>
-    </div>
-  </section>
-
-  <section class="section products-list-section">
-    <div class="container">
-      <div class="product-cat-tabs" id="newsCatTabs">
-        {newsCategories.map((cat, i) => (
-          <button type="button" class:list={['cat-tab', { active: i === 0 }]} data-cat={cat.key}>
-            {cat.label}
-          </button>
-        ))}
-      </div>
-
-      <div class="news-board" id="newsBoard">
-        {allNews.map((item) => (
-          <a class="news-entry" href={`/news/${item.slug}/`} data-cat={item.category}>
-            <div class:list={['news-entry-image', 'slot-photo', { 'is-diagram': item.image.endsWith('.svg') }]}>
-              <img src={item.image} alt={item.imageAlt} />
-              <b>{item.categoryLabel}</b>
-            </div>
-            <div class="news-entry-body">
-              <time datetime={item.date}>{formatNewsDate(item.date)}</time>
-              <h2>{item.title}</h2>
-              <p>{item.excerpt}</p>
-              <span>阅读文章 ↗</span>
-            </div>
-          </a>
-        ))}
-      </div>
-
-      <p class="news-empty" id="newsEmpty" hidden>这个分类暂时没有文章。</p>
-
-      <div class="news-cta-row">
-        <div>
-          <strong>需要规格、样品或报价？</strong>
-          <p>文章里的范围用于选品。具体批次以书面规格和 COA 为准。</p>
-        </div>
-        <a class="btn btn-primary" href="/contact/?intent=索取报价">提交询盘 <span>↗</span></a>
-      </div>
-    </div>
-  </section>
+  <NewsBoard category="all" />
 </BaseLayout>
-
-<script>
-  const tabs = document.getElementById('newsCatTabs');
-  const board = document.getElementById('newsBoard');
-  const empty = document.getElementById('newsEmpty');
-  if (tabs && board) {
-    const buttons = tabs.querySelectorAll('.cat-tab');
-    const cards = board.querySelectorAll('.news-entry');
-
-    const apply = (cat: string | null) => {
-      let visible = 0;
-      cards.forEach((card) => {
-        const show = !cat || cat === 'all' || card.getAttribute('data-cat') === cat;
-        (card as HTMLElement).style.display = show ? '' : 'none';
-        if (show) visible += 1;
-      });
-      if (empty) empty.hidden = visible !== 0;
-    };
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((item) => item.classList.remove('active'));
-        btn.classList.add('active');
-        apply(btn.getAttribute('data-cat'));
-      });
-    });
-  }
-</script>
-
-<style>
-  .news-board {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-  }
-  .news-entry {
-    display: grid;
-    grid-template-columns: 210px 1fr;
-    min-height: 210px;
-    background: #fff;
-    border: 1px solid #e5ebe2;
-    border-radius: 8px;
-    overflow: hidden;
-    color: inherit;
-    transition: box-shadow 0.25s, transform 0.25s;
-  }
-  .news-entry:hover {
-    box-shadow: 0 10px 28px rgba(36, 75, 52, 0.1);
-    transform: translateY(-3px);
-  }
-  .news-entry-image {
-    position: relative;
-    min-height: 210px;
-  }
-  .news-entry-image.is-diagram {
-    background: #f4f7f1;
-  }
-  .news-entry-image.is-diagram img {
-    object-fit: contain;
-  }
-  .news-entry-image b {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    z-index: 2;
-    background: rgba(20, 48, 32, 0.55);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    padding: 3px 8px;
-    border-radius: 4px;
-  }
-  .news-entry-body {
-    padding: 22px 22px 18px;
-    display: flex;
-    flex-direction: column;
-  }
-  .news-entry-body time {
-    font-size: 12px;
-    color: #8a998b;
-  }
-  .news-entry-body h2 {
-    margin: 8px 0 10px;
-    font-size: 18px;
-    line-height: 1.45;
-    color: #20382d;
-  }
-  .news-entry-body p {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.75;
-    color: #66786c;
-  }
-  .news-entry-body span {
-    margin-top: auto;
-    padding-top: 16px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #3f7649;
-  }
-  .news-empty {
-    margin: 12px 0 0;
-    color: #718077;
-  }
-  .news-cta-row {
-    margin-top: 36px;
-    padding: 22px 24px;
-    border-radius: 12px;
-    background: #fff;
-    border: 1px solid #e5ebe2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-  }
-  .news-cta-row strong {
-    display: block;
-    color: #1e5c3a;
-    font-size: 16px;
-  }
-  .news-cta-row p {
-    margin: 4px 0 0;
-    color: #66786c;
-    font-size: 13px;
-  }
-  @media (max-width: 900px) {
-    .news-board {
-      grid-template-columns: 1fr;
-    }
-    .news-entry {
-      grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
-    }
-    .news-entry-image {
-      min-height: 0;
-      height: auto;
-      aspect-ratio: 1;
-    }
-    .news-entry-image.is-diagram {
-      aspect-ratio: 16 / 9;
-    }
-    .news-entry-body h2 {
-      font-size: clamp(16px, 4vw, 18px);
-    }
-  }
-  @media (max-width: 640px) {
-    .news-entry {
-      grid-template-columns: 1fr;
-    }
-    .news-entry-image,
-    .news-entry-image.is-diagram {
-      aspect-ratio: 16 / 9;
-    }
-    .news-entry-body {
-      padding: clamp(12px, 3vw, 18px);
-    }
-    .news-cta-row {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-</style>

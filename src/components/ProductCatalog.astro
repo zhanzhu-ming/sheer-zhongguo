@@ -1,0 +1,83 @@
+---
+import {
+  allProducts,
+  categoryHref,
+  categoryMeta,
+  categoryTabs,
+  getCategory,
+  getProductsByCategory,
+  type CategoryKey,
+} from '../data/products';
+
+type Props = {
+  categoryKey?: 'all' | CategoryKey;
+};
+
+const { categoryKey = 'all' } = Astro.props;
+const category = categoryKey === 'all' ? undefined : getCategory(categoryKey);
+const items = categoryKey === 'all' ? allProducts : getProductsByCategory(categoryKey);
+const heading = category?.label ?? '产品中心';
+const subtitle =
+  categoryKey === 'all'
+    ? categoryTabs
+        .filter((cat) => cat.key !== 'all')
+        .map((cat) => cat.label)
+        .join(' · ')
+    : categoryMeta[categoryKey].intro;
+---
+
+<section class="products-hero">
+  <div class="products-hero-bg slot-photo">
+    <img src="/images/hero-products.jpg" alt="西安新维禾植物营养原料产品" />
+  </div>
+  <div class="container products-hero-content">
+    <h1>{heading}</h1>
+    <p>{subtitle}</p>
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">首页</a>
+      <span> &gt; </span>
+      {category ? (
+        <>
+          <a href="/products/">产品</a>
+          <span> &gt; </span>
+          <span>{category.label}</span>
+        </>
+      ) : (
+        <span>产品</span>
+      )}
+    </nav>
+  </div>
+</section>
+
+<section class="section products-list-section">
+  <div class="container">
+    <nav class="product-cat-tabs" aria-label="产品分类">
+      {categoryTabs.map((cat) => (
+        <a
+          href={cat.key === 'all' ? '/products/' : categoryHref(cat.key)}
+          class:list={['cat-tab', { active: cat.key === categoryKey }]}
+        >
+          {cat.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="products-card-grid">
+      {items.map((item) => (
+        <a href={`/products/${item.slug}/`} class="prod-item-card">
+          <div class="prod-item-image slot-photo">
+            <img src={item.image} alt={`${item.title} ${item.enName ?? ''}`.trim()} />
+          </div>
+          <div class="prod-item-body">
+            <h2>{item.title}</h2>
+            <p>{item.spec}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <p class="content-note" style="margin-top:28px">
+      注：规格以批次 COA 为准。点击产品进入详情页，可联系我们获取样品与报价。
+    </p>
+  </div>
+</section>

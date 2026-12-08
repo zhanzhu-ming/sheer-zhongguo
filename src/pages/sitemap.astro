@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { allNews, newsCategories } from '../data/news';
+import { allProducts, categories, getProductsByCategory } from '../data/products';
+
+export const prerender = true;
+
+const pages = [
+  { href: '/', title: '首页', note: '公司概览、产品服务与代表原料' },
+  { href: '/about/', title: '关于我们', note: '公司简介、工厂、认证与历程' },
+  { href: '/products/', title: '产品中心', note: '全部植物营养原料' },
+  { href: '/news/', title: '新闻资讯', note: '行业洞察、产品知识与企业动态' },
+  { href: '/contact/', title: '合作咨询', note: '询盘、样品、报价与 COA' },
+];
+---
+
+<BaseLayout
+  title="网站地图｜西安新维禾 SHEERHERB"
+  description="西安新维禾网站地图：产品分类、原料详情、新闻资讯与合作咨询入口。"
+  keywords="网站地图,西安新维禾,SHEERHERB,脂质体原料,植物提取物"
+  image="/images/hero-home.jpg"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '网站地图', path: '/sitemap/' },
+  ]}
+>
+  <section class="sm-page">
+    <div class="container">
+      <p class="section-kicker">网站地图</p>
+      <h1>网站地图</h1>
+      <p class="sm-lead">按栏目浏览西安新维禾的公开页面。规格与文件以书面确认和批次 COA 为准。</p>
+
+      <section>
+        <h2>主要页面</h2>
+        <ul>
+          {pages.map((item) => (
+            <li>
+              <a href={item.href}>{item.title}</a>
+              <span>{item.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>产品中心</h2>
+        {categories.map((category) => {
+          const items = getProductsByCategory(category.key);
+          return (
+            <div class="sm-group">
+              <h3><a href={`/products/${category.key}/`}>{category.label}</a></h3>
+              <ul>
+                {items.map((item) => (
+                  <li>
+                    <a href={`/products/${item.slug}/`}>{item.title}</a>
+                    <span>{item.spec}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </section>
+
+      <section>
+        <h2>新闻资讯</h2>
+        {newsCategories
+          .filter((category) => category.key !== 'all')
+          .map((category) => (
+            <div class="sm-group">
+              <h3><a href={`/news/${category.key}/`}>{category.label}</a></h3>
+              <ul>
+                {allNews
+                  .filter((item) => item.category === category.key)
+                  .map((item) => (
+                    <li>
+                      <a href={`/news/${item.slug}/`}>{item.title}</a>
+                      <span>{item.date}</span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sm-page {
+    padding: 48px 0 88px;
+    background: #f7faf8;
+  }
+  .sm-page h1 {
+    margin: 8px 0 12px;
+    font-size: clamp(28px, 5vw, 40px);
+    color: #1e5c3a;
+  }
+  .sm-lead {
+    max-width: 720px;
+    margin: 0 0 36px;
+    color: #5d7264;
+    line-height: 1.8;
+  }
+  .sm-page section + section {
+    margin-top: 36px;
+  }
+  .sm-page h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    color: #1e5c3a;
+  }
+  .sm-group {
+    margin: 0 0 22px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid #e8eee9;
+    border-radius: 8px;
+  }
+  .sm-group h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+  .sm-page ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .sm-page li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: baseline;
+  }
+  .sm-page a {
+    color: #24583d;
+    font-weight: 600;
+  }
+  .sm-page a:hover {
+    text-decoration: underline;
+  }
+  .sm-page span {
+    color: #7a8b7e;
+    font-size: 13px;
+  }
+</style>

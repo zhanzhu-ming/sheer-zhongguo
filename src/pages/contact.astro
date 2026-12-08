@@ -1,11 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactFormSection from '../components/ContactFormSection.astro';
+
+export const prerender = true;
 ---
 <BaseLayout
-  title="合作咨询｜西安新维禾 SHEERHERB"
-  description="说明原料、规格和用途，获取报价、样品、定制规格或批次技术文件。"
+  title="原料询盘与样品申请｜西安新维禾 SHEERHERB"
+  description="说明原料、规格和用途，向西安新维禾获取报价、样品、定制规格或批次 COA 等技术文件。"
+  keywords="原料询盘,样品申请,COA,OEM定制,脂质体原料,植物提取物,西安新维禾"
   active="contact"
+  image="/images/contact-plant.jpg"
+  pageType="ContactPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '合作咨询', path: '/contact/' },
+  ]}
 >
   <ContactFormSection />
 </BaseLayout>

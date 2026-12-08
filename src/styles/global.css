@@ -245,6 +245,7 @@
   padding-bottom:16px;
 }
 .cat-tab{
+  display:inline-block;
   padding:8px 20px;
   border:none;
   background:transparent;
@@ -253,6 +254,7 @@
   color:#5a6f63;
   cursor:pointer;
   border-radius:4px;
+  text-decoration:none;
   transition:all .2s;
 }
 .cat-tab:hover{color:var(--green,#24583d);background:#e8f3ec}
@@ -289,6 +291,7 @@
   color:#718077;
 }
 .prod-item-body{padding:16px}
+.prod-item-body h2,
 .prod-item-body h3{
   font-size:15px;
   font-weight:600;

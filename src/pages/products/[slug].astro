@@ -1,36 +1,91 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { allProducts, getProductBySlug, getRelatedProducts } from '../../data/products';
+import ProductCatalog from '../../components/ProductCatalog.astro';
+import {
+  allProducts,
+  categories,
+  categoryHref,
+  categoryMeta,
+  getProductsByCategory,
+  getRelatedProducts,
+  type CategoryKey,
+  type Product,
+} from '../../data/products';
+import { itemListNode, productDescription, productNode, productTitle } from '../../lib/seo';
+
+export const prerender = true;
+
+type Props =
+  | { kind: 'category'; categoryKey: CategoryKey }
+  | { kind: 'product'; product: Product };
 
 export function getStaticPaths() {
-  return allProducts.map((p) => ({ params: { slug: p.slug } }));
+  return [
+    ...categories.map((category) => ({
+      params: { slug: category.key },
+      props: { kind: 'category' as const, categoryKey: category.key },
+    })),
+    ...allProducts.map((product) => ({
+      params: { slug: product.slug },
+      props: { kind: 'product' as const, product },
+    })),
+  ];
 }
 
-const { slug } = Astro.params;
-const product = getProductBySlug(slug || '');
-
-if (!product) {
-  return Astro.redirect('/products/');
-}
-
-const related = getRelatedProducts(product, 3);
-
-const specs = [
-  { label: '产品名称', value: product.title },
-  { label: '英文品名', value: product.enName },
-  { label: '产品规格', value: product.spec },
-  { label: '外观性状', value: product.appearance },
-  { label: '产品粒度', value: product.particleSize },
-  { label: '提取来源', value: product.source },
-  { label: '检测方式', value: product.testMethod },
-  { label: '溶解性', value: product.solubility },
-].filter((item) => item.value);
+const props = Astro.props as Props;
+const isCategory = props.kind === 'category';
+const categoryKey = isCategory ? props.categoryKey : undefined;
+const product = isCategory ? undefined : props.product;
+const categoryItems = categoryKey ? getProductsByCategory(categoryKey) : [];
+const related = product ? getRelatedProducts(product, 3) : [];
+const specs = product
+  ? [
+      { label: '产品名称', value: product.title },
+      { label: '英文品名', value: product.enName },
+      { label: '产品规格', value: product.spec },
+      { label: '外观性状', value: product.appearance },
+      { label: '产品粒度', value: product.particleSize },
+      { label: '提取来源', value: product.source },
+      { label: '检测方式', value: product.testMethod },
+      { label: '溶解性', value: product.solubility },
+    ].filter((item) => item.value)
+  : [];
 ---
 
+{isCategory && categoryKey ? (
 <BaseLayout
-  title={`${product.title}｜西安新维禾`}
-  description={`${product.title}${product.enName ? ' · ' + product.enName : ''} - ${product.spec}`}
+  title={categoryMeta[categoryKey].title}
+  description={categoryMeta[categoryKey].description}
+  keywords={categoryMeta[categoryKey].keywords}
   active="products"
+  image={categoryMeta[categoryKey].image}
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '产品中心', path: '/products/' },
+    { name: categories.find((item) => item.key === categoryKey)?.label ?? '', path: categoryHref(categoryKey) },
+  ]}
+  jsonLd={[
+    itemListNode(categoryItems.map((item) => ({ name: item.title, path: `/products/${item.slug}/` }))),
+  ]}
+>
+  <ProductCatalog categoryKey={categoryKey} />
+</BaseLayout>
+) : product && (
+<BaseLayout
+  title={productTitle(product)}
+  description={productDescription(product)}
+  keywords={`${product.title},${product.enName ?? ''},${product.categoryLabel},原料,西安新维禾`}
+  active="products"
+  image={product.image}
+  pageType="ItemPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '产品中心', path: '/products/' },
+    { name: product.categoryLabel, path: categoryHref(product.category) },
+    { name: product.title, path: `/products/${product.slug}/` },
+  ]}
+  jsonLd={[productNode(product)]}
 >
   <section class="pd-top">
     <div class="container">
@@ -39,7 +94,7 @@ const specs = [
         <span>/</span>
         <a href="/products/">产品</a>
         <span>/</span>
-        <a href={`/products/?cat=${product.category}`}>{product.categoryLabel}</a>
+        <a href={categoryHref(product.category)}>{product.categoryLabel}</a>
         <span>/</span>
         <span>{product.title}</span>
       </div>
@@ -47,7 +102,7 @@ const specs = [
       <div class="pd-main">
         <div class="pd-gallery">
           <div class="pd-image slot-photo">
-            <img src={product.image} alt={product.title} />
+            <img src={product.image} alt={`${product.title}${product.enName ? ` ${product.enName}` : ''} ${product.spec}`} />
           </div>
         </div>
 
@@ -65,7 +120,7 @@ const specs = [
 
           <div class="pd-actions">
             <a class="btn btn-primary pd-btn-sample" href={`/contact/?product=${encodeURIComponent(product.title)}&intent=${encodeURIComponent('申请样品')}`}>联系我们 / 样品申请</a>
-            <a class="btn btn-outline pd-btn-back" href={`/products/?cat=${product.category}`}>返回该分类</a>
+            <a class="btn btn-outline pd-btn-back" href={categoryHref(product.category)}>返回该分类</a>
           </div>
         </div>
       </div>
@@ -188,3 +243,4 @@ const specs = [
     </div>
   </section>
 </BaseLayout>
+)}

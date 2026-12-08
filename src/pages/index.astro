@@ -2,41 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AboutOverviewSection from '../components/AboutOverviewSection.astro';
 import { getHomeNews, newsYear } from '../data/news';
-import { allProducts, categories, categoryTabs } from '../data/products';
+import { allProducts, categories, categoryHref, categoryMeta, categoryTabs } from '../data/products';
+import { SITE } from '../lib/site';
+
+export const prerender = true;
 
 const homeNews = getHomeNews();
 const [featuredNews, ...sideNews] = homeNews;
-
-const categoryCopy: Record<string, { desc: string; image: string }> = {
-  'food-additive': {
-    desc: '天然色素与食品级原料，适用于饮料、糖果、烘焙及营养产品。',
-    image: '/images/categories/functional.jpg',
-  },
-  'botanical-extract': {
-    desc: '甄选天然植物原料，探索植物活性价值，提供高纯度标准化提取物。',
-    image: '/images/categories/extract.jpg',
-  },
-  'fruit-veg-powder': {
-    desc: '保留自然风味与营养特性，适用于食品饮料与营养产品。',
-    image: '/images/categories/fruit.jpg',
-  },
-  'plant-protein': {
-    desc: '为多元营养产品提供优质植物基蛋白选择。',
-    image: '/images/categories/protein.jpg',
-  },
-  'liposome-pellet': {
-    desc: '高生物利用度脂质体包埋活性成分，并以微丸形态支持定制。',
-    image: '/images/categories/liposome.jpg',
-  },
-};
 
 const serviceCategories = categories.map((cat, i) => ({
   n: String(i + 1).padStart(2, '0'),
   key: cat.key,
   title: cat.label,
-  href: `/products/?cat=${cat.key}`,
-  desc: categoryCopy[cat.key]?.desc ?? '',
-  image: categoryCopy[cat.key]?.image ?? '/images/categories/extract.jpg',
+  href: categoryHref(cat.key),
+  desc: categoryMeta[cat.key].intro,
+  image: categoryMeta[cat.key].image,
 }));
 
 const showcaseSlugs = [
@@ -56,12 +36,14 @@ const showcaseProducts = showcaseSlugs
 ---
 
 <BaseLayout
-  title="西安新维禾｜脂质体与天然植物营养原料"
-  description="西安新维禾专注脂质体原料、天然植物提取物、果蔬粉、植物蛋白及功能性营养原料。"
+  title={SITE.defaultTitle}
+  description={SITE.description}
+  keywords={SITE.keywords}
   active="home"
+  image="/images/hero-home.jpg"
 >
   <section class="home-hero">
-    <div class="hero-bg slot-photo"><img src="/images/hero-home.jpg" alt="" /></div>
+    <div class="hero-bg slot-photo"><img src="/images/hero-home.jpg" alt="西安新维禾脂质体与天然植物营养原料" /></div>
     <div class="container hero-content">
       <p class="eyebrow">天然原料 · 更好营养</p>
       <h1>探索天然植物力量<br /><em>赋能健康营养未来</em></h1>
@@ -203,9 +185,9 @@ const showcaseProducts = showcaseSlugs
   </section>
 
   <section class="contact-banner">
-    <div class="contact-backdrop slot-photo"><img src="/images/greenhouse.jpg" alt="" /></div>
+    <div class="contact-backdrop slot-photo"><img src="/images/greenhouse.jpg" alt="新维禾原料种植与供应" /></div>
     <div class="container contact-content"><span class="section-kicker">欢迎合作</span><h2>携手新维禾，共创健康美好未来</h2><p>寻找可靠的天然营养原料与定制化解决方案？欢迎与我们联系。</p><a class="btn btn-white" href="/contact/">联系合作团队 <span>↗</span></a></div>
-    <div class="contact-person slot-photo"><img src="/images/contact-plant.jpg" alt="" /></div>
+    <div class="contact-person slot-photo"><img src="/images/contact-plant.jpg" alt="新维禾工厂与原料" /></div>
   </section>
 </BaseLayout>
 
