@@ -12,5 +12,8 @@
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.120.0",
     "astro": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
   }
 }

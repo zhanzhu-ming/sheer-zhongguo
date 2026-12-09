@@ -16,9 +16,15 @@ const clean = (value: unknown, maxLength: number) =>
   String(value ?? '').trim().slice(0, maxLength);
 
 const readEnv = (name: 'SUPABASE_URL' | 'SUPABASE_SECRET_KEY' | 'SUPABASE_SERVICE_ROLE_KEY') => {
-  const fromMeta = import.meta.env[name];
-  const fromProcess = typeof process !== 'undefined' ? process.env[name] : undefined;
-  return String(fromMeta || fromProcess || '').trim();
+  // Vercel Node.js Functions expose project variables at runtime through process.env.
+  // The import.meta.env fallback is only for local `astro dev` with a .env file;
+  // do not bake production secrets into the generated server bundle at build time.
+  const runtimeEnv = (globalThis as typeof globalThis & {
+    process?: { env?: Record<string, string | undefined> };
+  }).process?.env;
+  const fromRuntime = runtimeEnv?.[name];
+  const fromLocalDev = import.meta.env.DEV ? import.meta.env[name] : undefined;
+  return String(fromRuntime || fromLocalDev || '').trim();
 };
 
 const insertFailureMessage = (error: {
