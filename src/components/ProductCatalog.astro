@@ -11,11 +11,20 @@ import {
 
 type Props = {
   categoryKey?: 'all' | CategoryKey;
+  /** 当前页码，从 1 开始 */
+  page?: number;
 };
 
-const { categoryKey = 'all' } = Astro.props;
+const PAGE_SIZE = 12;
+const { categoryKey = 'all', page = 1 } = Astro.props;
+
 const category = categoryKey === 'all' ? undefined : getCategory(categoryKey);
-const items = categoryKey === 'all' ? allProducts : getProductsByCategory(categoryKey);
+const allItems = categoryKey === 'all' ? allProducts : getProductsByCategory(categoryKey);
+const total = allItems.length;
+const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+const currentPage = Math.min(Math.max(1, page), totalPages);
+const items = allItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
 const heading = category?.label ?? '产品中心';
 const subtitle =
   categoryKey === 'all'
@@ -24,6 +33,14 @@ const subtitle =
         .map((cat) => cat.label)
         .join(' · ')
     : categoryMeta[categoryKey].intro;
+
+function pageHref(p: number) {
+  if (categoryKey === 'all') {
+    return p <= 1 ? '/products/' : `/products/page/${p}/`;
+  }
+  const base = categoryHref(categoryKey);
+  return p <= 1 ? base : `${base}page/${p}/`;
+}
 ---
 
 <section class="products-hero">
@@ -76,8 +93,75 @@ const subtitle =
       ))}
     </div>
 
+    {totalPages > 1 && (
+      <nav class="product-pagination" aria-label="产品分页">
+        {currentPage > 1 ? (
+          <a class="page-btn" href={pageHref(currentPage - 1)}>上一页</a>
+        ) : (
+          <span class="page-btn disabled">上一页</span>
+        )}
+
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) =>
+          p === currentPage ? (
+            <span class="page-num active" aria-current="page">{p}</span>
+          ) : (
+            <a class="page-num" href={pageHref(p)}>{p}</a>
+          )
+        )}
+
+        {currentPage < totalPages ? (
+          <a class="page-btn" href={pageHref(currentPage + 1)}>下一页</a>
+        ) : (
+          <span class="page-btn disabled">下一页</span>
+        )}
+      </nav>
+    )}
+
     <p class="content-note" style="margin-top:28px">
       注：规格以批次 COA 为准。点击产品进入详情页，可联系我们获取样品与报价。
+      {total > PAGE_SIZE && (
+        <> 当前第 {currentPage}/{totalPages} 页，共 {total} 个产品。</>
+      )}
     </p>
   </div>
 </section>
+
+<style>
+  .product-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 36px;
+  }
+  .page-btn,
+  .page-num {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid #dce7d9;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3f7649;
+    background: #fff;
+    transition: 0.2s;
+  }
+  .page-btn:hover,
+  .page-num:hover {
+    background: #edf4eb;
+  }
+  .page-num.active {
+    background: var(--green, #24583d);
+    border-color: var(--green, #24583d);
+    color: #fff;
+  }
+  .page-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ProductCatalog from '../../../../components/ProductCatalog.astro';
+import {
+  categories,
+  categoryHref,
+  categoryMeta,
+  getProductsByCategory,
+  type CategoryKey,
+} from '../../../../data/products';
+import { itemListNode } from '../../../../lib/seo';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  const PAGE_SIZE = 12;
+  const paths: {
+    params: { category: string; page: string };
+    props: { categoryKey: CategoryKey };
+  }[] = [];
+
+  for (const cat of categories) {
+    const count = getProductsByCategory(cat.key).length;
+    const pages = Math.ceil(count / PAGE_SIZE);
+    // 第 1 页由 /products/[category]/ 承担，从第 2 页开始
+    for (let p = 2; p <= pages; p++) {
+      paths.push({
+        params: { category: cat.key, page: String(p) },
+        props: { categoryKey: cat.key },
+      });
+    }
+  }
+  return paths;
+}
+
+const { categoryKey } = Astro.props as { categoryKey: CategoryKey };
+const page = Number(Astro.params.page) || 2;
+const categoryItems = getProductsByCategory(categoryKey);
+const label = categories.find((c) => c.key === categoryKey)?.label ?? '';
+---
+
+<BaseLayout
+  title={`${categoryMeta[categoryKey].title.replace('｜', ` 第${page}页｜`)}`}
+  description={`${categoryMeta[categoryKey].description}（第${page}页）`}
+  keywords={categoryMeta[categoryKey].keywords}
+  active="products"
+  image={categoryMeta[categoryKey].image}
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '产品中心', path: '/products/' },
+    { name: label, path: categoryHref(categoryKey) },
+    { name: `第${page}页`, path: `${categoryHref(categoryKey)}page/${page}/` },
+  ]}
+  jsonLd={[
+    itemListNode(categoryItems.map((item) => ({ name: item.title, path: `/products/${item.slug}/` }))),
+  ]}
+>
+  <ProductCatalog categoryKey={categoryKey} page={page} />
+</BaseLayout>

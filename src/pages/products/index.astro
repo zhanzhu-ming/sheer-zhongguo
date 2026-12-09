@@ -27,5 +27,5 @@ const categoryLine = categoryTabs
     itemListNode(allProducts.map((item) => ({ name: item.title, path: `/products/${item.slug}/` }))),
   ]}
 >
-  <ProductCatalog categoryKey="all" />
+  <ProductCatalog categoryKey="all" page={1} />
 </BaseLayout>
