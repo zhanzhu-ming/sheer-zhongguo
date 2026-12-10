@@ -25,6 +25,21 @@ const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 const currentPage = Math.min(Math.max(1, page), totalPages);
 const items = allItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
+/** 页码超过 10 个时先收起，当前页始终留在可见窗口里。 */
+const PAGE_LINK_LIMIT = 10;
+let visibleStart = 1;
+let visibleEnd = totalPages;
+if (totalPages > PAGE_LINK_LIMIT) {
+  const half = Math.floor((PAGE_LINK_LIMIT - 1) / 2);
+  visibleStart = Math.max(1, currentPage - half);
+  visibleEnd = visibleStart + PAGE_LINK_LIMIT - 1;
+  if (visibleEnd > totalPages) {
+    visibleEnd = totalPages;
+    visibleStart = visibleEnd - PAGE_LINK_LIMIT + 1;
+  }
+}
+const foldedCount = totalPages - (visibleEnd - visibleStart + 1);
+
 const heading = category?.label ?? '产品中心';
 const subtitle =
   categoryKey === 'all'
@@ -94,19 +109,34 @@ function pageHref(p: number) {
     </div>
 
     {totalPages > 1 && (
-      <nav class="product-pagination" aria-label="产品分页">
+      <nav class="product-pagination" data-page-fold aria-label="产品分页">
         {currentPage > 1 ? (
           <a class="page-btn" href={pageHref(currentPage - 1)}>上一页</a>
         ) : (
           <span class="page-btn disabled">上一页</span>
         )}
 
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) =>
-          p === currentPage ? (
-            <span class="page-num active" aria-current="page">{p}</span>
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
+          const folded = p < visibleStart || p > visibleEnd;
+          return p === currentPage ? (
+            <span class:list={['page-num', 'active', { 'is-folded': folded }]} aria-current="page">{p}</span>
           ) : (
-            <a class="page-num" href={pageHref(p)}>{p}</a>
-          )
+            <a class:list={['page-num', { 'is-folded': folded }]} href={pageHref(p)}>{p}</a>
+          );
+        })}
+
+        {foldedCount > 0 && (
+          <button
+            type="button"
+            class="page-btn page-fold"
+            data-page-fold-toggle
+            aria-expanded="false"
+            aria-label={`展开其余 ${foldedCount} 页`}
+            data-collapsed-label="展开"
+            data-collapsed-aria={`展开其余 ${foldedCount} 页`}
+          >
+            <span data-page-fold-label>展开</span>
+          </button>
         )}
 
         {currentPage < totalPages ? (
@@ -164,4 +194,26 @@ function pageHref(p: number) {
     opacity: 0.4;
     pointer-events: none;
   }
+  .product-pagination:not(.is-expanded) .page-num.is-folded {
+    display: none;
+  }
+  .page-fold {
+    cursor: pointer;
+    font-family: inherit;
+  }
 </style>
+
+<script>
+  document.querySelectorAll('[data-page-fold]').forEach((nav) => {
+    const toggle = nav.querySelector('[data-page-fold-toggle]');
+    const label = nav.querySelector('[data-page-fold-label]');
+    if (!(toggle instanceof HTMLButtonElement) || !label) return;
+
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '收起页码' : toggle.dataset.collapsedAria || '展开其余页码');
+      label.textContent = open ? '收起' : toggle.dataset.collapsedLabel || '展开';
+    });
+  });
+</script>

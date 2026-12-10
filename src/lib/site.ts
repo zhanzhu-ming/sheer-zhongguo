@@ -9,7 +9,7 @@ export const SITE = {
   shortName: '西安新维禾',
   tagline: '脂质体与天然植物营养原料',
   description:
-    '西安新维禾专注脂质体原料、天然植物提取物、果蔬粉、植物蛋白及功能性营养原料，面向营养保健、功能食品与化妆品品牌供应。',
+    '西安新维禾专注食品添加剂和原料、脂质体原料、天然植物提取物、果蔬粉及植物蛋白，面向营养保健、功能食品与化妆品品牌供应。',
   defaultTitle: '西安新维禾｜脂质体原料、植物提取物与果蔬粉厂家',
   defaultImage: '/images/hero-home.jpg',
   logo: '/images/brand/logo.png',
@@ -19,7 +19,7 @@ export const SITE = {
   foundingDate: '2017-06',
   icp: '陕ICP备18012816号-3',
   keywords:
-    '脂质体原料,植物提取物,果蔬粉,植物蛋白,天然色素,脂质体维生素C,西安新维禾,SHEERHERB',
+    '食品添加剂和原料,氨基酸,维生素,矿物盐,甜味剂,酸度调节剂,防腐剂,脂质体原料,植物提取物,果蔬粉,植物蛋白,天然色素,西安新维禾,SHEERHERB',
   office: {
     street: '雁塔区西沣路56号万科汇智中心1号楼1204',
     locality: '西安市',
