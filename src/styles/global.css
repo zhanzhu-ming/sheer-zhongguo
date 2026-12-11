@@ -781,22 +781,3 @@
   letter-spacing: 0.12em;
   text-transform: none;
 }
-
-
-/* Consolidated product taxonomy: keep category cards and homepage product cards aligned. */
-.service-track{align-items:stretch}
-.service-card{height:100%}
-.service-body{min-height:214px}
-.service-body h3{min-height:2.8em;display:flex;align-items:flex-start}
-.service-body p{min-height:5.2em}
-.showcase-card{height:100%;display:flex;flex-direction:column}
-.showcase-card .product-visual{flex:none}
-.showcase-card .product-info{min-height:82px;flex:1;align-items:center}
-.showcase-card .product-info>div{min-width:0}
-.showcase-card .product-info h3{line-height:1.45;min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.showcase-card .product-info p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pd-guidance{margin-top:26px;padding:22px 24px;background:#f5f8f3;border:1px solid #e4ecdf;border-radius:12px}
-.pd-guidance h3{margin:0 0 12px;color:#254d37;font-size:18px}
-.pd-guidance p{line-height:1.85;margin:8px 0;color:#56675a}
-.pd-guidance .pd-sub{font-size:12px;color:#7b897e}
-@media(max-width:700px){.service-body{min-height:0}.service-body h3{min-height:0}.service-body p{min-height:0}.pd-guidance{padding:18px}}

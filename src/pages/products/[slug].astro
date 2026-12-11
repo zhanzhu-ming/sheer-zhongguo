@@ -20,10 +20,7 @@ type Props =
   | { kind: 'product'; product: Product };
 
 export function getStaticPaths() {
-  const legacyCategoryRedirects = ['nutrition-amino', 'vitamin-mineral', 'mineral-salts', 'sweetener', 'acid-preservative']
-    .map((slug) => ({ params: { slug }, redirect: '/products/food-additive/' }));
   return [
-    ...legacyCategoryRedirects,
     ...categories.map((category) => ({
       params: { slug: category.key },
       props: { kind: 'category' as const, categoryKey: category.key },
@@ -41,65 +38,16 @@ const categoryKey = isCategory ? props.categoryKey : undefined;
 const product = isCategory ? undefined : props.product;
 const categoryItems = categoryKey ? getProductsByCategory(categoryKey) : [];
 const related = product ? getRelatedProducts(product, 3) : [];
-const titleText = product ? `${product.title} ${product.enName ?? ''}`.toLowerCase() : '';
-const productFunction = !product ? '' : product.category === 'food-additive'
-  ? (/(氨基酸|amino|赖氨酸|牛磺酸|甘氨酸|肌酸|亮氨酸|缬氨酸|谷氨酰)/i.test(titleText)
-      ? '氨基酸及相关营养配料：用于配方中的氮源、氨基酸组成调整、营养强化或风味平衡。具体营养声称与使用量须按目标市场法规及成品配方确认。'
-      : /(维生素|vitamin|叶酸|生育酚|烟酰胺|核黄素|硫胺素)/i.test(titleText)
-        ? '维生素类营养原料：用于食品、饮料及营养配方的维生素补充或营养强化。应关注活性含量、稳定性、加工损失及与配方中其他成分的相容性。'
-        : /(钙|镁|锌|铁|钾|钠|磷酸盐|calcium|magnesium|zinc|iron|potassium)/i.test(titleText)
-          ? '矿物质及矿物盐原料：可作为配方中的矿物质来源，部分盐型亦可承担缓冲、酸度调节或加工辅助作用；实际功能取决于盐型、纯度和食品体系。'
-          : /(赤藓糖醇|甜菊|甜味|木糖醇|麦芽糖醇|异麦芽酮糖醇|罗汉果|阿斯巴甜|三氯蔗糖|糖精|sweetener|erythritol|stevia|xylitol)/i.test(titleText)
-            ? '甜味剂及糖类配料：用于提供甜味、调整甜味曲线或开发减糖配方。不同甜味剂的甜度、后味、耐热性和法规允许使用范围存在差异。'
-            : /(柠檬酸|苹果酸|乳酸|醋酸|山梨酸|苯甲酸|丙酸|防腐|酸度|citric|malic|lactic|sorbate|benzoate|propionate)/i.test(titleText)
-              ? '酸度调节剂或防腐相关配料：可用于调节食品 pH、改善风味平衡，或在法规允许的食品类别和限量内帮助控制微生物腐败。效果受 pH、水分活度、热处理和配方影响。'
-              : '食品配料及功能性添加剂：用于食品体系的色泽、风味、质构、稳定性或营养设计。具体工艺功能应结合产品规格、添加量和目标食品体系进行验证。')
-  : product.category === 'botanical-extract'
-    ? '植物提取物通常用于提供植物来源的特征成分或风味属性。标准化指标、溶剂残留、载体组成及适用食品类别应以规格书和法规评估为准。'
-    : product.category === 'fruit-veg-powder'
-      ? '果蔬粉用于为食品和饮料配方提供果蔬风味、颜色及固形物。冻干与喷雾干燥产品在色泽、风味、流动性和复水表现方面可能不同。'
-      : product.category === 'plant-protein'
-        ? '植物蛋白是食品配方中的植物来源蛋白配料，可用于蛋白饮料、营养粉、代餐及烘焙体系。蛋白含量、溶解性、风味和过敏原信息需按具体规格确认。'
-        : '脂质体或微丸类产品用于营养成分递送、分散性改善或释放特性设计。包封率、载量、粒径及释放曲线需以产品规格和批次检测为准。';
-const fallbackApplications = !product ? [] : product.category === 'food-additive'
-  ? (/(氨基酸|amino|赖氨酸|牛磺酸|甘氨酸|肌酸|亮氨酸|缬氨酸|谷氨酰)/i.test(titleText)
-      ? ['营养强化配方', '运动营养与蛋白类食品', '固体饮料及营养粉（按法规核准）']
-      : /(维生素|vitamin|叶酸|生育酚|烟酰胺|核黄素|硫胺素)/i.test(titleText)
-        ? ['强化食品与饮料', '营养粉及复合营养配方', '食品预混料']
-        : /(钙|镁|锌|铁|钾|钠|磷酸盐|calcium|magnesium|zinc|iron|potassium)/i.test(titleText)
-          ? ['矿物质强化食品', '饮料与固体饮料', '烘焙及复合食品配料']
-          : /(赤藓糖醇|甜菊|甜味|木糖醇|麦芽糖醇|异麦芽酮糖醇|罗汉果|阿斯巴甜|三氯蔗糖|糖精|sweetener|erythritol|stevia|xylitol)/i.test(titleText)
-            ? ['饮料与固体饮料', '糖果及口香糖', '烘焙与低糖配方']
-            : /(柠檬酸|苹果酸|乳酸|醋酸|山梨酸|苯甲酸|丙酸|防腐|酸度|citric|malic|lactic|sorbate|benzoate|propionate)/i.test(titleText)
-              ? ['饮料及果蔬制品', '酱料、调味品与腌渍食品', '烘焙及其他加工食品']
-              : ['饮料与固体饮料', '糖果、烘焙及乳制品', '营养食品与复合配方'])
-  : product.category === 'botanical-extract' ? ['植物来源功能配料', '营养食品及膳食补充剂（按当地法规）', '特色饮料及复合配方']
-  : product.category === 'fruit-veg-powder' ? ['固体饮料与冲调粉', '烘焙、糕点及谷物食品', '果蔬复合粉与营养配方']
-  : product.category === 'plant-protein' ? ['植物蛋白饮料', '蛋白粉、代餐及运动营养', '烘焙、谷物棒与植物基食品']
-  : ['营养补充剂及预混料', '固体饮料与营养粉', '需要定制释放或分散特性的配方'];
-const actualApplications = product?.applications?.filter((item) => !/(请联系获取|请索取|待补充)/.test(item)) ?? [];
-const qualityGuidance = product?.category === 'food-additive'
-  ? '建议按产品类型确认鉴别/含量、干燥失重或水分、灰分、粒度、pH（适用时）、重金属及微生物等项目；甜味剂、色素、防腐剂和营养强化剂应分别采用对应的法定或合同检测方法。所有限度以双方确认的规格书和批次 COA 为准。'
-  : '建议根据原料属性确认鉴别、标志性成分或蛋白/营养成分、水分、灰分、粒度、污染物、溶剂残留（适用时）及微生物等项目。检测方法和限度以双方确认的规格书及批次 COA 为准。';
-const displayValue = (value: string | undefined, fallback: string) =>
-  !value || /(请索取|请联系获取|以产品规格书为准|请以产品规格书为准|待补充|以批次 COA 为准|请按产品标签|请以产品标签)/.test(value)
-    ? fallback
-    : value;
-const overviewText = product
-  ? (!product.overview || product.overview.includes('该产品列于 SheerHerb 中文产品目录')
-      ? `${product.title}（${product.enName ?? '英文名称以供应商资料为准'}）为${product.categoryLabel}产品。${productFunction}产品等级、含量、载体组成和适用标准以现行规格书及批次 COA 为准。`
-      : product.overview)
-  : '';
 const specs = product
   ? [
       { label: '产品名称', value: product.title },
       { label: '英文品名', value: product.enName },
       { label: '产品规格', value: product.spec },
-      { label: '外观性状', value: displayValue(product.appearance, '以实际样品及产品规格书为准') },
-      { label: '产品粒度', value: displayValue(product.particleSize, '按产品规格书或订单要求确认') },
-      { label: '原料来源', value: displayValue(product.source, '按具体原料来源或合成路线确认') },
-      { label: '检测方式', value: displayValue(product.testMethod, '采用与产品属性相匹配的鉴别、含量或特征指标方法') },
-      { label: '溶解性', value: displayValue(product.solubility, '以具体产品规格书及样品测试为准') },
+      { label: '外观性状', value: product.appearance },
+      { label: '产品粒度', value: product.particleSize },
+      { label: '提取来源', value: product.source },
+      { label: '检测方式', value: product.testMethod },
+      { label: '溶解性', value: product.solubility },
     ].filter((item) => item.value)
   : [];
 ---
@@ -186,27 +134,27 @@ const specs = product
         <div class="pd-detail-body">
           <div class="pd-field">
             <strong>【产品概述】</strong>
-            <p>{overviewText}</p>
+            <p>{product.overview || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【别名】</strong>
-            <p>{displayValue(product.alias, '英文别名及商品名以供应商规格书为准。')}</p>
+            <p>{product.alias || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【CAS 号】</strong>
-            <p>{displayValue(product.cas, '请依据具体化学形态、盐型或商品组成向供应商确认。')}</p>
+            <p>{product.cas || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【分子式】</strong>
-            <p>{displayValue(product.formula, '如为单一化合物，分子式以对应化学形态为准；复配物或提取物通常无单一分子式。')}</p>
+            <p>{product.formula || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【分子量】</strong>
-            <p>{displayValue(product.molecularWeight, '依据具体化学形态确认；复配物、提取物或包衣制剂不适用单一分子量。')}</p>
+            <p>{product.molecularWeight || '待补充'}</p>
           </div>
 
           <div class="pd-field">
@@ -218,67 +166,62 @@ const specs = product
                 ))}
               </ol>
             ) : (
-              <p>根据产品类型及目标市场法规制定项目，具体指标以双方确认的产品规格书和批次 COA 为准。</p>
+              <p>待补充</p>
             )}
           </div>
 
           <div class="pd-field">
             <strong>【检测方式】</strong>
-            <p>{displayValue(product.testMethod, '采用与产品属性相匹配的鉴别、含量或特征指标检测方法；以规格书及批次 COA 为准。')}</p>
-            {product.testMethodDetail && !/(请联系获取|请索取|待补充)/.test(product.testMethodDetail) && (
+            <p>{product.testMethod || '待补充'}</p>
+            {product.testMethodDetail && product.testMethodDetail !== '待补充' && (
               <p class="pd-sub">{product.testMethodDetail}</p>
             )}
           </div>
 
           <div class="pd-field">
             <strong>【理化性质】</strong>
-            <p>{displayValue(product.physicalChemical, `${displayValue(product.appearance, '产品外观以样品为准')}。外观、气味、吸湿性、稳定性及与水相/油相的相容性应以实际样品和产品规格书为准。`)}</p>
+            <p>{product.physicalChemical || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【熔点】</strong>
-            <p>{displayValue(product.meltingPoint, '仅适用于具有明确单一化学结构的物质；复配原料、提取物及制剂通常不以单一熔点作为放行指标。')}</p>
+            <p>{product.meltingPoint || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【溶解性】</strong>
-            <p>{displayValue(product.solubility, '溶解/分散特性与具体盐型、粒径、载体和介质有关，请以规格书及样品测试为准。')}</p>
+            <p>{product.solubility || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【包装规格】</strong>
-            <p>{displayValue(product.packSpec, '包装材质、净含量和内衬方式按产品特性、运输条件及客户要求确认；可联系索取现行包装规格。')}</p>
+            <p>{product.packSpec || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【生产工艺】</strong>
-            <p>{displayValue(product.process, '生产工艺因原料来源和产品等级而异。可向供应商索取工艺流程、过敏原声明、添加剂/载体信息及必要的质量体系文件。')}</p>
+            <p>{product.process || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【储存条件】</strong>
-            <p>{displayValue(product.storage, '一般建议密封保存于阴凉、干燥、通风处，避免受潮、日晒及与不相容物质混放；具体温湿度要求以产品标签和规格书为准。')}</p>
+            <p>{product.storage || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【保质期】</strong>
-            <p>{displayValue(product.shelfLife, '保质期须以供应商现行规格书、包装标签及稳定性数据为准；开封后应按标签要求妥善密封保存。')}</p>
+            <p>{product.shelfLife || '待补充'}</p>
           </div>
 
           <div class="pd-field">
             <strong>【应用领域】</strong>
             <p>
-              {actualApplications.length > 0 ? actualApplications.join('、') : fallbackApplications.join('、')}
+              {product.applications && product.applications.length > 0
+                ? product.applications.join('、')
+                : '待补充'}
             </p>
           </div>
         </div>
-        <section class="pd-field pd-guidance">
-          <h3>产品功能与应用说明</h3>
-          <p>{productFunction}</p>
-          <p><strong>常见应用方向：</strong>{fallbackApplications.join('、')}。实际适用食品类别、最大使用量及标签标识要求，应按销售目的地现行法规和最终配方核实。</p>
-          <p><strong>质量控制建议：</strong>{qualityGuidance}</p>
-          <p class="pd-sub">说明：本页为原料选型与技术沟通信息，不构成法规准入或最终配方承诺。具体等级、数值指标、过敏原、载体组成、包装及交期，以供应商签章规格书、批次 COA 和双方确认文件为准。</p>
-        </section>
       </div>
 
       <aside class="pd-related">
