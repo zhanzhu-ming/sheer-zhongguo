@@ -41,6 +41,41 @@ function pageHref(p: number) {
   const base = categoryHref(categoryKey);
   return p <= 1 ? base : `${base}page/${p}/`;
 }
+
+/** 生成最多约 10 个可见页码，其余用省略号折叠 */
+function buildPageList(current: number, total: number): (number | 'ellipsis')[] {
+  if (total <= 10) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const pages = new Set<number>();
+  pages.add(1);
+  pages.add(total);
+  // 当前页附近
+  for (let i = current - 2; i <= current + 2; i++) {
+    if (i >= 1 && i <= total) pages.add(i);
+  }
+  // 开头多留几页
+  if (current <= 4) {
+    for (let i = 1; i <= 7; i++) pages.add(i);
+  }
+  // 结尾多留几页
+  if (current >= total - 3) {
+    for (let i = total - 6; i <= total; i++) {
+      if (i >= 1) pages.add(i);
+    }
+  }
+  const sorted = [...pages].sort((a, b) => a - b);
+  const result: (number | 'ellipsis')[] = [];
+  let prev = 0;
+  for (const p of sorted) {
+    if (prev && p - prev > 1) result.push('ellipsis');
+    result.push(p);
+    prev = p;
+  }
+  return result;
+}
+
+const pageList = buildPageList(currentPage, totalPages);
 ---
 
 <section class="products-hero">
@@ -101,8 +136,10 @@ function pageHref(p: number) {
           <span class="page-btn disabled">上一页</span>
         )}
 
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) =>
-          p === currentPage ? (
+        {pageList.map((p) =>
+          p === 'ellipsis' ? (
+            <span class="page-ellipsis" aria-hidden="true">…</span>
+          ) : p === currentPage ? (
             <span class="page-num active" aria-current="page">{p}</span>
           ) : (
             <a class="page-num" href={pageHref(p)}>{p}</a>
@@ -134,6 +171,12 @@ function pageHref(p: number) {
     justify-content: center;
     gap: 8px;
     margin-top: 36px;
+  }
+  .page-ellipsis {
+    min-width: 28px;
+    text-align: center;
+    color: var(--color-muted, #6b7280);
+    user-select: none;
   }
   .page-btn,
   .page-num {
