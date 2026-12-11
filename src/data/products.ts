@@ -4179,7 +4179,7 @@ export const allProducts: Product[] = [
     appearance: '粉末或成品剂型',
     source: '食用/药用蘑菇',
     testMethod: 'UV / HPLC',
-    overview: '猴头菇胶囊（Lion's Mane Capsules）。蘑菇提取物，多糖等指标以批次 COA 为准。支持样品与 OEM/ODM、私有标签。',
+    overview: '猴头菇胶囊（Lion's Mane Capsules)。蘑菇提取物，多糖等指标以批次 COA 为准。支持样品与 OEM/ODM、私有标签。',
     applications: ['膳食补充剂', '功能食品', '免疫支持', 'OEM 定制'],
   }),
   baseDetail({
