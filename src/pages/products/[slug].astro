@@ -69,7 +69,7 @@ const specs = product
     itemListNode(categoryItems.map((item) => ({ name: item.title, path: `/products/${item.slug}/` }))),
   ]}
 >
-  <ProductCatalog categoryKey={categoryKey} />
+  <ProductCatalog categoryKey={categoryKey} page={1} />
 </BaseLayout>
 ) : product && (
 <BaseLayout
