@@ -75,13 +75,13 @@ const contactHref = article ? inquiryHref(article) : '/contact/';
 ) : article && (
 <BaseLayout
   title={newsTitle(article)}
-  description={clip(article.excerpt, 120)}
+  description={clip(article.excerpt, 155)}
   keywords={`${article.categoryLabel},脂质体,植物提取物,西安新维禾`}
   active="news"
   image={article.image}
   pageType="WebPage"
   publishedTime={article.date}
-  modifiedTime={article.date}
+  modifiedTime={(article as { updated?: string }).updated || article.date}
   breadcrumbs={[
     { name: '首页', path: '/' },
     { name: '新闻资讯', path: '/news/' },

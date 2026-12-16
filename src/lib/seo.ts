@@ -22,10 +22,7 @@ export function socialImage(path?: string) {
   return assetUrl(path);
 }
 
-/**
- * 截断文本。默认 155 字符，适配 Google 元描述展示长度（约 150–160）。
- * 原默认 120 过短，是审计「元描述过短」的主要原因之一。
- */
+/** 默认 155，贴近搜索引擎元描述展示长度 */
 export function clip(text: string, max = 155) {
   const value = text.replace(/\s+/g, ' ').trim();
   if (value.length <= max) return value;
@@ -167,6 +164,7 @@ export function productNode(product: Product) {
 
 export function articleNode(article: NewsArticle) {
   const url = pageUrl(SITE_ORIGIN, `/news/${article.slug}/`);
+  const modified = (article as { updated?: string }).updated || article.date;
   return {
     '@type': 'Article',
     '@id': `${url}#article`,
@@ -174,7 +172,7 @@ export function articleNode(article: NewsArticle) {
     description: article.excerpt,
     image: socialImage(article.image),
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: modified,
     inLanguage: 'zh-CN',
     articleSection: article.categoryLabel,
     author: { '@id': `${SITE_ORIGIN}/#organization` },
@@ -191,21 +189,14 @@ export function buildJsonLd(nodes: object[]) {
   };
 }
 
-/**
- * 产品页标题：目标 30–60 字符，包含品名、规格要点、品类、品牌。
- * 原模板偏短，易被审计工具标记为「标题过短」。
- */
 export function productTitle(product: Product) {
   const parts = [product.title];
   if (product.spec) parts.push(product.spec);
   parts.push(product.categoryLabel);
-  parts.push('西安新维禾 SHEERHERB');
+  parts.push('西安新维禾');
   return parts.join('｜');
 }
 
-/**
- * 产品元描述：目标约 120–155 字符，含规格、用途提示、询盘引导。
- */
 export function productDescription(product: Product) {
   const overview = (product.overview || `${product.title}，规格 ${product.spec || '以批次 COA 为准'}`)
     .replace(/具体指标以批次 COA 为准。?/g, '')
@@ -215,19 +206,21 @@ export function productDescription(product: Product) {
     product.spec && !overview.includes(product.spec) ? `规格 ${product.spec}。` : '';
   const enBit = product.enName ? `${product.enName}。` : '';
   return clip(
-    `${ended}${specBit}${enBit}西安新维禾（SHEERHERB）供应，可询盘样品、报价与批次 COA、TDS 文件。`,
+    `${ended}${specBit}${enBit}西安新维禾（SHEERHERB）供应，可询盘样品、报价与批次 COA。`,
   );
 }
 
 /**
- * 新闻标题：保证品牌与主题完整。
+ * 新闻标题：文章标题本身通常已完整，仅追加品牌，避免统一长后缀导致重复与冗长。
  */
 export function newsTitle(article: NewsArticle) {
-  return `${article.title}｜脂质体与植物提取物观察｜西安新维禾`;
+  const t = article.title.trim();
+  if (t.includes('西安新维禾') || t.includes('SHEERHERB')) return t;
+  return `${t}｜西安新维禾`;
 }
 
 export function newsCategoryTitle(label: string) {
-  return `${label}｜脂质体原料与植物提取物资讯｜西安新维禾 SHEERHERB`;
+  return `${label}｜西安新维禾`;
 }
 
 export const newsCategoryCopy: Record<
@@ -236,20 +229,19 @@ export const newsCategoryCopy: Record<
 > = {
   insight: {
     description:
-      '西安新维禾行业洞察：脂质体原料、标准化植物提取物市场趋势与政策口径，帮助品牌把询盘写成可核对的规格与文件要求。',
-    keywords: '脂质体市场,植物提取物行业,NMN政策,原料询盘,西安新维禾,SHEERHERB',
+      '西安新维禾行业洞察：脂质体原料、植物提取物市场与政策口径，帮助品牌把询盘写成可以核对的规格。',
+    keywords: '脂质体市场,植物提取物行业,NMN政策,原料询盘,西安新维禾',
     intro: '行业观察与政策口径，用来判断询盘怎么写。',
   },
   knowledge: {
     description:
-      '西安新维禾产品知识：脂质体维生素C、谷胱甘肽、粉末与液体形态、包封率、粒径与吸收，按规格与检测方法拆开说明，便于选型与合同约定。',
-    keywords: '脂质体维生素C,包封率,脂质体谷胱甘肽,粉末脂质体,原料选型,西安新维禾',
+      '西安新维禾产品知识：脂质体维生素C、谷胱甘肽、粉末与液体形态、包封率与吸收，按规格拆开说明。',
+    keywords: '脂质体维生素C,包封率,脂质体谷胱甘肽,粉末脂质体,原料选型',
     intro: '产品选型、规格拆分与检测方法说明。',
   },
   company: {
-    description:
-      '西安新维禾企业动态：工厂、ISO/清真/有机认证与对外交流。规格、含量与包封率仍以书面确认和批次 COA 为准。',
-    keywords: '西安新维禾,SHEERHERB,植物提取物工厂,企业动态,脂质体原料',
+    description: '西安新维禾企业动态：工厂、认证与对外交流，规格和文件仍以书面确认为准。',
+    keywords: '西安新维禾,SHEERHERB,植物提取物工厂,企业动态',
     intro: '工厂、认证与对外交流。交付仍看书面规格和批次 COA。',
   },
 };

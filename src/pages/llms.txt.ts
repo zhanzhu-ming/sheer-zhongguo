@@ -1,10 +1,13 @@
 import type { APIRoute } from 'astro';
-import { allNews } from '../data/news';
-import { allProducts, categories, categoryMeta } from '../data/products';
+import { categories, categoryMeta } from '../data/products';
 import { fileUrl, pageUrl, siteOrigin } from '../lib/site';
 
 export const prerender = true;
 
+/**
+ * 简洁版 llms.txt：给 AI 快速了解企业定位、核心能力与入口。
+ * 完整产品与新闻索引见 /llms-full.txt
+ */
 function linkLine(title: string, href: string, note?: string) {
   return note ? `- [${title}](${href}): ${note}` : `- [${title}](${href})`;
 }
@@ -17,58 +20,36 @@ export const GET: APIRoute = ({ site }) => {
   const news = pageUrl(origin, '/news/');
   const contact = pageUrl(origin, '/contact/');
 
-  const productSections = categories
-    .map((category) => {
-      const items = allProducts.filter((product) => product.category === category.key);
-      const lines = items.map((product) => {
-        const note = [product.enName, product.spec].filter(Boolean).join(' · ');
-        return linkLine(product.title, pageUrl(origin, `/products/${product.slug}/`), note);
-      });
-      return `## ${category.label}\n\n${lines.join('\n')}`;
-    })
-    .join('\n\n');
-
-  const newsLines = allNews.map((article) =>
-    linkLine(
-      article.title,
-      pageUrl(origin, `/news/${article.slug}/`),
-      `${article.date} · ${article.categoryLabel}`,
-    ),
-  );
-
   const body = `# 西安新维禾 SHEERHERB
 
-> 西安新维禾有机生物科技有限公司（SHEERHERB）是一家植物营养原料供应商，面向营养保健、功能食品与化妆品品牌提供脂质体原料、标准化植物提取物、天然果蔬粉、植物蛋白及微丸定制。
+> 西安新维禾有机生物科技有限公司（SHEERHERB）是植物营养原料供应商，面向营养保健、功能食品与化妆品品牌，提供脂质体原料、标准化植物提取物、天然果蔬粉、植物蛋白及微丸定制。
 
 Base URL: ${home}
 
-公司创立于 2017 年 6 月，相关业务自 2010 年起在西安开展。生产、研发与检测基地位于西安经济技术开发区草滩六路绘锦创业园，销售办公位于西安市雁塔区西沣路 56 号万科汇智中心 1 号楼 1204。原料销往欧洲、北美、东南亚等地。规格、含量、包封率与检测方法以批次 COA 为准；报价、样品、定制规格和技术文件请通过合作咨询页提交。
-
+- 创立：2017 年 6 月（相关业务自 2010 年起在西安开展）
+- 生产 / 研发 / 检测：西安经济技术开发区草滩六路绘锦创业园
+- 销售办公：西安市雁塔区西沣路 56 号万科汇智中心 1 号楼 1204
+- 市场：欧洲、北美、东南亚等
+- 规格、含量、包封率与检测方法以批次 COA 为准
 - 电话：19591570368
 - 邮箱：sales@sheerherb.com
 - 证书扫描件：ISO 9001、ISO 22000、IFANCA 清真、MUI 清真、USDA 有机
 
-## 主要页面
+## 主要入口
 
-${linkLine('首页', home, '公司概览、产品服务与代表原料')}
-${linkLine('关于我们', about, '公司简介、发展历程、工厂与认证')}
-${linkLine('产品中心', products, '食品添加剂、植物提取物、果蔬粉、脂质体与微丸')}
-${categories.map((category) => linkLine(category.label, pageUrl(origin, `/products/${category.key}/`), categoryMeta[category.key].intro)).join('\n')}
-${linkLine('新闻资讯', news, '行业洞察、产品知识与企业动态')}
-${linkLine('合作咨询', contact, '询盘、样品、报价、COA 与 OEM 定制')}
-${linkLine('网站地图', pageUrl(origin, '/sitemap/'), '全部页面入口')}
-
-${productSections}
-
-## 新闻资讯
-
-${newsLines.join('\n')}
-
-## Optional
-
+${linkLine('首页', home, '公司概览与代表原料')}
+${linkLine('关于我们', about, '简介、历程、工厂与认证')}
+${linkLine('产品中心', products, '食品添加剂、植物提取物、果蔬粉、植物蛋白、脂质体与微丸')}
+${categories.map((c) => linkLine(c.label, pageUrl(origin, `/products/${c.key}/`), categoryMeta[c.key]?.intro)).join('\n')}
+${linkLine('新闻资讯', news, '行业洞察、产品知识、企业动态')}
+${linkLine('合作咨询', contact, '询盘、样品、报价、COA、OEM')}
+${linkLine('完整目录 (llms-full.txt)', fileUrl(origin, '/llms-full.txt'), '全部产品与新闻索引')}
 ${linkLine('Sitemap', fileUrl(origin, '/sitemap.xml'), '全部可索引页面')}
-${linkLine('工厂实景', `${about}#factory`, '绘锦创业园生产与检测基地')}
-${linkLine('认证资质', `${about}#certs`, 'ISO、清真与有机证书扫描件')}
+
+## 引用与合规说明
+
+- 公开页面可用于搜索结果与 AI 回答引用；规格与承诺以书面合同及批次 COA 为准。
+- 训练爬虫策略见 robots.txt。完整产品列表请读取 llms-full.txt，避免仅凭摘要推断规格。
 `;
 
   return new Response(body, {

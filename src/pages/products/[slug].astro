@@ -132,95 +132,117 @@ const specs = product
       <div class="pd-detail-block">
         <h2 class="pd-section-title">详细介绍</h2>
         <div class="pd-detail-body">
-          <div class="pd-field">
-            <strong>【产品概述】</strong>
-            <p>{product.overview || '待补充'}</p>
-          </div>
+          {product.overview && (
+            <div class="pd-field">
+              <strong>【产品概述】</strong>
+              <p>{product.overview}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【别名】</strong>
-            <p>{product.alias || '待补充'}</p>
-          </div>
+          {product.alias && (
+            <div class="pd-field">
+              <strong>【别名】</strong>
+              <p>{product.alias}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【CAS 号】</strong>
-            <p>{product.cas || '待补充'}</p>
-          </div>
+          {product.cas && (
+            <div class="pd-field">
+              <strong>【CAS 号】</strong>
+              <p>{product.cas}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【分子式】</strong>
-            <p>{product.formula || '待补充'}</p>
-          </div>
+          {product.formula && (
+            <div class="pd-field">
+              <strong>【分子式】</strong>
+              <p>{product.formula}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【分子量】</strong>
-            <p>{product.molecularWeight || '待补充'}</p>
-          </div>
+          {product.molecularWeight && (
+            <div class="pd-field">
+              <strong>【分子量】</strong>
+              <p>{product.molecularWeight}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【检测指标】</strong>
-            {product.testIndex && product.testIndex.length > 0 ? (
+          {product.testIndex && product.testIndex.length > 0 && (
+            <div class="pd-field">
+              <strong>【检测指标】</strong>
               <ol class="pd-test-index">
                 {product.testIndex.map((line) => (
                   <li>{line}</li>
                 ))}
               </ol>
-            ) : (
-              <p>待补充</p>
-            )}
-          </div>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【检测方式】</strong>
-            <p>{product.testMethod || '待补充'}</p>
-            {product.testMethodDetail && product.testMethodDetail !== '待补充' && (
-              <p class="pd-sub">{product.testMethodDetail}</p>
-            )}
-          </div>
+          {(product.testMethod || product.testMethodDetail) && (
+            <div class="pd-field">
+              <strong>【检测方式】</strong>
+              {product.testMethod && <p>{product.testMethod}</p>}
+              {product.testMethodDetail && (
+                <p class="pd-sub">{product.testMethodDetail}</p>
+              )}
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【理化性质】</strong>
-            <p>{product.physicalChemical || '待补充'}</p>
-          </div>
+          {product.physicalChemical && (
+            <div class="pd-field">
+              <strong>【理化性质】</strong>
+              <p>{product.physicalChemical}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【熔点】</strong>
-            <p>{product.meltingPoint || '待补充'}</p>
-          </div>
+          {product.meltingPoint && (
+            <div class="pd-field">
+              <strong>【熔点】</strong>
+              <p>{product.meltingPoint}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【溶解性】</strong>
-            <p>{product.solubility || '待补充'}</p>
-          </div>
+          {product.solubility && (
+            <div class="pd-field">
+              <strong>【溶解性】</strong>
+              <p>{product.solubility}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【包装规格】</strong>
-            <p>{product.packSpec || '待补充'}</p>
-          </div>
+          {product.packSpec && (
+            <div class="pd-field">
+              <strong>【包装规格】</strong>
+              <p>{product.packSpec}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【生产工艺】</strong>
-            <p>{product.process || '待补充'}</p>
-          </div>
+          {product.process && (
+            <div class="pd-field">
+              <strong>【生产工艺】</strong>
+              <p>{product.process}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【储存条件】</strong>
-            <p>{product.storage || '待补充'}</p>
-          </div>
+          {product.storage && (
+            <div class="pd-field">
+              <strong>【储存条件】</strong>
+              <p>{product.storage}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【保质期】</strong>
-            <p>{product.shelfLife || '待补充'}</p>
-          </div>
+          {product.shelfLife && (
+            <div class="pd-field">
+              <strong>【保质期】</strong>
+              <p>{product.shelfLife}</p>
+            </div>
+          )}
 
-          <div class="pd-field">
-            <strong>【应用领域】</strong>
-            <p>
-              {product.applications && product.applications.length > 0
-                ? product.applications.join('、')
-                : '待补充'}
-            </p>
-          </div>
+          {product.applications && product.applications.length > 0 && (
+            <div class="pd-field">
+              <strong>【应用领域】</strong>
+              <p>{product.applications.join('、')}</p>
+            </div>
+          )}
         </div>
       </div>
 
