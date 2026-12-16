@@ -1,9 +1,12 @@
 import type { APIRoute } from 'astro';
 import { allNews, newsCategories } from '../data/news';
-import { allProducts, categories } from '../data/products';
+import { allProducts, categories, getProductsByCategory, type CategoryKey } from '../data/products';
 import { escapeXml, fileUrl, pageUrl, siteOrigin } from '../lib/site';
 
 export const prerender = true;
+
+/** 与 ProductCatalog.astro / products/page/[page].astro 保持一致 */
+const PAGE_SIZE = 12;
 
 type SitemapEntry = {
   path: string;
@@ -24,22 +27,56 @@ const staticPages: SitemapEntry[] = [
   { path: '/sitemap/', changefreq: 'weekly', priority: '0.3' },
 ];
 
+/** 生成分页 URL（第 1 页已由 basePath 覆盖，从第 2 页开始） */
+function paginationEntries(
+  basePath: string,
+  totalItems: number,
+  changefreq: SitemapEntry['changefreq'] = 'weekly',
+  priority = '0.6',
+): SitemapEntry[] {
+  const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+  const entries: SitemapEntry[] = [];
+  for (let p = 2; p <= totalPages; p++) {
+    entries.push({
+      path: `${basePath}page/${p}/`,
+      changefreq,
+      priority,
+    });
+  }
+  return entries;
+}
+
 export const GET: APIRoute = ({ site }) => {
   const origin = siteOrigin(site);
 
   const entries: SitemapEntry[] = [
     ...staticPages,
+
+    // 产品分类首页
     ...categories.map((category) => ({
       path: `/products/${category.key}/`,
       changefreq: 'weekly' as const,
       priority: '0.85',
     })),
+
+    // 产品分类分页（原 sitemap 缺失的重要页面）
+    ...categories.flatMap((category) => {
+      const items = getProductsByCategory(category.key as CategoryKey);
+      return paginationEntries(`/products/${category.key}/`, items.length, 'weekly', '0.55');
+    }),
+
+    // 全部产品分页（原缺失的核心页面）
+    ...paginationEntries('/products/', allProducts.length, 'weekly', '0.65'),
+
+    // 单个产品页
     ...allProducts.map((product) => ({
       path: `/products/${product.slug}/`,
       changefreq: 'monthly' as const,
       priority: '0.7',
       image: { loc: fileUrl(origin, product.image), title: product.title },
     })),
+
+    // 新闻分类
     ...newsCategories
       .filter((category) => category.key !== 'all')
       .map((category) => ({
@@ -48,6 +85,8 @@ export const GET: APIRoute = ({ site }) => {
         priority: '0.65',
         lastmod: latestNews,
       })),
+
+    // 新闻文章
     ...allNews.map((article) => ({
       path: `/news/${article.slug}/`,
       changefreq: 'yearly' as const,
