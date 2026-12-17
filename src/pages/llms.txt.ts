@@ -40,7 +40,7 @@ Base URL: ${home}
 ${linkLine('首页', home, '企业介绍与核心产品')}
 ${linkLine('关于我们', about, '企业信息、质量管理与业务介绍')}
 ${linkLine('产品中心', products, '现有产品目录及产品详情')}
-${categories.map((c) => linkLine(c.label, pageUrl(origin, `/products/${c.key}/`), categoryMeta[c.key]?.intro)).join('\\n')}
+${categories.map((c) => linkLine(c.label, pageUrl(origin, `/products/${c.key}/`), categoryMeta[c.key]?.intro)).join('\n')}
 ${linkLine('中文采购知识中心', pageUrl(origin, '/knowledge/'), '植物原料选型、质量检测、COA 审核与供应商评估')}
 ${linkLine('新闻资讯', news, '行业知识、产品说明与企业动态')}
 ${linkLine('合作咨询', contact, '产品资料、样品、报价与技术沟通')}
