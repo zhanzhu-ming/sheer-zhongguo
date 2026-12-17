@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allProducts, categories, categoryHref } from '../../data/products';
+
+export const prerender = true;
+
+const faqs = [
+  {
+    question: '植物提取物的提取比例和标志性成分含量有什么区别？',
+    answer: '提取比例通常描述原料投入与提取物产出的关系，不能直接等同于某一标志性成分的实际含量。采购时应分别核对提取比例、标志性成分指标、检测方法和批次 COA，避免只用一个数字判断质量。',
+  },
+  {
+    question: '采购植物提取物时，COA 应该重点核对哪些内容？',
+    answer: '建议核对产品名称与规格、批号、生产或检验日期、检测项目、检测方法、质量限度、实测结果、单位及签发信息。还应确认 COA 对应实际交付批次，并与双方确认的产品规格书一致。',
+  },
+  {
+    question: 'HPLC 检测结果是否可以直接比较不同供应商的产品？',
+    answer: '不能只比较检测结果中的含量数字。还应确认样品前处理、色谱条件、对照品、计算方式、检测基准（如干基或现状）及质量标准是否一致；必要时可委托具备相应能力的第三方实验室复核。',
+  },
+  {
+    question: '如何评估植物提取物供应商的质量管理能力？',
+    answer: '可从质量管理体系、原料来源管理、生产过程控制、检验能力、批次追溯、异常处理、文件管理及样品验证等方面综合评估。证书应核对发证机构、认证范围和有效期，不能只看证书图片。',
+  },
+  {
+    question: '如何选择适合自身产品的原料规格？',
+    answer: '应结合终端产品类别、配方目标、工艺条件、法规要求、稳定性、感官要求和成本综合选择。对食品、保健食品、化妆品等不同用途，应分别核实原料身份、允许使用范围及适用标准。',
+  },
+  {
+    question: '询价或申请样品前，采购方最好准备哪些信息？',
+    answer: '建议准备产品名称、目标规格、预期用途、需要关注的检测指标、预计采购量、包装要求和目的产品类别。信息越明确，越有助于供应商判断是否匹配并提供对应技术资料。',
+  },
+];
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+<BaseLayout
+  title="植物原料采购与质量知识中心｜西安新维禾"
+  description="面向中国大陆 B2B 采购与研发人员，整理植物提取物规格选型、COA 审核、HPLC 检测、质量管理和供应商评估知识。"
+  keywords="植物提取物采购,植物原料COA,植物提取物检测,HPLC检测,植物提取物供应商审核,原料规格选型"
+  active="news"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '采购知识中心', path: '/knowledge/' },
+  ]}
+  jsonLd={[faqJsonLd]}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">SHEERHERB · KNOWLEDGE</span>
+          <h1>植物原料采购与质量知识中心</h1>
+          <p>面向中国大陆食品、营养健康及化妆品产业的采购、研发和质量人员。内容用于原料技术沟通参考，具体法规适用性与产品指标请按实际用途和正式文件核实。</p>
+        </div>
+      </div>
+
+      <div class="news-grid">
+        <a class="news-card" id="specification" href="#faq-specification">
+          <div class="news-copy"><small>规格选型</small><h2>看懂提取比例、含量与检测方法</h2><p>不要把提取比例直接当作有效成分含量；应核对指标定义、检测方法和批次数据。</p></div>
+        </a>
+        <a class="news-card" id="coa" href="#faq-coa">
+          <div class="news-copy"><small>质量检测</small><h2>植物原料 COA 审核要点</h2><p>核对批号、方法、限度、实测结果、单位和签发信息。</p></div>
+        </a>
+        <a class="news-card" id="supplier" href="#faq-supplier">
+          <div class="news-copy"><small>供应商评估</small><h2>建立供应商审核清单</h2><p>从质量体系、追溯、检验能力、样品验证和文件完整性综合判断。</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>采购与质量常见问题</h2>
+      <div class="pd-detail-body">
+        {faqs.map((faq, index) => (
+          <div class="pd-field" id={index === 0 ? 'faq-specification' : index === 1 ? 'faq-coa' : index === 3 ? 'faq-supplier' : undefined}>
+            <h3>{faq.question}</h3>
+            <p>{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>产品目录</h2>
+      <p>可从产品分类进入具体产品页面，查看现有产品介绍与技术参数。</p>
+      <div class="news-grid">
+        {categories.map((category) => (
+          <a class="news-card" href={categoryHref(category.key)}>
+            <div class="news-copy"><h3>{category.label}</h3><p>查看该类别下的产品目录与详细信息。</p><span class="text-link">浏览产品 →</span></div>
+          </a>
+        ))}
+      </div>
+      <p>当前产品库包含 {allProducts.length} 个产品条目；页面参数为产品资料展示，实际供货规格及批次指标以正式技术文件和 COA 为准。</p>
+      <a class="btn btn-primary" href="/contact/">提交采购咨询</a>
+    </div>
+  </section>
+</BaseLayout>
