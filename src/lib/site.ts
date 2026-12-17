@@ -7,7 +7,7 @@ export const SITE = {
   legalName: '西安新维禾有机生物科技有限公司',
   brand: 'SHEERHERB',
   shortName: '西安新维禾',
-  tagline: '脂质体与天然植物营养原料',
+  tagline: '植物提取物、脂质体与天然营养原料',
   description:
     '西安新维禾（SHEERHERB）专注脂质体原料、脂质体维生素C、天然植物提取物、果蔬粉及植物蛋白的研发与供应，为营养保健、功能食品及化妆品企业提供原料与定制开发服务。',
   defaultTitle: '西安新维禾｜脂质体原料、植物提取物与果蔬粉厂家',

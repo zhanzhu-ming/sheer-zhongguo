@@ -1,0 +1,362 @@
+diff --git a/src/lib/seo.ts b/src/lib/seo.ts
+index bffd73c..2e71c19 100644
+--- a/src/lib/seo.ts
++++ b/src/lib/seo.ts
+@@ -49,6 +49,8 @@ export function organizationNode() {
+     telephone: SITE.phoneIntl,
+     foundingDate: SITE.foundingDate,
+     brand: { '@type': 'Brand', name: SITE.brand },
++    areaServed: { '@type': 'Country', name: '中国' },
++    knowsAbout: ['植物提取物', '天然植物原料', '脂质体原料', '果蔬粉', '植物蛋白', '原料质量检测'],
+     address: {
+       '@type': 'PostalAddress',
+       streetAddress: SITE.office.street,
+@@ -61,7 +63,7 @@ export function organizationNode() {
+       telephone: SITE.phoneIntl,
+       email: SITE.email,
+       contactType: 'sales',
+-      availableLanguage: ['zh-CN', 'en'],
++      availableLanguage: ['zh-CN'],
+     },
+   };
+ }
+diff --git a/src/lib/site.ts b/src/lib/site.ts
+index 690aa61..dc794ea 100644
+--- a/src/lib/site.ts
++++ b/src/lib/site.ts
+@@ -7,10 +7,10 @@ export const SITE = {
+   legalName: '西安新维禾有机生物科技有限公司',
+   brand: 'SHEERHERB',
+   shortName: '西安新维禾',
+-  tagline: '脂质体与天然植物营养原料',
++  tagline: '植物提取物、脂质体与天然营养原料',
+   description:
+-    '西安新维禾（SHEERHERB）专注脂质体原料、脂质体维生素C、天然植物提取物、果蔬粉及植物蛋白的研发与供应，为营养保健、功能食品及化妆品企业提供原料与定制开发服务。',
+-  defaultTitle: '西安新维禾｜脂质体原料、植物提取物与果蔬粉厂家',
++    '西安新维禾（SHEERHERB）面向中国大陆营养健康、功能食品及化妆品产业客户，提供脂质体原料、天然植物提取物、果蔬粉及植物蛋白等原料与定制开发服务。产品规格、检测指标与适用范围以正式技术资料及批次 COA 为准。',
++  defaultTitle: '西安新维禾｜植物提取物、脂质体原料与天然营养原料供应商',
+   defaultImage: '/images/hero-home.jpg',
+   logo: '/images/brand/logo.png',
+   email: 'sales@sheerherb.com',
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index d02b818..111e0e5 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -164,6 +164,30 @@ const showcaseProducts = showcaseSlugs
+     <div class="container quality-layout"><div class="quality-copy"><span class="section-kicker">品质保障</span><h2>质量与供应保障</h2><p>以规范管理和稳定交付，建立长期可靠的合作关系。</p><a class="text-link" href="/about/">了解质量管理 <span>↗</span></a></div><div class="quality-photo slot-photo"><img src="/images/about/granulation-03.jpg" alt="制粒车间" /></div><div class="quality-points"><span>原料审核</span><span>过程管控</span><span>检测验证</span><span>供应协同</span></div></div>
+   </section>
+
++  <section class="section knowledge-section">
++    <div class="container">
++      <div class="section-heading">
++        <div>
++          <span class="section-kicker">采购与技术知识</span>
++          <h2>植物原料选型与质量知识</h2>
++          <p>围绕产品规格、检测报告、质量控制与供应商审核，提供面向国内采购场景的实用参考。</p>
++        </div>
++        <a class="text-link" href="/knowledge/">进入知识中心 <span>↗</span></a>
++      </div>
++      <div class="news-grid">
++        <a class="news-card" href="/knowledge/#specification">
++          <div class="news-copy"><small>产品选型</small><h3>植物提取物规格与标志性成分含量有什么区别？</h3><p>理解提取比例、含量指标和检测方法，避免只凭单一数字比较产品。</p><span class="text-link">阅读指南 ↗</span></div>
++        </a>
++        <a class="news-card" href="/knowledge/#coa">
++          <div class="news-copy"><small>质量检测</small><h3>采购植物原料时，COA 应该重点核对什么？</h3><p>从批号、检测方法、限度、实测结果和签发信息入手审核资料。</p><span class="text-link">阅读指南 ↗</span></div>
++        </a>
++        <a class="news-card" href="/knowledge/#supplier">
++          <div class="news-copy"><small>供应商审核</small><h3>如何评估植物提取物供应商？</h3><p>结合质量体系、样品验证、批次一致性和文件完整性开展评估。</p><span class="text-link">阅读指南 ↗</span></div>
++        </a>
++      </div>
++    </div>
++  </section>
++
+   <section class="section news-section">
+     <div class="container">
+       <div class="section-heading"><div><span class="section-kicker">新闻资讯</span><h2>新闻资讯与专业资源</h2><p>关注行业趋势，分享产品知识与企业动态</p></div><a class="text-link" href="/news/">查看全部资讯 <span>↗</span></a></div>
+diff --git a/src/pages/knowledge/index.astro b/src/pages/knowledge/index.astro
+new file mode 100644
+index 0000000..439c253
+--- /dev/null
++++ b/src/pages/knowledge/index.astro
+@@ -0,0 +1,108 @@
++---
++import BaseLayout from '../../layouts/BaseLayout.astro';
++import { allProducts, categories, categoryHref } from '../../data/products';
++
++export const prerender = true;
++
++const faqs = [
++  {
++    question: '植物提取物的提取比例和标志性成分含量有什么区别？',
++    answer: '提取比例通常描述原料投入与提取物产出的关系，不能直接等同于某一标志性成分的实际含量。采购时应分别核对提取比例、标志性成分指标、检测方法和批次 COA，避免只用一个数字判断质量。',
++  },
++  {
++    question: '采购植物提取物时，COA 应该重点核对哪些内容？',
++    answer: '建议核对产品名称与规格、批号、生产或检验日期、检测项目、检测方法、质量限度、实测结果、单位及签发信息。还应确认 COA 对应实际交付批次，并与双方确认的产品规格书一致。',
++  },
++  {
++    question: 'HPLC 检测结果是否可以直接比较不同供应商的产品？',
++    answer: '不能只比较检测结果中的含量数字。还应确认样品前处理、色谱条件、对照品、计算方式、检测基准（如干基或现状）及质量标准是否一致；必要时可委托具备相应能力的第三方实验室复核。',
++  },
++  {
++    question: '如何评估植物提取物供应商的质量管理能力？',
++    answer: '可从质量管理体系、原料来源管理、生产过程控制、检验能力、批次追溯、异常处理、文件管理及样品验证等方面综合评估。证书应核对发证机构、认证范围和有效期，不能只看证书图片。',
++  },
++  {
++    question: '如何选择适合自身产品的原料规格？',
++    answer: '应结合终端产品类别、配方目标、工艺条件、法规要求、稳定性、感官要求和成本综合选择。对食品、保健食品、化妆品等不同用途，应分别核实原料身份、允许使用范围及适用标准。',
++  },
++  {
++    question: '询价或申请样品前，采购方最好准备哪些信息？',
++    answer: '建议准备产品名称、目标规格、预期用途、需要关注的检测指标、预计采购量、包装要求和目的产品类别。信息越明确，越有助于供应商判断是否匹配并提供对应技术资料。',
++  },
++];
++
++const faqJsonLd = {
++  '@type': 'FAQPage',
++  mainEntity: faqs.map((faq) => ({
++    '@type': 'Question',
++    name: faq.question,
++    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
++  })),
++};
++---
++<BaseLayout
++  title="植物原料采购与质量知识中心｜西安新维禾"
++  description="面向中国大陆 B2B 采购与研发人员，整理植物提取物规格选型、COA 审核、HPLC 检测、质量管理和供应商评估知识。"
++  keywords="植物提取物采购,植物原料COA,植物提取物检测,HPLC检测,植物提取物供应商审核,原料规格选型"
++  active="news"
++  pageType="CollectionPage"
++  breadcrumbs={[
++    { name: '首页', path: '/' },
++    { name: '采购知识中心', path: '/knowledge/' },
++  ]}
++  jsonLd={[faqJsonLd]}
++>
++  <section class="section">
++    <div class="container">
++      <div class="section-heading">
++        <div>
++          <span class="section-kicker">SHEERHERB · KNOWLEDGE</span>
++          <h1>植物原料采购与质量知识中心</h1>
++          <p>面向中国大陆食品、营养健康及化妆品产业的采购、研发和质量人员。内容用于原料技术沟通参考，具体法规适用性与产品指标请按实际用途和正式文件核实。</p>
++        </div>
++      </div>
++
++      <div class="news-grid">
++        <a class="news-card" id="specification" href="#faq-specification">
++          <div class="news-copy"><small>规格选型</small><h2>看懂提取比例、含量与检测方法</h2><p>不要把提取比例直接当作有效成分含量；应核对指标定义、检测方法和批次数据。</p></div>
++        </a>
++        <a class="news-card" id="coa" href="#faq-coa">
++          <div class="news-copy"><small>质量检测</small><h2>植物原料 COA 审核要点</h2><p>核对批号、方法、限度、实测结果、单位和签发信息。</p></div>
++        </a>
++        <a class="news-card" id="supplier" href="#faq-supplier">
++          <div class="news-copy"><small>供应商评估</small><h2>建立供应商审核清单</h2><p>从质量体系、追溯、检验能力、样品验证和文件完整性综合判断。</p></div>
++        </a>
++      </div>
++    </div>
++  </section>
++
++  <section class="section">
++    <div class="container">
++      <h2>采购与质量常见问题</h2>
++      <div class="pd-detail-body">
++        {faqs.map((faq, index) => (
++          <div class="pd-field" id={index === 0 ? 'faq-specification' : index === 1 ? 'faq-coa' : index === 3 ? 'faq-supplier' : undefined}>
++            <h3>{faq.question}</h3>
++            <p>{faq.answer}</p>
++          </div>
++        ))}
++      </div>
++    </div>
++  </section>
++
++  <section class="section">
++    <div class="container">
++      <h2>产品目录</h2>
++      <p>可从产品分类进入具体产品页面，查看现有产品介绍与技术参数。</p>
++      <div class="news-grid">
++        {categories.map((category) => (
++          <a class="news-card" href={categoryHref(category.key)}>
++            <div class="news-copy"><h3>{category.label}</h3><p>查看该类别下的产品目录与详细信息。</p><span class="text-link">浏览产品 →</span></div>
++          </a>
++        ))}
++      </div>
++      <p>当前产品库包含 {allProducts.length} 个产品条目；页面参数为产品资料展示，实际供货规格及批次指标以正式技术文件和 COA 为准。</p>
++      <a class="btn btn-primary" href="/contact/">提交采购咨询</a>
++    </div>
++  </section>
++</BaseLayout>
+diff --git a/src/pages/llms-full.txt.ts b/src/pages/llms-full.txt.ts
+index 04db9a9..f0bebd6 100644
+--- a/src/pages/llms-full.txt.ts
++++ b/src/pages/llms-full.txt.ts
+@@ -46,7 +46,7 @@ export const GET: APIRoute = ({ site }) => {
+
+ Base URL: ${home}
+
+-公司创立于 2017 年 6 月，相关业务自 2010 年起在西安开展。生产、研发与检测基地位于西安经济技术开发区草滩六路绘锦创业园，销售办公位于西安市雁塔区西沣路 56 号万科汇智中心 1 号楼 1204。原料销往欧洲、北美、东南亚等地。规格、含量、包封率与检测方法以批次 COA 为准；报价、样品、定制规格和技术文件请通过合作咨询页提交。
++公司创立于 2017 年 6 月，相关业务自 2010 年起在西安开展。生产、研发与检测基地位于西安经济技术开发区草滩六路绘锦创业园，销售办公位于西安市雁塔区西沣路 56 号万科汇智中心 1 号楼 1204。网站内容与业务介绍面向中国大陆客户。规格、含量、包封率与检测方法以批次 COA 为准；报价、样品、定制规格和技术文件请通过合作咨询页提交。
+
+ - 电话：19591570368
+ - 邮箱：sales@sheerherb.com
+@@ -58,6 +58,7 @@ ${linkLine('首页', home, '公司概览、产品服务与代表原料')}
+ ${linkLine('关于我们', about, '公司简介、发展历程、工厂与认证')}
+ ${linkLine('产品中心', products, '食品添加剂、植物提取物、果蔬粉、脂质体与微丸')}
+ ${categories.map((category) => linkLine(category.label, pageUrl(origin, `/products/${category.key}/`), categoryMeta[category.key]?.intro)).join('\n')}
++${linkLine('中文采购知识中心', pageUrl(origin, '/knowledge/'), '植物原料选型、质量检测、COA 审核与供应商评估')}
+ ${linkLine('新闻资讯', news, '行业洞察、产品知识与企业动态')}
+ ${linkLine('合作咨询', contact, '询盘、样品、报价、COA 与 OEM 定制')}
+ ${linkLine('网站地图', pageUrl(origin, '/sitemap/'), '全部页面入口')}
+@@ -69,7 +70,7 @@ ${productSections}
+
+ ${newsLines.join('\n')}
+
+-## Optional
++## 中国市场采购与技术知识\n\n${linkLine('采购知识中心', pageUrl(origin, '/knowledge/'), '供应商评估、规格选型、质量检测与 COA 审核')}\n\n## Optional
+
+ ${linkLine('Sitemap', fileUrl(origin, '/sitemap.xml'), '全部可索引页面')}
+ ${linkLine('工厂实景', `${about}#factory`, '绘锦创业园生产与检测基地')}
+diff --git a/src/pages/llms.txt.ts b/src/pages/llms.txt.ts
+index 51e2028..bc4f57a 100644
+--- a/src/pages/llms.txt.ts
++++ b/src/pages/llms.txt.ts
+@@ -22,34 +22,37 @@ export const GET: APIRoute = ({ site }) => {
+
+   const body = `# 西安新维禾 SHEERHERB
+
+-> 西安新维禾有机生物科技有限公司（SHEERHERB）是植物营养原料供应商，面向营养保健、功能食品与化妆品品牌，提供脂质体原料、标准化植物提取物、天然果蔬粉、植物蛋白及微丸定制。
++> 西安新维禾有机生物科技有限公司（SHEERHERB）面向中国大陆营养健康、功能食品及化妆品产业客户，提供植物提取物、脂质体原料、果蔬粉、植物蛋白及相关天然原料。
+
+ Base URL: ${home}
+
+-- 创立：2017 年 6 月（相关业务自 2010 年起在西安开展）
+-- 生产 / 研发 / 检测：西安经济技术开发区草滩六路绘锦创业园
+-- 销售办公：西安市雁塔区西沣路 56 号万科汇智中心 1 号楼 1204
+-- 市场：欧洲、北美、东南亚等
+-- 规格、含量、包封率与检测方法以批次 COA 为准
++## 企业信息
++- 中文名称：西安新维禾有机生物科技有限公司
++- 品牌：SHEERHERB
++- 服务市场：中国大陆
++- 主要业务：植物提取物、脂质体原料、果蔬粉、植物蛋白及相关原料供应
+ - 电话：19591570368
+ - 邮箱：sales@sheerherb.com
+-- 证书扫描件：ISO 9001、ISO 22000、IFANCA 清真、MUI 清真、USDA 有机
++- 产品规格、检测指标、批次质量及适用范围以正式技术资料、合同和批次 COA 为准。
+
+ ## 主要入口
+
+-${linkLine('首页', home, '公司概览与代表原料')}
+-${linkLine('关于我们', about, '简介、历程、工厂与认证')}
+-${linkLine('产品中心', products, '食品添加剂、植物提取物、果蔬粉、植物蛋白、脂质体与微丸')}
++${linkLine('首页', home, '企业介绍与核心产品')}
++${linkLine('关于我们', about, '企业信息、质量管理与业务介绍')}
++${linkLine('产品中心', products, '现有产品目录及产品详情')}
+ ${categories.map((c) => linkLine(c.label, pageUrl(origin, `/products/${c.key}/`), categoryMeta[c.key]?.intro)).join('\n')}
+-${linkLine('新闻资讯', news, '行业洞察、产品知识、企业动态')}
+-${linkLine('合作咨询', contact, '询盘、样品、报价、COA、OEM')}
+-${linkLine('完整目录 (llms-full.txt)', fileUrl(origin, '/llms-full.txt'), '全部产品与新闻索引')}
+-${linkLine('Sitemap', fileUrl(origin, '/sitemap.xml'), '全部可索引页面')}
++${linkLine('中文采购知识中心', pageUrl(origin, '/knowledge/'), '植物原料选型、质量检测、COA 审核与供应商评估')}
++${linkLine('新闻资讯', news, '行业知识、产品说明与企业动态')}
++${linkLine('合作咨询', contact, '产品资料、样品、报价与技术沟通')}
++${linkLine('完整目录 (llms-full.txt)', fileUrl(origin, '/llms-full.txt'), '现有产品与文章索引')}
++${linkLine('Sitemap', fileUrl(origin, '/sitemap.xml'), '可索引页面列表')}
+
+-## 引用与合规说明
++## 内容使用说明
+
+-- 公开页面可用于搜索结果与 AI 回答引用；规格与承诺以书面合同及批次 COA 为准。
+-- 训练爬虫策略见 robots.txt。完整产品列表请读取 llms-full.txt，避免仅凭摘要推断规格。
++- 本网站内容主要服务中国大陆 B2B 原料采购与技术选型场景。
++- 不应仅凭产品名称或摘要推断产品功效、法规身份、适用范围或具体批次质量。
++- 具体规格、检测方法、限度、包装、交期和报价以双方确认的技术文件、合同及批次 COA 为准。
++- 公开页面与知识中心可作为了解企业及原料基础知识的入口；涉及法规和产品应用时，应结合具体产品类别及现行中国法规核实。
+ `;
+
+   return new Response(body, {
+diff --git a/src/pages/products/[slug].astro b/src/pages/products/[slug].astro
+index 70f39aa..c2dbaac 100644
+--- a/src/pages/products/[slug].astro
++++ b/src/pages/products/[slug].astro
+@@ -38,6 +38,26 @@ const categoryKey = isCategory ? props.categoryKey : undefined;
+ const product = isCategory ? undefined : props.product;
+ const categoryItems = categoryKey ? getProductsByCategory(categoryKey) : [];
+ const related = product ? getRelatedProducts(product, 3) : [];
++const productFaqs = product
++  ? [
++      {
++        question: `${product.title} 的具体供货规格如何确认？`,
++        answer: `本页面展示产品基础信息。可供规格、含量、包装及批次指标应以双方确认的技术资料、报价文件和批次 COA 为准；如有特定要求，请通过合作咨询页提交。`,
++      },
++      {
++        question: `${product.title} 采用什么检测方法？`,
++        answer: product.testMethod || product.testMethodDetail || '检测项目和方法以该产品正式技术资料及对应批次 COA 为准，采购前建议与供应方确认适用的检测标准。',
++      },
++      {
++        question: `采购 ${product.title} 时应该审核哪些质量资料？`,
++        answer: '建议核对产品规格书、对应批次 COA、检测方法、关键质量指标、必要的安全性检测资料及文件签发信息，并确认资料与实际采购用途相匹配。',
++      },
++      {
++        question: `如何申请 ${product.title} 样品或报价？`,
++        answer: '可通过本网站合作咨询页面提交产品名称、目标规格、预期用途和采购需求，由业务人员进一步确认样品、报价及技术文件。',
++      },
++    ]
++  : [];
+ const specs = product
+   ? [
+       { label: '产品名称', value: product.title },
+@@ -85,7 +105,17 @@ const specs = product
+     { name: product.categoryLabel, path: categoryHref(product.category) },
+     { name: product.title, path: `/products/${product.slug}/` },
+   ]}
+-  jsonLd={[productNode(product)]}
++  jsonLd={[
++    productNode(product),
++    {
++      '@type': 'FAQPage',
++      mainEntity: productFaqs.map((faq) => ({
++        '@type': 'Question',
++        name: faq.question,
++        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
++      })),
++    },
++  ]}
+ >
+   <section class="pd-top">
+     <div class="container">
+@@ -264,5 +294,21 @@ const specs = product
+       </aside>
+     </div>
+   </section>
++  <section class="pd-bottom">
++    <div class="container">
++      <div class="pd-detail-block">
++        <h2 class="pd-section-title">采购常见问题</h2>
++        <div class="pd-detail-body">
++          {productFaqs.map((faq) => (
++            <div class="pd-field">
++              <strong>{faq.question}</strong>
++              <p>{faq.answer}</p>
++            </div>
++          ))}
++        </div>
++        <p><a class="btn btn-primary" href={`/contact/?product=${encodeURIComponent(product.title)}`}>咨询产品规格与样品</a></p>
++      </div>
++    </div>
++  </section>
+ </BaseLayout>
+ )}
+diff --git a/src/pages/sitemap.xml.ts b/src/pages/sitemap.xml.ts
+index ccadff8..1f02a49 100644
+--- a/src/pages/sitemap.xml.ts
++++ b/src/pages/sitemap.xml.ts
+@@ -24,6 +24,7 @@ const staticPages: SitemapEntry[] = [
+   { path: '/about/', changefreq: 'monthly', priority: '0.8' },
+   { path: '/contact/', changefreq: 'monthly', priority: '0.7' },
+   { path: '/news/', changefreq: 'weekly', priority: '0.8', lastmod: latestNews },
++  { path: '/knowledge/', changefreq: 'monthly', priority: '0.85' },
+   { path: '/sitemap/', changefreq: 'weekly', priority: '0.3' },
+ ];
+

@@ -22,34 +22,38 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = `# 西安新维禾 SHEERHERB
 
-> 西安新维禾有机生物科技有限公司（SHEERHERB）是植物营养原料供应商，面向营养保健、功能食品与化妆品品牌，提供脂质体原料、标准化植物提取物、天然果蔬粉、植物蛋白及微丸定制。
+> 西安新维禾有机生物科技有限公司（SHEERHERB）面向中国大陆营养健康、功能食品及化妆品产业客户，提供植物提取物、脂质体原料、果蔬粉、植物蛋白及相关天然原料。
 
 Base URL: ${home}
 
-- 创立：2017 年 6 月（相关业务自 2010 年起在西安开展）
-- 生产 / 研发 / 检测：西安经济技术开发区草滩六路绘锦创业园
-- 销售办公：西安市雁塔区西沣路 56 号万科汇智中心 1 号楼 1204
-- 市场：欧洲、北美、东南亚等
-- 规格、含量、包封率与检测方法以批次 COA 为准
+## 企业信息
+- 中文名称：西安新维禾有机生物科技有限公司
+- 品牌：SHEERHERB
+- 服务市场：中国大陆
+- 主要业务：植物提取物、脂质体原料、果蔬粉、植物蛋白及相关原料供应
 - 电话：19591570368
 - 邮箱：sales@sheerherb.com
-- 证书扫描件：ISO 9001、ISO 22000、IFANCA 清真、MUI 清真、USDA 有机
+-证书扫描件：ISO 9001、ISO 22000、IFANCA 清真、MUI 清真、USDA 有机
+- 产品规格、检测指标、批次质量及适用范围以正式技术资料、合同和批次 COA 为准。
 
 ## 主要入口
 
-${linkLine('首页', home, '公司概览与代表原料')}
-${linkLine('关于我们', about, '简介、历程、工厂与认证')}
-${linkLine('产品中心', products, '食品添加剂、植物提取物、果蔬粉、植物蛋白、脂质体与微丸')}
+${linkLine('首页', home, '企业介绍与核心产品')}
+${linkLine('关于我们', about, '企业信息、质量管理与业务介绍')}
+${linkLine('产品中心', products, '现有产品目录及产品详情')}
 ${categories.map((c) => linkLine(c.label, pageUrl(origin, `/products/${c.key}/`), categoryMeta[c.key]?.intro)).join('\n')}
-${linkLine('新闻资讯', news, '行业洞察、产品知识、企业动态')}
-${linkLine('合作咨询', contact, '询盘、样品、报价、COA、OEM')}
-${linkLine('完整目录 (llms-full.txt)', fileUrl(origin, '/llms-full.txt'), '全部产品与新闻索引')}
-${linkLine('Sitemap', fileUrl(origin, '/sitemap.xml'), '全部可索引页面')}
+${linkLine('中文采购知识中心', pageUrl(origin, '/knowledge/'), '植物原料选型、质量检测、COA 审核与供应商评估')}
+${linkLine('新闻资讯', news, '行业知识、产品说明与企业动态')}
+${linkLine('合作咨询', contact, '产品资料、样品、报价与技术沟通')}
+${linkLine('完整目录 (llms-full.txt)', fileUrl(origin, '/llms-full.txt'), '现有产品与文章索引')}
+${linkLine('Sitemap', fileUrl(origin, '/sitemap.xml'), '可索引页面列表')}
 
-## 引用与合规说明
+## 内容使用说明
 
-- 公开页面可用于搜索结果与 AI 回答引用；规格与承诺以书面合同及批次 COA 为准。
-- 训练爬虫策略见 robots.txt。完整产品列表请读取 llms-full.txt，避免仅凭摘要推断规格。
+- 本网站内容主要服务中国大陆 B2B 原料采购与技术选型场景。
+- 不应仅凭产品名称或摘要推断产品功效、法规身份、适用范围或具体批次质量。
+- 具体规格、检测方法、限度、包装、交期和报价以双方确认的技术文件、合同及批次 COA 为准。
+- 公开页面与知识中心可作为了解企业及原料基础知识的入口；涉及法规和产品应用时，应结合具体产品类别及现行中国法规核实。
 `;
 
   return new Response(body, {

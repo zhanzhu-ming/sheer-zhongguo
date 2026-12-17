@@ -49,6 +49,8 @@ export function organizationNode() {
     telephone: SITE.phoneIntl,
     foundingDate: SITE.foundingDate,
     brand: { '@type': 'Brand', name: SITE.brand },
+    areaServed: { '@type': 'Country', name: '中国' },
+    knowsAbout: ['植物提取物', '天然植物原料', '脂质体原料', '果蔬粉', '植物蛋白', '原料质量检测'],
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE.office.street,
@@ -61,7 +63,7 @@ export function organizationNode() {
       telephone: SITE.phoneIntl,
       email: SITE.email,
       contactType: 'sales',
-      availableLanguage: ['zh-CN', 'en'],
+      availableLanguage: ['zh-CN'],
     },
   };
 }
