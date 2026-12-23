@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="能力阶梯：提取车间，制剂与载体，批次文件。含量战在提取到边界，差异化在后面两级">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="能力阶梯：提取车间，制剂与载体，批次文件。含量规格在第一级，剂型路径在后两级">
   <rect width="1600" height="900" fill="#f4f7f1"/>
   <text x="64" y="72" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="700" fill="#1e5c3a">制剂能力的三级阶梯</text>
   <text x="64" y="112" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#66786c">提取车间 → 制剂 / 载体 → 批次文件</text>
@@ -25,11 +25,11 @@
 
   <line x1="724" y1="651" x2="1088" y2="651" stroke="#c5d4c6" stroke-width="1.5"/>
   <rect x="1088" y="600" width="448" height="102" rx="12" fill="#ffffff" stroke="#e5ebe2"/>
-  <text x="1116" y="648" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#8a5a2a">含量战在这里到边界</text>
-  <text x="1116" y="678" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#66786c">再往上加含量，空间已经很小</text>
+  <text x="1116" y="648" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#8a5a2a">含量规格写在这一级</text>
+  <text x="1116" y="678" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#66786c">方法、窗口和这一批的检测</text>
 
   <rect x="1088" y="168" width="448" height="354" rx="16" fill="#1e5c3a"/>
-  <text x="1124" y="250" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#ffffff">差异化在这里</text>
+  <text x="1124" y="250" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="32" font-weight="700" fill="#ffffff">剂型路径写在这里</text>
   <text x="1124" y="330" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#d7ead8">制剂 / 载体：做成下游接得住的形态</text>
   <text x="1124" y="372" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#d7ead8">批次文件：这一批能够被核对</text>
   <text x="1124" y="450" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#b7d4b4">证书墙看起来一样，拉不开差距。</text>
