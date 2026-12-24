@@ -9,6 +9,7 @@ import {
   inquiryHref,
   newsCategories,
   newsCategoryHref,
+  sliceNewsPage,
   type NewsArticle,
   type NewsCategory,
 } from '../../data/news';
@@ -67,10 +68,12 @@ const contactHref = article ? inquiryHref(article) : '/contact/';
     { name: categoryLabel, path: newsCategoryHref(category) },
   ]}
   jsonLd={[
-    itemListNode(categoryItems.map((item) => ({ name: item.title, path: `/news/${item.slug}/` }))),
+    itemListNode(
+      sliceNewsPage(categoryItems, 1).items.map((item) => ({ name: item.title, path: `/news/${item.slug}/` })),
+    ),
   ]}
 >
-  <NewsBoard category={category} />
+  <NewsBoard category={category} page={1} />
 </BaseLayout>
 ) : article && (
 <BaseLayout

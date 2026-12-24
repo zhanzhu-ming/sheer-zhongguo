@@ -9288,6 +9288,27 @@ export function newsCategoryHref(key: NewsCategory | 'all') {
   return key === 'all' ? '/news/' : `/news/${key}/`;
 }
 
+/** 资讯列表每页篇数。分页路由和 sitemap 与此保持一致。 */
+export const NEWS_PAGE_SIZE = 8;
+
+export function newsListHref(category: NewsCategory | 'all', page = 1) {
+  const base = newsCategoryHref(category);
+  return page <= 1 ? base : `${base}page/${page}/`;
+}
+
+export function sliceNewsPage(items: NewsArticle[], page = 1) {
+  const total = items.length;
+  const totalPages = Math.max(1, Math.ceil(total / NEWS_PAGE_SIZE));
+  const currentPage = Math.min(Math.max(1, page), totalPages);
+  const start = (currentPage - 1) * NEWS_PAGE_SIZE;
+  return {
+    items: items.slice(start, start + NEWS_PAGE_SIZE),
+    total,
+    totalPages,
+    currentPage,
+  };
+}
+
 export function getNewsByCategory(category: NewsCategory) {
   return allNews.filter((item) => item.category === category);
 }

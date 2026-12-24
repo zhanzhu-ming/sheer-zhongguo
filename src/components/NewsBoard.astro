@@ -4,21 +4,57 @@ import {
   formatNewsDate,
   getNewsByCategory,
   newsCategories,
-  newsCategoryHref,
+  newsListHref,
+  sliceNewsPage,
   type NewsCategory,
 } from '../data/news';
 import { newsCategoryCopy } from '../lib/seo';
 
 type Props = {
   category?: NewsCategory | 'all';
+  /** 当前页码，从 1 开始 */
+  page?: number;
 };
 
-const { category = 'all' } = Astro.props;
-const items = category === 'all' ? allNews : getNewsByCategory(category);
+const { category = 'all', page = 1 } = Astro.props;
+const allItems = category === 'all' ? allNews : getNewsByCategory(category);
+const { items, total, totalPages, currentPage } = sliceNewsPage(allItems, page);
 const current = newsCategories.find((item) => item.key === category);
 const heading = current && current.key !== 'all' ? current.label : '新闻资讯';
 const subtitle =
   category === 'all' ? '行业洞察 · 产品知识 · 企业动态' : newsCategoryCopy[category].intro;
+
+/** 生成最多约 10 个可见页码，其余用省略号折叠 */
+function buildPageList(current: number, pages: number): (number | 'ellipsis')[] {
+  if (pages <= 10) {
+    return Array.from({ length: pages }, (_, i) => i + 1);
+  }
+  const set = new Set<number>();
+  set.add(1);
+  set.add(pages);
+  for (let i = current - 2; i <= current + 2; i++) {
+    if (i >= 1 && i <= pages) set.add(i);
+  }
+  if (current <= 4) {
+    for (let i = 1; i <= 7; i++) set.add(i);
+  }
+  if (current >= pages - 3) {
+    for (let i = pages - 6; i <= pages; i++) {
+      if (i >= 1) set.add(i);
+    }
+  }
+  const sorted = [...set].sort((a, b) => a - b);
+  const result: (number | 'ellipsis')[] = [];
+  let prev = 0;
+  for (const p of sorted) {
+    if (prev && p - prev > 1) result.push('ellipsis');
+    result.push(p);
+    prev = p;
+  }
+  return result;
+}
+
+const pageList = buildPageList(currentPage, totalPages);
 ---
 
 <section class="products-hero">
@@ -49,7 +85,7 @@ const subtitle =
     <nav class="product-cat-tabs" aria-label="资讯分类">
       {newsCategories.map((cat) => (
         <a
-          href={newsCategoryHref(cat.key)}
+          href={newsListHref(cat.key, 1)}
           class:list={['cat-tab', { active: cat.key === category }]}
         >
           {cat.label}
@@ -75,6 +111,36 @@ const subtitle =
     </div>
 
     {items.length === 0 && <p class="news-empty">这个分类暂时没有文章。</p>}
+
+    {totalPages > 1 && (
+      <nav class="product-pagination" aria-label="资讯分页">
+        {currentPage > 1 ? (
+          <a class="page-btn" href={newsListHref(category, currentPage - 1)}>上一页</a>
+        ) : (
+          <span class="page-btn disabled">上一页</span>
+        )}
+
+        {pageList.map((p) =>
+          p === 'ellipsis' ? (
+            <span class="page-ellipsis" aria-hidden="true">…</span>
+          ) : p === currentPage ? (
+            <span class="page-num active" aria-current="page">{p}</span>
+          ) : (
+            <a class="page-num" href={newsListHref(category, p)}>{p}</a>
+          )
+        )}
+
+        {currentPage < totalPages ? (
+          <a class="page-btn" href={newsListHref(category, currentPage + 1)}>下一页</a>
+        ) : (
+          <span class="page-btn disabled">下一页</span>
+        )}
+      </nav>
+    )}
+
+    {total > items.length && (
+      <p class="news-page-status">当前第 {currentPage}/{totalPages} 页，共 {total} 篇文章。</p>
+    )}
 
     <div class="news-cta-row">
       <div>
@@ -161,6 +227,55 @@ const subtitle =
   .news-empty {
     margin: 12px 0 0;
     color: #718077;
+  }
+  .product-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 36px;
+  }
+  .page-ellipsis {
+    min-width: 28px;
+    text-align: center;
+    color: var(--color-muted, #6b7280);
+    user-select: none;
+  }
+  .page-btn,
+  .page-num {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid #dce7d9;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3f7649;
+    background: #fff;
+    transition: 0.2s;
+  }
+  .page-btn:hover,
+  .page-num:hover {
+    background: #edf4eb;
+  }
+  .page-num.active {
+    background: var(--green, #24583d);
+    border-color: var(--green, #24583d);
+    color: #fff;
+  }
+  .page-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .news-page-status {
+    margin: 16px 0 0;
+    text-align: center;
+    color: #718077;
+    font-size: 13px;
   }
   .news-cta-row {
     margin-top: 36px;

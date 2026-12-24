@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { allNews, newsCategories } from '../data/news';
+import { allNews, getNewsByCategory, NEWS_PAGE_SIZE, newsCategories, type NewsCategory } from '../data/news';
 import { allProducts, categories, getProductsByCategory, type CategoryKey } from '../data/products';
 import { escapeXml, fileUrl, pageUrl, siteOrigin } from '../lib/site';
 
@@ -34,8 +34,9 @@ function paginationEntries(
   totalItems: number,
   changefreq: SitemapEntry['changefreq'] = 'weekly',
   priority = '0.6',
+  pageSize = PAGE_SIZE,
 ): SitemapEntry[] {
-  const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const entries: SitemapEntry[] = [];
   for (let p = 2; p <= totalPages; p++) {
     entries.push({
@@ -86,6 +87,22 @@ export const GET: APIRoute = ({ site }) => {
         priority: '0.65',
         lastmod: latestNews,
       })),
+
+    // 全部资讯分页
+    ...paginationEntries('/news/', allNews.length, 'weekly', '0.6', NEWS_PAGE_SIZE),
+
+    // 资讯分类分页
+    ...newsCategories
+      .filter((category) => category.key !== 'all')
+      .flatMap((category) =>
+        paginationEntries(
+          `/news/${category.key}/`,
+          getNewsByCategory(category.key as NewsCategory).length,
+          'weekly',
+          '0.5',
+          NEWS_PAGE_SIZE,
+        ),
+      ),
 
     // 新闻文章
     ...allNews.map((article) => ({

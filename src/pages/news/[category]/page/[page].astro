@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import NewsBoard from '../../../../components/NewsBoard.astro';
+import {
+  getNewsByCategory,
+  NEWS_PAGE_SIZE,
+  newsCategories,
+  newsListHref,
+  sliceNewsPage,
+  type NewsCategory,
+} from '../../../../data/news';
+import { itemListNode, newsCategoryCopy, newsCategoryTitle } from '../../../../lib/seo';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  const paths: {
+    params: { category: string; page: string };
+    props: { categoryKey: NewsCategory };
+  }[] = [];
+
+  for (const cat of newsCategories) {
+    if (cat.key === 'all') continue;
+    const count = getNewsByCategory(cat.key).length;
+    const pages = Math.ceil(count / NEWS_PAGE_SIZE);
+    // 第 1 页由 /news/[category]/ 承担，从第 2 页开始
+    for (let p = 2; p <= pages; p++) {
+      paths.push({
+        params: { category: cat.key, page: String(p) },
+        props: { categoryKey: cat.key },
+      });
+    }
+  }
+  return paths;
+}
+
+const { categoryKey } = Astro.props as { categoryKey: NewsCategory };
+const page = Number(Astro.params.page) || 2;
+const categoryItems = getNewsByCategory(categoryKey);
+const pageItems = sliceNewsPage(categoryItems, page);
+const label = newsCategories.find((item) => item.key === categoryKey)?.label ?? '';
+---
+
+<BaseLayout
+  title={newsCategoryTitle(label).replace('｜', ` 第${page}页｜`)}
+  description={`${newsCategoryCopy[categoryKey].description}（第${page}页）`}
+  keywords={newsCategoryCopy[categoryKey].keywords}
+  active="news"
+  image="/images/news-liposome.jpg"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '新闻资讯', path: '/news/' },
+    { name: label, path: newsListHref(categoryKey, 1) },
+    { name: `第${page}页`, path: newsListHref(categoryKey, page) },
+  ]}
+  jsonLd={[
+    itemListNode(pageItems.items.map((item) => ({ name: item.title, path: `/news/${item.slug}/` }))),
+  ]}
+>
+  <NewsBoard category={categoryKey} page={page} />
+</BaseLayout>
