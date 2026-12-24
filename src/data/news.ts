@@ -54,7 +54,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: '缓释微丸', href: '/products/sustained-release-pellets/' },
+      { title: '缓释微丸', href: '/products/liposome-pellet/' },
       { title: '维生素C微丸', href: '/products/vitamin-c-pellets/' },
       { title: '丁酸钠微丸', href: '/products/sodium-butyrate-pellets/' },
       { title: '脂质体维生素C', href: '/products/liposomal-vitamin-c/' },
@@ -138,7 +138,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '合作咨询',
     related: [
-      { title: '缓释微丸', href: '/products/sustained-release-pellets/' },
+      { title: '缓释微丸', href: '/products/liposome-pellet/' },
       { title: '维生素C微丸', href: '/products/vitamin-c-pellets/' },
       { title: '丁酸钠微丸', href: '/products/sodium-butyrate-pellets/' },
       { title: '脂质体维生素C', href: '/products/liposomal-vitamin-c/' },
@@ -221,7 +221,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: '缓释微丸', href: '/products/sustained-release-pellets/' },
+      { title: '缓释微丸', href: '/products/liposome-pellet/' },
       { title: '维生素C微丸', href: '/products/vitamin-c-pellets/' },
       { title: '丁酸钠微丸', href: '/products/sodium-butyrate-pellets/' },
       { title: '脂质体维生素C', href: '/products/liposomal-vitamin-c/' },
@@ -304,7 +304,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "缓释微丸", href: "/products/sustained-release-pellets/" },
+      { title: "缓释微丸", href: "/products/liposome-pellet/" },
       { title: "脂质体与微丸", href: "/products/liposome-pellet/" },
     ],
     blocks: [
@@ -356,7 +356,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "缓释微丸", href: "/products/sustained-release-pellets/" },
+      { title: "缓释微丸", href: "/products/liposome-pellet/" },
       { title: "脂质体与微丸", href: "/products/liposome-pellet/" },
     ],
     blocks: [
@@ -408,8 +408,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
-      { title: "白藜芦醇", href: "/products/resveratrol/" },
-      { title: "姜黄素", href: "/products/curcumin/" },
+      { title: "白藜芦醇", href: "/products/resveratrol-powder/" },
+      { title: "姜黄素", href: "/products/curcumin-powder/" },
       { title: "脂质体维生素C", href: "/products/liposomal-vitamin-c/" },
     ],
     blocks: [
@@ -1007,7 +1007,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '食品添加剂',
     inquiryIntent: '索取报价',
     related: [
-      { title: "甘氨酸镁粉", href: "/products/magnesium-glycinate-powder/" },
+      { title: "甘氨酸镁粉", href: "/products/glycine-magnesium-acid-powder/" },
       { title: "L-苏糖酸镁粉", href: "/products/magnesium-l-threonate-powder/" },
     ],
     blocks: [
@@ -1059,7 +1059,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '食品添加剂',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "脂质体铁", href: "/products/liposomal-iron/" },
+      { title: "脂质体铁", href: "/products/liposome-pellet/" },
       { title: "脂质体维生素C", href: "/products/liposomal-vitamin-c/" },
     ],
     blocks: [
@@ -1111,8 +1111,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '食品添加剂',
     inquiryIntent: '索取报价',
     related: [
-      { title: "甜菜根红", href: "/products/beet-red/" },
-      { title: "姜黄素", href: "/products/curcumin/" },
+      { title: "甜菜根红", href: "/products/food-additive/" },
+      { title: "姜黄素", href: "/products/curcumin-powder/" },
     ],
     blocks: [
       {
@@ -1215,7 +1215,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '食品添加剂',
     inquiryIntent: '索取报价',
     related: [
-      { title: "叶黄素（万寿菊）", href: "/products/lutein-marigold/" },
+      { title: "叶黄素（万寿菊）", href: "/products/lutein-powder/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -1371,7 +1371,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '索取报价',
     related: [
-      { title: "脂质体维生素D3", href: "/products/liposomal-vitamin-d3/" },
+      { title: "脂质体维生素D3", href: "/products/liposome-pellet/" },
       { title: "脂质体与微丸", href: "/products/liposome-pellet/" },
     ],
     blocks: [
@@ -1475,7 +1475,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "脂质体叶酸", href: "/products/liposomal-folic-acid/" },
+      { title: "脂质体叶酸", href: "/products/liposome-pellet/" },
       { title: "叶酸粉", href: "/products/folic-acid-powder/" },
     ],
     blocks: [
@@ -1528,7 +1528,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '索取报价',
     related: [
       { title: "脂质体小檗碱", href: "/products/liposomal-berberine/" },
-      { title: "盐酸小檗碱粉", href: "/products/berberine-hcl-powder/" },
+      { title: "盐酸小檗碱粉", href: "/products/berberine-hydrochloride-powder/" },
     ],
     blocks: [
       {
@@ -1579,7 +1579,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '索取报价',
     related: [
-      { title: "脂质体铁", href: "/products/liposomal-iron/" },
+      { title: "脂质体铁", href: "/products/liposome-pellet/" },
       { title: "脂质体与微丸", href: "/products/liposome-pellet/" },
     ],
     blocks: [
@@ -1736,7 +1736,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '索取报价',
     related: [
       { title: "脂质体维生素C", href: "/products/liposomal-vitamin-c/" },
-      { title: "脂质体辅酶Q10", href: "/products/liposomal-coq10/" },
+      { title: "脂质体辅酶Q10", href: "/products/liposomal-coenzyme-q10/" },
     ],
     blocks: [
       {
@@ -1943,7 +1943,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '索取报价',
     related: [
-      { title: "脂质体辅酶Q10", href: "/products/liposomal-coq10/" },
+      { title: "脂质体辅酶Q10", href: "/products/liposomal-coenzyme-q10/" },
       { title: "CoQ10粉", href: "/products/coq10-powder/" },
     ],
     blocks: [
@@ -2152,7 +2152,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '商务合作',
     related: [
       { title: "果蔬粉", href: "/products/fruit-veg-powder/" },
-      { title: "甜菜根红", href: "/products/beet-red/" },
+      { title: "甜菜根红", href: "/products/food-additive/" },
     ],
     blocks: [
       {
@@ -2204,7 +2204,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '商务合作',
     related: [
       { title: "植物蛋白", href: "/products/plant-protein/" },
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
     ],
     blocks: [
       {
@@ -2620,7 +2620,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '索取报价',
     related: [
       { title: "抹茶粉", href: "/products/matcha-powder/" },
-      { title: "速溶绿茶粉", href: "/products/instant-green-tea-powder/" },
+      { title: "速溶绿茶粉", href: "/products/fruit-veg-powder/" },
     ],
     blocks: [
       {
@@ -2671,8 +2671,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
-      { title: "大米蛋白", href: "/products/rice-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
+      { title: "大米蛋白", href: "/products/plant-protein/" },
     ],
     blocks: [
       {
@@ -2724,7 +2724,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '技术资料 / COA',
     related: [
       { title: "植物蛋白", href: "/products/plant-protein/" },
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
     ],
     blocks: [
       {
@@ -2775,8 +2775,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '索取报价',
     related: [
-      { title: "杏仁蛋白粉", href: "/products/almond-protein-powder/" },
-      { title: "鹰嘴豆蛋白粉", href: "/products/chickpea-protein-powder/" },
+      { title: "杏仁蛋白粉", href: "/products/plant-protein/" },
+      { title: "鹰嘴豆蛋白粉", href: "/products/chickpea-protein/" },
     ],
     blocks: [
       {
@@ -2827,8 +2827,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "水解小麦蛋白", href: "/products/hydrolyzed-wheat-protein/" },
-      { title: "小麦蛋白粉", href: "/products/wheat-protein-powder/" },
+      { title: "水解小麦蛋白", href: "/products/plant-protein/" },
+      { title: "小麦蛋白粉", href: "/products/plant-protein/" },
     ],
     blocks: [
       {
@@ -2931,7 +2931,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
       { title: "植物蛋白", href: "/products/plant-protein/" },
     ],
     blocks: [
@@ -3036,7 +3036,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '索取报价',
     related: [
       { title: "果蔬粉", href: "/products/fruit-veg-powder/" },
-      { title: "冻干蓝莓粉", href: "/products/freeze-dried-blueberry-powder/" },
+      { title: "冻干蓝莓粉", href: "/products/fruit-veg-powder/" },
     ],
     blocks: [
       {
@@ -3087,8 +3087,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
-      { title: "大米蛋白", href: "/products/rice-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
+      { title: "大米蛋白", href: "/products/plant-protein/" },
     ],
     blocks: [
       {
@@ -3191,7 +3191,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
       { title: "植物蛋白", href: "/products/plant-protein/" },
     ],
     blocks: [
@@ -3321,7 +3321,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '姜黄素',
     inquiryIntent: '索取报价',
     related: [
-      { title: '姜黄素', href: '/products/curcumin/' },
+      { title: '姜黄素', href: '/products/curcumin-powder/' },
       { title: '脂质体姜黄素', href: '/products/liposomal-curcumin/' },
       { title: '产品目录', href: '/products/' },
     ],
@@ -3397,7 +3397,7 @@ const articles: NewsArticle[] = [
     related: [
       { title: "植物提取物", href: "/products/botanical-extract/" },
       { title: "水飞蓟提取物", href: "/products/milk-thistle-extract/" },
-      { title: "葡萄籽 OPC", href: "/products/grape-seed-opc/" },
+      { title: "葡萄籽 OPC", href: "/products/grape-seed-extract/" },
     ],
     blocks: [
       {
@@ -3509,9 +3509,9 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
-      { title: '绿原酸', href: '/products/chlorogenic-acid/' },
-      { title: '灵芝提取物', href: '/products/reishi-extract/' },
-      { title: '姜黄素', href: '/products/curcumin/' },
+      { title: '绿原酸', href: '/products/chlorogenic-acid-powder/' },
+      { title: '灵芝提取物', href: '/products/reishi-mushroom-extract/' },
+      { title: '姜黄素', href: '/products/curcumin-powder/' },
     ],
     blocks: [
       {
@@ -3591,9 +3591,9 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '商务合作',
     related: [
-      { title: '白藜芦醇', href: '/products/resveratrol/' },
-      { title: '姜黄素', href: '/products/curcumin/' },
-      { title: '灵芝提取物', href: '/products/reishi-extract/' },
+      { title: '白藜芦醇', href: '/products/resveratrol-powder/' },
+      { title: '姜黄素', href: '/products/curcumin-powder/' },
+      { title: '灵芝提取物', href: '/products/reishi-mushroom-extract/' },
     ],
     blocks: [
       {
@@ -3669,8 +3669,8 @@ const articles: NewsArticle[] = [
     inquiryIntent: '商务合作',
     related: [
       { title: '植物提取物', href: '/products/botanical-extract/' },
-      { title: '绿原酸', href: '/products/chlorogenic-acid/' },
-      { title: '白藜芦醇', href: '/products/resveratrol/' },
+      { title: '绿原酸', href: '/products/chlorogenic-acid-powder/' },
+      { title: '白藜芦醇', href: '/products/resveratrol-powder/' },
     ],
     blocks: [
       {
@@ -3738,7 +3738,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '果蔬粉',
     inquiryIntent: '索取报价',
     related: [
-      { title: "冻干草莓粉", href: "/products/freeze-dried-strawberry-powder/" },
+      { title: "冻干草莓粉", href: "/products/fruit-veg-powder/" },
       { title: "草莓粉", href: "/products/strawberry-powder/" },
     ],
     blocks: [
@@ -3790,7 +3790,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '果蔬粉',
     inquiryIntent: '索取报价',
     related: [
-      { title: "蓝莓汁粉", href: "/products/blueberry-juice-powder/" },
+      { title: "蓝莓汁粉", href: "/products/fruit-veg-powder/" },
       { title: "蓝莓粉", href: "/products/blueberry-powder/" },
     ],
     blocks: [
@@ -3842,8 +3842,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '果蔬粉',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "甜菜根粉", href: "/products/beet-root-powder/" },
-      { title: "甜菜根红", href: "/products/beet-red/" },
+      { title: "甜菜根粉", href: "/products/beetroot-powder/" },
+      { title: "甜菜根红", href: "/products/food-additive/" },
     ],
     blocks: [
       {
@@ -3894,7 +3894,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '果蔬粉',
     inquiryIntent: '索取报价',
     related: [
-      { title: "羽衣甘蓝粉", href: "/products/kale-powder/" },
+      { title: "羽衣甘蓝粉", href: "/products/fruit-veg-powder/" },
       { title: "菠菜粉", href: "/products/spinach-powder/" },
     ],
     blocks: [
@@ -3998,7 +3998,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
-      { title: "灵芝提取物", href: "/products/reishi-extract/" },
+      { title: "灵芝提取物", href: "/products/reishi-mushroom-extract/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -4054,7 +4054,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "蛹虫草提取物", href: "/products/cordyceps-extract/" },
+      { title: "蛹虫草提取物", href: "/products/cordyceps-militaris-extract/" },
       { title: "冬虫夏草提取物", href: "/products/cordyceps-sinensis-extract/" },
       { title: "产品目录", href: "/products/" },
     ],
@@ -4108,7 +4108,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
-      { title: "云芝提取物", href: "/products/turkey-tail-extract/" },
+      { title: "云芝提取物", href: "/products/coriolus-versicolor-extract/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -4161,7 +4161,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "绿茶提取物 EGCG", href: "/products/green-tea-egcg/" },
+      { title: "绿茶提取物 EGCG", href: "/products/egcg-powder/" },
       { title: "抹茶粉", href: "/products/matcha-powder/" },
       { title: "产品目录", href: "/products/" },
     ],
@@ -4210,9 +4210,9 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "白藜芦醇", href: "/products/resveratrol/" },
-      { title: "葡萄籽 OPC", href: "/products/grape-seed-opc/" },
-      { title: "绿原酸", href: "/products/chlorogenic-acid/" },
+      { title: "白藜芦醇", href: "/products/resveratrol-powder/" },
+      { title: "葡萄籽 OPC", href: "/products/grape-seed-extract/" },
+      { title: "绿原酸", href: "/products/chlorogenic-acid-powder/" },
     ],
     blocks: [
       {
@@ -5036,7 +5036,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '白藜芦醇',
     inquiryIntent: '索取报价',
     related: [
-      { title: "白藜芦醇", href: "/products/resveratrol/" },
+      { title: "白藜芦醇", href: "/products/resveratrol-powder/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -5098,7 +5098,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '芹菜素',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "芹菜素", href: "/products/apigenin/" },
+      { title: "芹菜素", href: "/products/apigenin-powder/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -5155,7 +5155,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
-      { title: "芒果苷", href: "/products/mangiferin/" },
+      { title: "芒果苷", href: "/products/botanical-extract/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -5216,7 +5216,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "迷迭香酸", href: "/products/rosmarinic-acid/" },
+      { title: "迷迭香酸", href: "/products/botanical-extract/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -5273,7 +5273,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "绿原酸", href: "/products/chlorogenic-acid/" },
+      { title: "绿原酸", href: "/products/chlorogenic-acid-powder/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -5330,7 +5330,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "葡萄籽 OPC", href: "/products/grape-seed-opc/" },
+      { title: "葡萄籽 OPC", href: "/products/grape-seed-extract/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -5382,8 +5382,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
-      { title: "水解小麦蛋白", href: "/products/hydrolyzed-wheat-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
+      { title: "水解小麦蛋白", href: "/products/plant-protein/" },
     ],
     blocks: [
       {
@@ -5517,7 +5517,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '技术资料 / COA',
     related: [
       { title: "果蔬粉", href: "/products/fruit-veg-powder/" },
-      { title: "冻干草莓粉", href: "/products/freeze-dried-strawberry-powder/" },
+      { title: "冻干草莓粉", href: "/products/fruit-veg-powder/" },
     ],
     blocks: [
       {
@@ -5585,8 +5585,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物蛋白',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
-      { title: "大米蛋白", href: "/products/rice-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
+      { title: "大米蛋白", href: "/products/plant-protein/" },
     ],
     blocks: [
       {
@@ -5814,7 +5814,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "缓释微丸", href: "/products/sustained-release-pellets/" },
+      { title: "缓释微丸", href: "/products/liposome-pellet/" },
       { title: "维生素C微丸", href: "/products/vitamin-c-pellets/" },
     ],
     blocks: [
@@ -6357,7 +6357,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '食品添加剂',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "姜黄素", href: "/products/curcumin/" },
+      { title: "姜黄素", href: "/products/curcumin-powder/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -6422,7 +6422,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "缓释微丸", href: "/products/sustained-release-pellets/" },
+      { title: "缓释微丸", href: "/products/liposome-pellet/" },
       { title: "脂质体与微丸", href: "/products/liposome-pellet/" },
     ],
     blocks: [
@@ -6487,7 +6487,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "缓释微丸", href: "/products/sustained-release-pellets/" },
+      { title: "缓释微丸", href: "/products/liposome-pellet/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -6557,7 +6557,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '技术资料 / COA',
     related: [
       { title: "脂质体维生素C", href: "/products/liposomal-vitamin-c/" },
-      { title: "缓释微丸", href: "/products/sustained-release-pellets/" },
+      { title: "缓释微丸", href: "/products/liposome-pellet/" },
     ],
     blocks: [
       {
@@ -6621,7 +6621,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "缓释微丸", href: "/products/sustained-release-pellets/" },
+      { title: "缓释微丸", href: "/products/liposome-pellet/" },
       { title: "产品目录", href: "/products/" },
     ],
     blocks: [
@@ -6813,7 +6813,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '技术资料 / COA',
     related: [
       { title: "果蔬粉", href: "/products/fruit-veg-powder/" },
-      { title: "豌豆蛋白", href: "/products/pea-protein/" },
+      { title: "豌豆蛋白", href: "/products/pea-protein-powder/" },
     ],
     blocks: [
       {
@@ -7011,7 +7011,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '果蔬粉',
     inquiryIntent: '索取报价',
     related: [
-      { title: "冻干草莓粉", href: "/products/freeze-dried-strawberry-powder/" },
+      { title: "冻干草莓粉", href: "/products/fruit-veg-powder/" },
       { title: "草莓粉", href: "/products/strawberry-powder/" },
     ],
     blocks: [
@@ -7484,9 +7484,9 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
-      { title: "姜黄素", href: "/products/curcumin/" },
-      { title: "白藜芦醇", href: "/products/resveratrol/" },
-      { title: "绿原酸", href: "/products/chlorogenic-acid/" },
+      { title: "姜黄素", href: "/products/curcumin-powder/" },
+      { title: "白藜芦醇", href: "/products/resveratrol-powder/" },
+      { title: "绿原酸", href: "/products/chlorogenic-acid-powder/" },
     ],
     blocks: [
       {
@@ -7534,7 +7534,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '食品添加剂',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "脂质体铁", href: "/products/liposomal-iron/" },
+      { title: "脂质体铁", href: "/products/liposome-pellet/" },
       { title: "脂质体维生素C", href: "/products/liposomal-vitamin-c/" },
     ],
     blocks: [
@@ -7599,8 +7599,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '食品添加剂',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: "甜菜根红", href: "/products/beet-red/" },
-      { title: "姜黄素", href: "/products/curcumin/" },
+      { title: "甜菜根红", href: "/products/food-additive/" },
+      { title: "姜黄素", href: "/products/curcumin-powder/" },
     ],
     blocks: [
       {
@@ -7660,7 +7660,7 @@ const articles: NewsArticle[] = [
     inquiryProduct: '脂质体与微丸',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: '缓释微丸', href: '/products/sustained-release-pellets/' },
+      { title: '缓释微丸', href: '/products/liposome-pellet/' },
       { title: '维生素C微丸', href: '/products/vitamin-c-pellets/' },
       { title: '丁酸钠微丸', href: '/products/sodium-butyrate-pellets/' },
       { title: '产品目录', href: '/products/' }
@@ -7747,7 +7747,7 @@ const articles: NewsArticle[] = [
     related: [
       { title: '脂质体维生素C', href: '/products/liposomal-vitamin-c/' },
       { title: '植物提取物', href: '/products/botanical-extract/' },
-      { title: '缓释微丸', href: '/products/sustained-release-pellets/' },
+      { title: '缓释微丸', href: '/products/liposome-pellet/' },
       { title: '产品目录', href: '/products/' }
     ],
     blocks: [
@@ -7915,8 +7915,8 @@ const articles: NewsArticle[] = [
     inquiryIntent: '技术资料 / COA',
     related: [
       { title: '植物提取物', href: '/products/' },
-      { title: '姜黄素', href: '/products/curcumin/' },
-      { title: '白藜芦醇', href: '/products/resveratrol/' },
+      { title: '姜黄素', href: '/products/curcumin-powder/' },
+      { title: '白藜芦醇', href: '/products/resveratrol-powder/' },
       { title: '合作咨询', href: '/contact/' },
     ],
     blocks: [
@@ -8068,8 +8068,8 @@ const articles: NewsArticle[] = [
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
-      { title: '白藜芦醇', href: '/products/resveratrol/' },
-      { title: '芹菜素', href: '/products/apigenin/' },
+      { title: '白藜芦醇', href: '/products/resveratrol-powder/' },
+      { title: '芹菜素', href: '/products/apigenin-powder/' },
       { title: '合作咨询', href: '/contact/' },
     ],
     blocks: [
@@ -8787,7 +8787,7 @@ const articles: NewsArticle[] = [
     related: [
       { title: '脂质体姜黄素', href: '/products/liposomal-curcumin/' },
       { title: '脂质体谷胱甘肽', href: '/products/liposomal-glutathione/' },
-      { title: '白藜芦醇', href: '/products/resveratrol/' },
+      { title: '白藜芦醇', href: '/products/resveratrol-powder/' },
     ],
     blocks: [
       {
@@ -9008,8 +9008,8 @@ const articles: NewsArticle[] = [
     inquiryIntent: '定制规格 / OEM',
     related: [
       { title: '脂质体维生素C', href: '/products/liposomal-vitamin-c/' },
-      { title: '脂质体维生素D3', href: '/products/liposomal-vitamin-d3/' },
-      { title: '复合维生素微丸', href: '/products/multivitamin-pellets/' },
+      { title: '脂质体维生素D3', href: '/products/liposome-pellet/' },
+      { title: '复合维生素微丸', href: '/products/liposome-pellet/' },
     ],
     blocks: [
       {
@@ -9088,7 +9088,7 @@ const articles: NewsArticle[] = [
     inquiryIntent: '技术资料 / COA',
     related: [
       { title: '脂质体谷胱甘肽', href: '/products/liposomal-glutathione/' },
-      { title: '脂质体铁', href: '/products/liposomal-iron/' },
+      { title: '脂质体铁', href: '/products/liposome-pellet/' },
       { title: '认证资质', href: '/about/#certs' },
     ],
     blocks: [
