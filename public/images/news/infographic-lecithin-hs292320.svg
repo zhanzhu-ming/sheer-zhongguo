@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="2024年中国HS 292320出口份额与进口统计均价">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="48" y="58" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e5c3a">同一编码，数量份额和统计均价不是一回事</text>
+  <text x="48" y="92" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#66786c">中国报告的2024年HS 292320。份额和均价由WITS页面上的金额、数量相除，不是报价。</text>
+
+  <text x="48" y="148" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#20382d">出口：数量份额与金额份额</text>
+  <rect x="48" y="168" width="16" height="16" fill="#1e5c3a"/>
+  <text x="72" y="182" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">数量份额</text>
+  <rect x="180" y="168" width="16" height="16" fill="#8fb59a"/>
+  <text x="204" y="182" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">金额份额</text>
+
+  <text x="48" y="240" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">越南</text>
+  <rect x="150" y="222" width="406" height="16" fill="#1e5c3a"/>
+  <text x="564" y="235" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">50.7%</text>
+  <rect x="150" y="242" width="191" height="16" fill="#8fb59a"/>
+  <text x="348" y="255" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">23.9%</text>
+
+  <text x="48" y="330" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">印尼</text>
+  <rect x="150" y="312" width="149" height="16" fill="#1e5c3a"/>
+  <text x="306" y="325" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">18.6%</text>
+  <rect x="150" y="332" width="96" height="16" fill="#8fb59a"/>
+  <text x="254" y="345" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">12.0%</text>
+
+  <text x="48" y="420" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">韩国</text>
+  <rect x="150" y="402" width="40" height="16" fill="#1e5c3a"/>
+  <text x="198" y="415" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">5.0%</text>
+  <rect x="150" y="422" width="55" height="16" fill="#8fb59a"/>
+  <text x="212" y="435" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">6.9%</text>
+
+  <text x="48" y="510" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">美国</text>
+  <rect x="150" y="492" width="6" height="16" fill="#1e5c3a"/>
+  <text x="164" y="505" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">0.8%</text>
+  <rect x="150" y="512" width="124" height="16" fill="#8fb59a"/>
+  <text x="282" y="525" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">15.5%</text>
+
+  <text x="48" y="580" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">横轴每 8 像素对应 1 个百分点，满刻度 60%。</text>
+  <text x="48" y="640" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">出口合计 5270.26 万千克</text>
+  <text x="48" y="670" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">统计均价 1.70 美元/千克</text>
+  <text x="48" y="710" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#3d4d44">越南均价 0.80 美元/千克</text>
+  <text x="48" y="736" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#3d4d44">美国均价 31.17 美元/千克</text>
+
+  <text x="860" y="148" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#20382d">进口统计均价（美元/千克）</text>
+  <text x="860" y="230" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">瑞典</text>
+  <rect x="960" y="214" width="501" height="18" fill="#1e5c3a"/>
+  <text x="1470" y="228" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">231.22</text>
+  <text x="860" y="290" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">日本</text>
+  <rect x="960" y="274" width="221" height="18" fill="#1e5c3a"/>
+  <text x="1190" y="288" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">102.05</text>
+  <text x="860" y="350" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">德国</text>
+  <rect x="960" y="334" width="133" height="18" fill="#1e5c3a"/>
+  <text x="1102" y="348" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">61.24</text>
+  <text x="860" y="410" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">韩国</text>
+  <rect x="960" y="394" width="95" height="18" fill="#1e5c3a"/>
+  <text x="1064" y="408" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">43.69</text>
+  <text x="860" y="470" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">美国</text>
+  <rect x="960" y="454" width="7" height="18" fill="#1e5c3a"/>
+  <text x="976" y="468" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">3.01</text>
+  <text x="860" y="530" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">俄罗斯</text>
+  <rect x="960" y="514" width="2" height="18" fill="#1e5c3a"/>
+  <text x="972" y="528" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">0.86</text>
+  <text x="860" y="590" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">横轴每 2.167 像素对应 1 美元/千克，满刻度 240。</text>
+  <text x="860" y="640" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">进口合计均价 9.80 美元/千克</text>
+  <text x="860" y="672" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#3d4d44">出口合计均价 1.70 美元/千克</text>
+  <text x="48" y="850" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">来源：世界银行 WITS，UN Comtrade，中国报告，HS 292320，2024年。编码不区分大豆、葵花与蛋黄。</text>
+</svg>

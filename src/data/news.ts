@@ -1,3 +1,5 @@
+import { marketNotes2026 } from './marketNotes2026';
+
 export type NewsCategory = 'insight' | 'knowledge' | 'company';
 
 export type NewsBlock =
@@ -41,6 +43,7 @@ export const newsCategories: { key: NewsCategory | 'all'; label: string }[] = [
 ];
 
 const articles: NewsArticle[] = [
+  ...marketNotes2026,
   {
     slug: 'multi-component-pellet',
     title: '多组分微丸：如何在同一微丸体系中实现活性成分的分区释放？',

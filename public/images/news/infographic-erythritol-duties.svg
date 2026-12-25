@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="美国对华赤藓糖醇反倾销保证金与反补贴税率">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="48" y="58" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e5c3a">税令里的两个税率：反倾销保证金和反补贴</text>
+  <text x="48" y="94" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#66786c">美国商务部 2026 年 3 月 27 日税令，FR Doc. 2026-06008。左图满刻度 200%，右图满刻度 12%，柱长不能跨图比较。</text>
+
+  <text x="48" y="150" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#20382d">反倾销现金保证金（%）</text>
+  <text x="48" y="210" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">保龄宝</text>
+  <rect x="200" y="194" width="221" height="18" fill="#1e5c3a"/>
+  <text x="430" y="208" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">84.86</text>
+  <text x="48" y="260" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">Refine</text>
+  <rect x="200" y="244" width="221" height="18" fill="#1e5c3a"/>
+  <text x="430" y="258" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">84.95</text>
+  <text x="48" y="310" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">Nutramax</text>
+  <rect x="200" y="294" width="221" height="18" fill="#1e5c3a"/>
+  <text x="430" y="308" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">84.95</text>
+  <text x="48" y="360" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">Newnature</text>
+  <rect x="200" y="344" width="221" height="18" fill="#1e5c3a"/>
+  <text x="430" y="358" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">84.95</text>
+  <text x="48" y="410" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">中国全境</text>
+  <rect x="200" y="394" width="479" height="18" fill="#8a3d2f"/>
+  <text x="688" y="408" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">184.26</text>
+  <text x="48" y="460" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">横轴每 2.6 像素对应 1 个百分点，满刻度 200。184.26 为不利事实可得税率。</text>
+
+  <text x="860" y="150" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#20382d">反补贴税率（%）</text>
+  <text x="860" y="230" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">保龄宝</text>
+  <rect x="1000" y="214" width="197" height="18" fill="#1e5c3a"/>
+  <text x="1206" y="228" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">4.54</text>
+  <text x="860" y="300" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">三元生物</text>
+  <rect x="1000" y="284" width="374" height="18" fill="#1e5c3a"/>
+  <text x="1384" y="298" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">8.63</text>
+  <text x="860" y="370" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">其他企业</text>
+  <rect x="1000" y="354" width="352" height="18" fill="#1e5c3a"/>
+  <text x="1362" y="368" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#20382d">8.12</text>
+  <text x="860" y="430" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">横轴每 43.33 像素对应 1 个百分点，满刻度 12。</text>
+
+  <text x="48" y="560" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1e5c3a">加权平均倾销幅度另有一列：列名企业均为 85.04%，中国全境 184.26%。</text>
+  <text x="48" y="610" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#3d4d44">保证金是幅度扣除出口补贴抵消后的数字。保龄宝因此是 84.86%，其余列名企业是 84.95%。</text>
+  <text x="48" y="650" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#3d4d44">调查号 A-570-192、C-570-193。ITC 终裁损害决定于 2026 年 3 月 23 日通知商务部。</text>
+  <text x="48" y="840" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">来源：美国商务部税令公开预公布文本，2026-06008。税率不是中国出厂价。</text>
+</svg>

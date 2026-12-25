@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="加拿大干豌豆产量与12月31日库存">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="48" y="58" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e5c3a">干豌豆：2025 年产量上去，2026 年产量下来，库存先堆高</text>
+  <text x="48" y="94" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#66786c">左右都是千吨，但不是同一张表、也不是同一发布日。柱高只在各图内部比较。</text>
+
+  <text x="120" y="160" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#20382d">产量（千吨，刻度 0–4500）</text>
+  <line x1="140" y1="680" x2="720" y2="680" stroke="#c5d4c8" stroke-width="2"/>
+  <rect x="190" y="400" width="100" height="280" fill="#1e5c3a"/>
+  <rect x="360" y="313" width="100" height="367" fill="#3d8b5f"/>
+  <rect x="530" y="384" width="100" height="296" fill="#1e5c3a"/>
+  <text x="204" y="388" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">2,997</text>
+  <text x="374" y="300" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">3,934</text>
+  <text x="544" y="372" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">3,169</text>
+  <text x="210" y="712" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">2024</text>
+  <text x="380" y="712" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">2025</text>
+  <text x="550" y="712" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">2026</text>
+  <text x="140" y="760" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#3d4d44">较上年 +31.3%，然后 -19.4%</text>
+
+  <text x="900" y="160" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#20382d">12月31日库存（千吨，刻度 0–3500）</text>
+  <line x1="940" y1="680" x2="1460" y2="680" stroke="#c5d4c8" stroke-width="2"/>
+  <rect x="1040" y="474" width="120" height="206" fill="#8fb59a"/>
+  <rect x="1260" y="315" width="120" height="365" fill="#1e5c3a"/>
+  <text x="1064" y="460" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">1,714</text>
+  <text x="1284" y="302" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">3,043</text>
+  <text x="1052" y="712" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">2024</text>
+  <text x="1272" y="712" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#20382d">2025</text>
+  <text x="940" y="760" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#3d4d44">较上年 +77.5%</text>
+
+  <text x="48" y="840" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">产量：加拿大统计局 2026 年 12 月 4 日《每日》，表 32-10-0359-01。库存：2026 年 2 月 6 日《每日》，表 32-10-0007-01。这是干豌豆，不是分离蛋白。</text>
+</svg>

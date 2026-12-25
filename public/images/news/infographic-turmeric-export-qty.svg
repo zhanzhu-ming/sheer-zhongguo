@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="印度姜黄出口数量，2020-21至2025-26">
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <text x="48" y="58" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e5c3a">印度姜黄出口数量：六年都在 15 万至 18.4 万吨</text>
+  <text x="48" y="94" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#66786c">深色柱来自人民院附件中的香料局数量。浅色柱是 2025-26 出口回顾转引数，来源不同，单独标出。</text>
+
+  <line x1="120" y1="700" x2="1500" y2="700" stroke="#c5d4c8" stroke-width="2"/>
+  <text x="28" y="290" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#66786c">20万</text>
+  <text x="28" y="520" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#66786c">10万</text>
+  <line x1="120" y1="240" x2="1500" y2="240" stroke="#e5ebe2" stroke-width="1"/>
+  <line x1="120" y1="470" x2="1500" y2="470" stroke="#e5ebe2" stroke-width="1"/>
+
+  <rect x="180" y="277" width="120" height="423" fill="#1e5c3a"/>
+  <text x="188" y="262" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">183,868</text>
+  <text x="196" y="732" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">2020-21</text>
+
+  <rect x="390" y="349" width="120" height="351" fill="#1e5c3a"/>
+  <text x="398" y="334" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">152,758</text>
+  <text x="406" y="732" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">2021-22</text>
+
+  <rect x="600" y="309" width="120" height="391" fill="#1e5c3a"/>
+  <text x="608" y="294" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">170,085</text>
+  <text x="616" y="732" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">2022-23</text>
+
+  <rect x="810" y="327" width="120" height="373" fill="#1e5c3a"/>
+  <text x="818" y="312" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">162,019</text>
+  <text x="826" y="732" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">2023-24</text>
+
+  <rect x="1020" y="294" width="120" height="406" fill="#1e5c3a"/>
+  <text x="1028" y="280" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#1e5c3a">176,325</text>
+  <text x="1036" y="732" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">2024-25</text>
+
+  <rect x="1230" y="295" width="120" height="405" fill="#c4a35a"/>
+  <text x="1238" y="280" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#8a6a2f">175,896</text>
+  <text x="1246" y="732" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#20382d">2025-26</text>
+
+  <text x="48" y="810" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">纵轴 0–20 万吨。2020-21 至 2024-25：人民院 2025 年 8 月 12 日无星问题附件，香料局。2025-26：香料局出口回顾的转引数量。</text>
+  <text x="48" y="842" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#66786c">单位是吨。这是姜黄原料出口，不是 95% 姜黄素。</text>
+</svg>
