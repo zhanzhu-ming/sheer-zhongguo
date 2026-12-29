@@ -1,6 +1,6 @@
 import type { NewsArticle } from './news';
 
-/** 2026-12 行业洞察。表内数字均来自文内点名的公开来源；统计均价由金额除以数量，并在表注中说明。 */
+/** 行业洞察。表内数字均来自文内点名的公开来源；统计均价由金额除以数量，并在表注中说明。 */
 export const marketNotes2026: NewsArticle[] = [
   {
     slug: 'hs292320-lecithin-trade-2024',
@@ -9,7 +9,7 @@ export const marketNotes2026: NewsArticle[] = [
       '卵磷脂及其他磷氨基类脂在 HS 292320 下有全年贸易数字，但这个编码不区分大豆、葵花和蛋黄。2024 年中国出口统计均价约 1.70 美元/千克，进口约 9.80 美元/千克，中间还夹着 0.86 和 231。',
     category: 'insight',
     categoryLabel: '行业洞察',
-    date: '2026-12-25',
+    date: '2025-11-12',
     image: '/images/news/infographic-lecithin-hs292320.svg',
     imageAlt: '2024年中国HS 292320出口数量份额、金额份额与主要进口来源的统计均价',
     inquiryProduct: '脂质体原料',
@@ -138,7 +138,7 @@ export const marketNotes2026: NewsArticle[] = [
       'USDA 公布大豆和葵花籽的产量，不公布卵磷脂吨数。摘要页上 2025/26 全球大豆为 4.3016 亿吨、葵花籽为 5545 万吨。2026/27 的数字来自 2026 年 5 月另一期月报，不能和摘要页混成同一版。',
     category: 'insight',
     categoryLabel: '行业洞察',
-    date: '2026-12-24',
+    date: '2026-09-09',
     image: '/images/news/infographic-oilseed-soy-sunflower.svg',
     imageAlt: 'USDA FAS摘要页上的全球大豆产量428.3与430.16百万吨，葵花籽53.09与55.45百万吨',
     inquiryProduct: '脂质体原料',
@@ -253,7 +253,7 @@ export const marketNotes2026: NewsArticle[] = [
       '印度官方序列里，姜黄出口数量在 2020-21 至 2024-25 年处于 15.3 万至 18.4 万吨。2025-26 年出口回顾转引数为 17.59 万吨、3.27 亿美元。这是姜黄，不是 95% 姜黄素。',
     category: 'insight',
     categoryLabel: '行业洞察',
-    date: '2026-12-23',
+    date: '2026-11-18',
     image: '/images/news/infographic-turmeric-export-qty.svg',
     imageAlt: '印度姜黄出口数量柱状图，2020-21至2024-25为议会附件数字，2025-26为出口回顾转引数',
     inquiryProduct: '姜黄素',
@@ -372,7 +372,7 @@ export const marketNotes2026: NewsArticle[] = [
       '美国商务部于 2026 年 3 月 27 日发布对华赤藓糖醇反倾销和反补贴税令。列名企业的反倾销保证金约 84.9%，中国全境为 184.26%；反补贴税率在 4.54% 至 8.63%。这不是中国出厂价。',
     category: 'insight',
     categoryLabel: '行业洞察',
-    date: '2026-12-22',
+    date: '2026-04-01',
     image: '/images/news/infographic-erythritol-duties.svg',
     imageAlt: '美国对华赤藓糖醇反倾销现金保证金与反补贴税率，列名企业约85%，中国全境184.26%',
     inquiryProduct: '甜叶菊提取物',
@@ -475,7 +475,7 @@ export const marketNotes2026: NewsArticle[] = [
       '加拿大统计局把 2026 年干豌豆产量定为 316.9 万吨，比 2025 年的 393.4 万吨下降 19.4%。2025 年 12 月 31 日库存已有 304.3 万吨。这是干豌豆，不是豌豆分离蛋白。',
     category: 'insight',
     categoryLabel: '行业洞察',
-    date: '2026-12-21',
+    date: '2026-12-09',
     image: '/images/news/infographic-canada-dry-peas.svg',
     imageAlt: '加拿大干豌豆产量2024至2026年以及12月31日库存，单位为千吨',
     inquiryProduct: '豌豆蛋白',
