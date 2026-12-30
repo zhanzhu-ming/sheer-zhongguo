@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="提取物载体：无载体、麦芽糊精和硅胶（二氧化硅）对配料表、投料重量和下游工艺的影响不同。含量要写明计算分母。">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  </style>
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <rect width="1600" height="8" fill="#1e5c3a"/>
+  <text x="56" y="78" font-size="34" font-weight="700" fill="#1e5c3a">载体改的是标签和投料</text>
+  <text x="56" y="122" font-size="18" fill="#66786c">同样的标志成分百分比，配料表、称粉重量和下游试验仍要分开写。</text>
+
+  <rect x="48" y="168" width="480" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="80" y="224" font-size="16" font-weight="700" fill="#83a978">无载体</text>
+  <text x="80" y="278" font-size="28" font-weight="700" fill="#1e5c3a">接近提取物本身</text>
+  <text x="80" y="350" font-size="18" font-weight="700" fill="#1e5c3a">标签</text>
+  <text x="80" y="390" font-size="18" fill="#52695a">配料名称更接近提取物</text>
+  <text x="80" y="450" font-size="18" font-weight="700" fill="#1e5c3a">下游</text>
+  <text x="80" y="490" font-size="18" fill="#52695a">高纯度粉末可能结块</text>
+  <text x="80" y="528" font-size="18" fill="#52695a">流动性要单独试</text>
+  <text x="80" y="640" font-size="16" fill="#7a8b7e">不把无载体粉换成</text>
+  <text x="80" y="672" font-size="16" fill="#7a8b7e">有载体粉后直接放行。</text>
+
+  <rect x="560" y="168" width="480" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="592" y="224" font-size="16" font-weight="700" fill="#c9862a">麦芽糊精</text>
+  <text x="592" y="278" font-size="28" font-weight="700" fill="#1e5c3a">进配料表，增加称量</text>
+  <text x="592" y="350" font-size="18" font-weight="700" fill="#1e5c3a">标签</text>
+  <text x="592" y="390" font-size="18" fill="#52695a">写出麦芽糊精</text>
+  <text x="592" y="428" font-size="18" fill="#52695a">需要时写明淀粉来源</text>
+  <text x="592" y="488" font-size="18" font-weight="700" fill="#1e5c3a">下游</text>
+  <text x="592" y="528" font-size="18" fill="#52695a">在水里往往更好分散</text>
+  <text x="592" y="566" font-size="18" fill="#52695a">同样标志成分要多称粉</text>
+  <text x="592" y="640" font-size="16" fill="#7a8b7e">片重和可压性随</text>
+  <text x="592" y="672" font-size="16" fill="#7a8b7e">糊精比例重新试。</text>
+
+  <rect x="1072" y="168" width="480" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="1104" y="224" font-size="16" font-weight="700" fill="#3f8a58">硅胶（二氧化硅）</text>
+  <text x="1104" y="278" font-size="28" font-weight="700" fill="#1e5c3a">改流动，不提供含量</text>
+  <text x="1104" y="350" font-size="18" font-weight="700" fill="#1e5c3a">标签</text>
+  <text x="1104" y="390" font-size="18" fill="#52695a">写二氧化硅或合同名称</text>
+  <text x="1104" y="428" font-size="18" fill="#52695a">不要只写助流剂</text>
+  <text x="1104" y="488" font-size="18" font-weight="700" fill="#1e5c3a">下游</text>
+  <text x="1104" y="528" font-size="18" fill="#52695a">改善流动和结块</text>
+  <text x="1104" y="566" font-size="18" fill="#52695a">水中不溶点单独记录</text>
+  <text x="1104" y="640" font-size="16" fill="#7a8b7e">胶囊填充和压片</text>
+  <text x="1104" y="672" font-size="16" fill="#7a8b7e">按新的流动性重试。</text>
+
+  <text x="56" y="780" font-size="18" fill="#66786c">含量写明分母：占整袋粉末，还是占去掉载体之后的提取物。</text>
+</svg>

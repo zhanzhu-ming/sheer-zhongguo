@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="云芝提取物多糖标准化：紫外法多糖与多糖肽分开，蛋白和多糖同时放行。原料为云芝子实体，棕黄色粉末，容易吸湿。">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  </style>
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <rect width="1600" height="8" fill="#1e5c3a"/>
+  <text x="56" y="78" font-size="34" font-weight="700" fill="#1e5c3a">云芝提取物：先定多糖口径</text>
+  <text x="56" y="122" font-size="18" fill="#66786c">原料是云芝子实体。棕黄色粉末，多糖部分溶于热水，容易吸湿。</text>
+
+  <rect x="48" y="168" width="460" height="640" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <rect x="80" y="208" width="120" height="16" rx="8" fill="#c4a574"/>
+  <text x="80" y="276" font-size="16" font-weight="700" fill="#a67c52">原料</text>
+  <text x="80" y="328" font-size="30" font-weight="700" fill="#1e5c3a">云芝子实体</text>
+  <text x="80" y="400" font-size="20" fill="#52695a">提取、浓缩纯化</text>
+  <text x="80" y="444" font-size="20" fill="#52695a">干燥、过筛、包装</text>
+  <text x="80" y="512" font-size="20" fill="#52695a">棕黄色粉末</text>
+  <text x="80" y="556" font-size="20" fill="#52695a">约 80 目，密封</text>
+  <text x="80" y="624" font-size="18" fill="#7a8b7e">换批后重看颜色和气味，</text>
+  <text x="80" y="658" font-size="18" fill="#7a8b7e">不能只比多糖结果。</text>
+
+  <rect x="536" y="168" width="508" height="308" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="568" y="224" font-size="16" font-weight="700" fill="#83a978">口径一</text>
+  <text x="568" y="274" font-size="28" font-weight="700" fill="#1e5c3a">多糖</text>
+  <text x="568" y="332" font-size="20" fill="#52695a">紫外分光光度法</text>
+  <text x="568" y="376" font-size="20" fill="#52695a">对照品、波长单独成页</text>
+  <text x="568" y="428" font-size="18" fill="#7a8b7e">用来折算每份多糖毫克数</text>
+
+  <rect x="1068" y="168" width="484" height="308" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="1100" y="224" font-size="16" font-weight="700" fill="#83a978">口径二</text>
+  <text x="1100" y="274" font-size="28" font-weight="700" fill="#1e5c3a">多糖肽</text>
+  <text x="1100" y="332" font-size="20" fill="#52695a">蛋白方法 + 多糖方法</text>
+  <text x="1100" y="376" font-size="20" fill="#52695a">两个结果一起放行</text>
+  <text x="1100" y="428" font-size="18" fill="#7a8b7e">不是多糖的另一个昵称</text>
+
+  <rect x="536" y="500" width="1016" height="308" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="568" y="560" font-size="16" font-weight="700" fill="#83a978">开发时一起写上</text>
+  <text x="568" y="616" font-size="24" font-weight="700" fill="#1e5c3a">溶剂、子实体批号、粉体和卫生</text>
+  <text x="568" y="676" font-size="20" fill="#52695a">残留溶剂要对上提取溶剂</text>
+  <text x="568" y="720" font-size="20" fill="#52695a">固体饮料看分散，胶囊看水分</text>
+  <text x="568" y="764" font-size="20" fill="#52695a">微生物和重金属按书面限度。检测名词不写成功能声称。</text>
+</svg>

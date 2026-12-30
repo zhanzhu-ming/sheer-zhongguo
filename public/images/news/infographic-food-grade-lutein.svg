@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="食品级叶黄素按来源、含量、形态和避光储存选择。来源为万寿菊，含量以批次 COA 为准，油悬液和粉末分开比较。">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  </style>
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <rect width="1600" height="8" fill="#1e5c3a"/>
+  <text x="56" y="78" font-size="34" font-weight="700" fill="#1e5c3a">食品级叶黄素：先定剂型，再锁含量</text>
+  <text x="56" y="122" font-size="18" fill="#66786c">来源写万寿菊。含量以该批 COA 为准。油悬液和粉末不互相换算。</text>
+
+  <rect x="48" y="168" width="360" height="620" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <circle cx="108" cy="248" r="28" fill="#f4e3bf"/>
+  <circle cx="108" cy="248" r="16" fill="#e0a23a"/>
+  <text x="156" y="242" font-size="18" font-weight="700" fill="#83a978">01</text>
+  <text x="156" y="274" font-size="28" font-weight="700" fill="#1e5c3a">来源</text>
+  <text x="80" y="360" font-size="20" fill="#52695a">万寿菊</text>
+  <text x="80" y="408" font-size="18" fill="#52695a">订单使用全称</text>
+  <text x="80" y="444" font-size="18" fill="#52695a">叶黄素（万寿菊）</text>
+  <text x="80" y="520" font-size="16" fill="#7a8b7e">品名与来源先对齐，</text>
+  <text x="80" y="548" font-size="16" fill="#7a8b7e">再谈含量目标。</text>
+
+  <rect x="428" y="168" width="360" height="620" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="460" y="242" font-size="18" font-weight="700" fill="#83a978">02</text>
+  <text x="460" y="286" font-size="28" font-weight="700" fill="#1e5c3a">含量</text>
+  <text x="460" y="360" font-size="20" fill="#52695a">以批次 COA 为准</text>
+  <text x="460" y="408" font-size="18" fill="#52695a">检测方法写入报价</text>
+  <text x="460" y="456" font-size="18" fill="#52695a">形态未定，不并列比较</text>
+  <text x="460" y="520" font-size="16" fill="#7a8b7e">报价三列：方法、形态、</text>
+  <text x="460" y="548" font-size="16" fill="#7a8b7e">避光包装。缺一不排产。</text>
+
+  <rect x="808" y="168" width="360" height="620" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="840" y="242" font-size="18" font-weight="700" fill="#83a978">03</text>
+  <text x="840" y="286" font-size="28" font-weight="700" fill="#1e5c3a">形态</text>
+  <text x="840" y="360" font-size="20" fill="#52695a">先选成品剂型</text>
+  <text x="840" y="408" font-size="18" fill="#52695a">胶囊内容物</text>
+  <text x="840" y="448" font-size="18" fill="#52695a">饮料</text>
+  <text x="840" y="488" font-size="18" fill="#52695a">油液</text>
+  <text x="840" y="560" font-size="16" fill="#7a8b7e">粉末和油悬液分开做</text>
+  <text x="840" y="588" font-size="16" fill="#7a8b7e">分散试验。</text>
+
+  <rect x="1188" y="168" width="364" height="620" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="1220" y="242" font-size="18" font-weight="700" fill="#83a978">04</text>
+  <text x="1220" y="286" font-size="28" font-weight="700" fill="#1e5c3a">储存</text>
+  <text x="1220" y="360" font-size="20" fill="#52695a">避光、防潮</text>
+  <text x="1220" y="408" font-size="18" fill="#52695a">见光变色单独编号</text>
+  <text x="1220" y="456" font-size="18" fill="#52695a">复测含量附在原批后</text>
+  <text x="1220" y="520" font-size="16" fill="#7a8b7e">稳定性只看约定的</text>
+  <text x="1220" y="548" font-size="16" fill="#7a8b7e">见光或受热之后。</text>
+</svg>

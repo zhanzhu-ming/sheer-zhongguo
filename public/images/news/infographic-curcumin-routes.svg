@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="姜黄素两条路线：标准化用 HPLC 锁姜黄素类含量，适合胶囊、片剂和油脂体系；脂质体粉解决水中分散，按成品粉含量、包封率和粒径写合同。">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  </style>
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <rect width="1600" height="8" fill="#1e5c3a"/>
+  <text x="56" y="78" font-size="34" font-weight="700" fill="#1e5c3a">姜黄素：标准化与水分散分两条路</text>
+  <text x="56" y="122" font-size="18" fill="#66786c">一条锁 HPLC 含量和组成。另一条解决几乎不溶于水的粉末如何在饮料里分散。</text>
+
+  <rect x="48" y="168" width="736" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <rect x="48" y="168" width="12" height="560" rx="6" fill="#e08a2a"/>
+  <text x="92" y="228" font-size="16" font-weight="700" fill="#c9862a">路线一</text>
+  <text x="92" y="278" font-size="30" font-weight="700" fill="#1e5c3a">标准化姜黄素</text>
+  <text x="92" y="348" font-size="20" fill="#52695a">橙黄色结晶性粉末</text>
+  <text x="92" y="392" font-size="20" fill="#52695a">几乎不溶于水</text>
+  <text x="92" y="452" font-size="20" fill="#52695a">HPLC：三种姜黄素类合计，或只计单体</text>
+  <text x="92" y="512" font-size="20" fill="#52695a">胶囊、片剂、油脂软胶囊</text>
+  <text x="92" y="556" font-size="20" fill="#52695a">着色规格另写色价</text>
+  <text x="92" y="640" font-size="17" fill="#7a8b7e">按毫克投料时，这条规格已经回答含量。</text>
+
+  <rect x="816" y="168" width="736" height="560" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <rect x="816" y="168" width="12" height="560" rx="6" fill="#3f8a58"/>
+  <text x="860" y="228" font-size="16" font-weight="700" fill="#3f8a58">路线二</text>
+  <text x="860" y="278" font-size="30" font-weight="700" fill="#1e5c3a">脂质体姜黄素</text>
+  <text x="860" y="348" font-size="20" fill="#52695a">黄色至橙黄色细粉，可分散于水</text>
+  <text x="860" y="392" font-size="20" fill="#52695a">对光敏感</text>
+  <text x="860" y="452" font-size="20" fill="#52695a">成品粉的 HPLC 含量单独测定</text>
+  <text x="860" y="512" font-size="20" fill="#52695a">包封率、粒径按合同是否放行</text>
+  <text x="860" y="556" font-size="20" fill="#52695a">固体饮料用这一条</text>
+  <text x="860" y="640" font-size="17" fill="#7a8b7e">不用加工前的含量去算每份毫克数。</text>
+
+  <text x="56" y="780" font-size="18" fill="#66786c">两套数字分两行归档。水中分散描述的是粉末行为，不是吸收率。</text>
+</svg>

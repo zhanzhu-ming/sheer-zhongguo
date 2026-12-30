@@ -1281,8 +1281,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2021-11-08',
-    image: '/images/news/news-extract-formulation.jpg',
-    imageAlt: '食品级叶黄素选型',
+    image: '/images/news/infographic-food-grade-lutein.svg',
+    imageAlt: '食品级叶黄素按来源、含量、形态和避光储存选择',
     inquiryProduct: '食品添加剂',
     inquiryIntent: '索取报价',
     related: [
@@ -1323,8 +1323,8 @@ const articles: NewsArticle[] = [
       },
       {
         type: 'figure',
-        src: "/images/news/news-extract-formulation.jpg",
-        alt: "食品级叶黄素选型",
+        src: "/images/news/infographic-food-grade-lutein.svg",
+        alt: "食品级叶黄素按来源、含量、形态和避光储存选择",
         caption: "食品级叶黄素按万寿菊来源、含量、形态和避光储存询价。",
       },
     ],
@@ -2009,8 +2009,8 @@ const articles: NewsArticle[] = [
     category: 'insight',
     categoryLabel: '行业洞察',
     date: '2023-03-17',
-    image: '/images/news/news-bioavailability.jpg',
-    imageAlt: '脂质体与普通维生素C比较边界',
+    image: '/images/news/infographic-liposomal-vc-literature.svg',
+    imageAlt: '脂质体维生素C与普通维生素C：文献与批次规格分开',
     inquiryProduct: '脂质体维生素C',
     inquiryIntent: '技术资料 / COA',
     related: [
@@ -2051,8 +2051,8 @@ const articles: NewsArticle[] = [
       },
       {
         type: 'figure',
-        src: "/images/news/news-bioavailability.jpg",
-        alt: "脂质体与普通维生素C比较边界",
+        src: "/images/news/infographic-liposomal-vc-literature.svg",
+        alt: "脂质体维生素C与普通维生素C：文献与批次规格分开",
         caption: "脂质体维生素C按目录规格和批次COA交付，文献不写成吸收保证。",
       },
     ],
@@ -3543,8 +3543,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2019-02-01',
-    image: '/images/news/news-extract-formulation.jpg',
-    imageAlt: '姜黄素标准化与纳米化路线对比',
+    image: '/images/news/infographic-curcumin-routes.svg',
+    imageAlt: '姜黄素标准化与脂质体水分散两条路线',
     inquiryProduct: '姜黄素',
     inquiryIntent: '索取报价',
     related: [
@@ -3589,8 +3589,8 @@ const articles: NewsArticle[] = [
       },
       {
         type: 'figure',
-        src: '/images/news/news-extract-formulation.jpg',
-        alt: '姜黄素标准化与纳米化路线对比',
+        src: '/images/news/infographic-curcumin-routes.svg',
+        alt: '姜黄素标准化与脂质体水分散两条路线',
         caption: '含量用标准化规格写。水分散用脂质体规格写。两套数字分两行归档。',
       },
       { type: 'h2', text: '三、按剂型选路，再写询盘' },
@@ -3739,8 +3739,8 @@ const articles: NewsArticle[] = [
     category: 'insight',
     categoryLabel: '行业洞察',
     date: '2024-01-17',
-    image: '/images/news/news-extract-formulation.jpg',
-    imageAlt: '药食同源提取物落地考量',
+    image: '/images/news/infographic-homology-extract.svg',
+    imageAlt: '药食同源目录物质做成提取物后要另写的项目',
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
@@ -3793,8 +3793,8 @@ const articles: NewsArticle[] = [
       },
       {
         type: 'figure',
-        src: '/images/news/news-extract-formulation.jpg',
-        alt: '药食同源提取物落地考量',
+        src: '/images/news/infographic-homology-extract.svg',
+        alt: '药食同源目录物质做成提取物后要另写的项目',
         caption: '先对名称和部位，再写提取物的含量、溶剂和标签名。',
       },
       { type: 'h2', text: '三、询盘里把身份和配方写在一起' },
@@ -4362,8 +4362,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2019-01-14',
-    image: '/images/news/news-extract-formulation.jpg',
-    imageAlt: '云芝多糖标准化示意',
+    image: '/images/news/infographic-turkey-tail.svg',
+    imageAlt: '云芝提取物多糖与多糖肽的规格口径',
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
@@ -4401,8 +4401,8 @@ const articles: NewsArticle[] = [
       },
       {
         type: 'figure',
-        src: "/images/news/news-extract-formulation.jpg",
-        alt: "云芝多糖标准化示意",
+        src: "/images/news/infographic-turkey-tail.svg",
+        alt: "云芝提取物多糖与多糖肽的规格口径",
         caption: "云芝先写多糖方法。需要多糖肽时，蛋白和多糖一起放行。",
       },
       {
@@ -7771,8 +7771,8 @@ const articles: NewsArticle[] = [
     category: 'knowledge',
     categoryLabel: '产品知识',
     date: '2024-05-22',
-    image: '/images/news/news-extract-formulation.jpg',
-    imageAlt: '提取物载体与赋形剂对标签和工艺的影响示意',
+    image: '/images/news/infographic-extract-carrier.svg',
+    imageAlt: '无载体、麦芽糊精与硅胶对标签和下游工艺的差别',
     inquiryProduct: '植物提取物',
     inquiryIntent: '技术资料 / COA',
     related: [
@@ -7826,8 +7826,8 @@ const articles: NewsArticle[] = [
       },
       {
         type: 'figure',
-        src: "/images/news/news-extract-formulation.jpg",
-        alt: "提取物载体与赋形剂对标签和工艺的影响示意",
+        src: "/images/news/infographic-extract-carrier.svg",
+        alt: "无载体、麦芽糊精与硅胶对标签和下游工艺的差别",
         caption: "先分清是麦芽糊精还是硅胶，再写配料表和投料重量。",
       },
     ],
@@ -7910,8 +7910,8 @@ const articles: NewsArticle[] = [
     category: 'insight',
     categoryLabel: '行业洞察',
     date: '2019-05-20',
-    image: '/images/news/news-extract-formulation.jpg',
-    imageAlt: '标准化植物提取物询盘结构变化示意',
+    image: '/images/news/infographic-rising-extracts.svg',
+    imageAlt: '经典提取物之外可写进合同的标准化规格',
     inquiryProduct: '植物提取物',
     inquiryIntent: '索取报价',
     related: [
@@ -7946,8 +7946,8 @@ const articles: NewsArticle[] = [
       },
       {
         type: 'figure',
-        src: "/images/news/news-extract-formulation.jpg",
-        alt: "标准化植物提取物询盘结构变化示意",
+        src: "/images/news/infographic-rising-extracts.svg",
+        alt: "经典提取物之外可写进合同的标准化规格",
         caption: "经典品类继续供货。新增询盘优先给已经有检测方法的规格。",
       },
       {

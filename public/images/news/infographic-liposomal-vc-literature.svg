@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="脂质体维生素 C 与普通维生素 C：文献留在研发夹，批次只核对含量、水分、色泽、粒径、包封率方法和分散记录。吸收率不写入 COA。">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  </style>
+  <rect width="1600" height="900" fill="#f4f7f1"/>
+  <rect width="1600" height="8" fill="#1e5c3a"/>
+  <text x="56" y="78" font-size="34" font-weight="700" fill="#1e5c3a">文献比较和批次规格分开</text>
+  <text x="56" y="122" font-size="18" fill="#66786c">脂质体维生素 C 与普通维生素 C 的文献，不能改写成该批 COA 的保证。</text>
+
+  <rect x="48" y="168" width="736" height="500" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="84" y="228" font-size="16" font-weight="700" fill="#83a978">研发夹</text>
+  <text x="84" y="278" font-size="30" font-weight="700" fill="#1e5c3a">文献</text>
+  <text x="84" y="350" font-size="20" fill="#52695a">保留作者、年份和试验条件</text>
+  <text x="84" y="398" font-size="20" fill="#52695a">封面注明不是本公司试验数据</text>
+  <text x="84" y="446" font-size="20" fill="#52695a">不随货，不进入检验夹</text>
+  <text x="84" y="520" font-size="18" fill="#7a8b7e">特定研究设计下的结果，</text>
+  <text x="84" y="554" font-size="18" fill="#7a8b7e">只用于研发讨论。</text>
+
+  <rect x="816" y="168" width="736" height="500" rx="16" fill="#ffffff" stroke="#e5ebe2"/>
+  <text x="852" y="228" font-size="16" font-weight="700" fill="#83a978">随该批放行</text>
+  <text x="852" y="278" font-size="30" font-weight="700" fill="#1e5c3a">原料侧可核对</text>
+  <text x="852" y="350" font-size="20" fill="#52695a">含量方法、水分、色泽</text>
+  <text x="852" y="398" font-size="20" fill="#52695a">合同中的粒径与包封率方法版本</text>
+  <text x="852" y="446" font-size="20" fill="#52695a">约定介质里的分散记录</text>
+  <text x="852" y="520" font-size="18" fill="#7a8b7e">两种粉末分两个料号。</text>
+  <text x="852" y="554" font-size="18" fill="#7a8b7e">小试观察只用于选型。</text>
+
+  <rect x="48" y="700" width="1504" height="140" rx="16" fill="#1e5c3a"/>
+  <text x="84" y="760" font-size="26" font-weight="700" fill="#ffffff">吸收率不作为原料指标</text>
+  <text x="84" y="802" font-size="18" fill="#d7eadc">不写入 COA，不写成吸收倍数。目录公开的是粒径、包封率和保质期参考，具体以该批 COA 为准。</text>
+</svg>
